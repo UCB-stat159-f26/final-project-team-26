@@ -26,7 +26,7 @@ def build_outcome_flags(df, col="Dispositions"):
     out["report_created"] = is_report.astype(float).where(out[col].notna())
     return out
 
-def select_analysis_sample(df):
+def drop_columns(df):
     """Drop online reports and calls with no outcome"""
     keep = (df["Source"] != "OnLine") & df["report_created"].notna()
-    return df[keep].reset_index(drop=True)    
+    return df[keep].reset_index(drop=True)
