@@ -31,5 +31,5 @@ def test_select_analysis_sample():
     df = pd.DataFrame({
         "Source": ["Telephone", "OnLine", "911 Call"],
         "Dispositions": ["Incident Report", "Incident Report", None]})
-    out = select_analysis_sample(build_outcome_flags(df))
+    out = drop_columns(build_outcome_flags(df))
     assert out["Source"].tolist() == ["Telephone"]

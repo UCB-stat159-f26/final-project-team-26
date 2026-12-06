@@ -7,7 +7,7 @@ def to_local_time(df, col="CreateDatetime"):
     local = pd.to_datetime(out[col], utc=True, errors="coerce")
     local = local.dt.tz_convert("America/Los_Angeles")
     out["hour"] = local.dt.hour
-    out["weekday"] = local.dt.weekday
+    out["weekday"] = local.dt.day_of_week
     out["month"] = local.dt.month
     out["year"] = local.dt.year
     out["season"] = ((out["month"] % 12) // 3).map(
@@ -15,7 +15,7 @@ def to_local_time(df, col="CreateDatetime"):
     return out
 
 def clean_priority(priority):
-    """Turn priority labels like "Level 2" into short labels like "P2""""
+    """Turn priority labels like 'Level 2' into short labels like 'P2'"""
     digit = priority.str.extract(r"^Level (\d)", expand=False)
     return "P" + digit
 
