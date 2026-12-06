@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bpd-analysis"
+version = "0.1.0"
+description = "Analysis code for the Berkeley PD Transparency Hub final project"
+requires-python = ">=3.10"
+dependencies = ["pandas"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
