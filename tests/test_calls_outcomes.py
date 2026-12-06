@@ -1,0 +1,35 @@
+import pandas as pd
+
+from calls_outcomes import (
+    to_local_time,
+    clean_priority,
+    build_outcome_flags,
+    drop_columns)
+
+def test_daylight_savings():
+    # Check that the time conversion function can handle daylight savings
+    df = pd.DataFrame({"CreateDatetime": ["2026/07/01 02:00:00+00", "2026/01/15 02:00:00+00"]})
+    out = to_local_time(df)
+    assert out["hour"].tolist() == [19, 18]
+    assert out["season"].tolist() == ["Summer", "Winter"]
+
+def test_clean_priority():
+    out = clean_priority(pd.Series(["Level 0", "Level 1F", "Level", None]))
+    assert out.tolist()[:2] == ["P0", "P1"]
+    assert pd.isna(out[2]) and pd.isna(out[3])
+
+def test_build_outcome_flags():
+    df = pd.DataFrame({"Dispositions": [
+        "Primary Case (Case or Cold Theft)",
+        "MDT Narrative Only, Mental Health",
+        None]})
+    out = build_outcome_flags(df)
+    assert out["report_created"].tolist()[:2] == [1, 0]
+    assert pd.isna(out.loc[2, "report_created"])
+
+def test_select_analysis_sample():
+    df = pd.DataFrame({
+        "Source": ["Telephone", "OnLine", "911 Call"],
+        "Dispositions": ["Incident Report", "Incident Report", None]})
+    out = drop_columns(build_outcome_flags(df))
+    assert out["Source"].tolist() == ["Telephone"]
