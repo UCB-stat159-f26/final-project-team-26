@@ -4,7 +4,8 @@ from calls_outcomes import (
     to_local_time,
     clean_priority,
     build_outcome_flags,
-    drop_columns)
+    drop_columns,
+    group_call_types)
 
 def test_daylight_savings():
     # Check that the time conversion function can handle daylight savings
@@ -33,3 +34,8 @@ def test_select_analysis_sample():
         "Dispositions": ["Incident Report", "Incident Report", None]})
     out = drop_columns(build_outcome_flags(df))
     assert out["Source"].tolist() == ["Telephone"]
+
+def test_group_call_types():
+    calls = pd.Series(["CFS 484 - Theft"]*3 + ["CFS 242 - Battery"]*2 + ["CFS 211 - Robbery", None])
+    out = group_call_types(calls, n=2)
+    assert out.tolist() == ["484 - Theft"] * 3 + ["242 - Battery"] * 2 + ["Other", "Other"]

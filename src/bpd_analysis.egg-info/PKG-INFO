@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: bpd-analysis
+Version: 0.1.0
+Summary: Analysis code for the Berkeley PD Transparency Hub final project
+Requires-Python: >=3.10
+Requires-Dist: pandas
