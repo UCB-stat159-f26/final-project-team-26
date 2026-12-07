@@ -1,6 +1,6 @@
 import pandas as pd
 
-from calls_outcomes import (
+from calls_outcome_analysis import (
     to_local_time,
     clean_priority,
     build_outcome_flags,
