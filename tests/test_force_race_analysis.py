@@ -15,7 +15,7 @@ def test_clean_data():
     assert result["Race"].iloc[0] == "Asian"
     assert result["Use of Force Level"].iloc[0] == "Level 1"
 
-    """Test year and month extraction."""
+"""Test year and month extraction."""
 def test_add_date():
     df = pd.DataFrame({
         "OccurredDate": ["2021-01-15", "2026-12-05"]
