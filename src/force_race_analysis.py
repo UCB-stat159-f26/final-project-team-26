@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-def clean_force_data(df):
+def clean_data(df):
     """Drop exact duplicates, filter out the addresses that align with Berkeley records, and standardize racial and force level labels."""
     drop = df.copy()
     drop = drop.drop_duplicates()
@@ -11,3 +11,13 @@ def clean_force_data(df):
     drop["Use of Force Level"] = drop["Use of Force Level"].str.strip()
 
     return drop.reset_index(drop=True)
+
+
+def add_date(df, col='OccurredDate'):
+    """Extract the year and month from the occurence dates."""
+    date=df.copy()
+    date[col] = pd.to_datetime(date[col], errors="coerce")
+    date["year"] = date[col].dt.year
+    date["month"] = date[col].dt.month
+    
+    return date
