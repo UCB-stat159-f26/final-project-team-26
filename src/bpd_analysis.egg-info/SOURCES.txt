@@ -1,8 +1,0 @@
-pyproject.toml
-src/calls_outcomes.py
-src/bpd_analysis.egg-info/PKG-INFO
-src/bpd_analysis.egg-info/SOURCES.txt
-src/bpd_analysis.egg-info/dependency_links.txt
-src/bpd_analysis.egg-info/requires.txt
-src/bpd_analysis.egg-info/top_level.txt
-tests/test_calls_outcomes.py
