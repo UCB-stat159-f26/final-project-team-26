@@ -101,7 +101,7 @@ def assign_grid_cell(lat, lon, cell_size_m=500):
     Returns
     -------
     list of str
-        A label like "84305_-96547" for each point. Points in the same
+        A label like "8431_-21490" for each point. Points in the same
         square get the same label.
     """
     meters_per_degree_lat = 111320
