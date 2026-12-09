@@ -30,3 +30,9 @@ def drop_columns(df):
     """Drop online reports and calls with no outcome"""
     keep = (df["Source"] != "OnLine") & df["report_created"].notna()
     return df[keep].reset_index(drop=True)
+
+def group_call_types(call_type, n=30):
+    """Keep the n most common call types and label the rest 'Other'"""
+    top = call_type.value_counts().head(n).index
+    return call_type.where(call_type.isin(top), "Other").str.replace("CFS ", "", regex=False)
+    
