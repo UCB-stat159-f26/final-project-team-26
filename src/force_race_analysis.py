@@ -3,7 +3,8 @@
 import pandas as pd
 
 def clean_data(df):
-    """Drop exact duplicates, filter out the addresses that align with Berkeley records, and standardize racial and force level labels."""
+    """Drop exact duplicates, filter out the addresses that align with Berkeley records, and standardize racial and force level labels.
+    Essentially cleans """
     drop = df.copy()
     drop = drop.drop_duplicates()
     drop = drop[drop["NonBerkeley Address"] == False]
