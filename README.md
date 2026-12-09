@@ -27,4 +27,5 @@ This project uses datasets from the [Berkeley Police Transparency Hub](https://b
 ## License
 
 ## Team
-Zacharia Makari, Mireya Abeywardane, Kandra Chau, Lily Ridley. See [`contributions.ipynb`](contributions.ipynb) for who did what. 
+Authors: Zacharia Makari, Mireya Abeywardane, Kandra Chau, and Lily Ridley
+See [`contributions.ipynb`](contributions.ipynb) for who did what
