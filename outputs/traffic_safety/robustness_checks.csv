@@ -1,0 +1,6 @@
+comparison,stops,collisions,spearman
+All stops vs all collisions,27936,4667,0.84
+Vehicle stops only,18112,4667,0.8
+Pedestrian stops only,9355,4667,0.85
+Bicycle stops only,469,4667,0.65
+Injury collisions only,27936,1814,0.84
