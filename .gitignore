@@ -12,3 +12,7 @@ __pycache__/
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Quarto generated files
+_site/
+.quarto/
