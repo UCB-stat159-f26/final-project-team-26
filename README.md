@@ -10,7 +10,7 @@ This project uses datasets from the [Berkeley Police Transparency Hub](https://b
 
 | Question | Data | Date Downloaded | Owner |
 |---|---|---|---|
-| Is there a relationship between having a high number of traffic stops and high collision rates in an area? | [Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/3c9b2272178549698b3fde550ca33ba9/about) & [Collision Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/fcb1720b81844fed9d2212ffe2f35c74/about) | FILL IN | Zacharia |
+| Is there a relationship between having a high number of traffic stops and high collision rates in an area? | [Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/3c9b2272178549698b3fde550ca33ba9/about) & [Collision Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/fcb1720b81844fed9d2212ffe2f35c74/about) | 12/07/2026 | Zacharia |
 | Are recorded arrest counts increasing over time for both males and females, and are their rates of growth significantly different? | [Crime Data (Arrests)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/1c7ee9682ff84bf08bc833e43ab6286b/about) | FILL IN | Mireya |
 | How do the frequency and severity of reported police use of force differ across racial groups in Berkeley, and how have these patterns changed over time? | [Use of Force](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/about) | FILL IN | Kandra |
 | Which call characteristics are associated with a police report being written, and how well can they predict it? | [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/3be134af40954e19a3d308779a65f175/about) | 12/07/2026 | Lily |
@@ -101,7 +101,7 @@ Run the tests from the repository root with the `bpd-analysis` environment activ
 - **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Burglary, stolen vehicle, and grand theft calls had report rates of 80-84%, while parking violation and wireless 911 calls were under 1%. Adding source, progress, and priority as predictors raises the AUC only slightly (0.869), while time and location add almost nothing. 
   
 ## License
-TODO
+This project follows the Reproducible Research Standard: code is under the BSD 3-Clause License, text and figures are under CC BY 4.0, and our processed data is under CC0. The raw BPD data is not covered. See [LICENSE](LICENSE) for details.
 
 ## Team
 **Authors:** Zacharia Makari, Mireya Abeywardane, Kandra Chau, and Lily Ridley\
