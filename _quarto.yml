@@ -7,11 +7,12 @@ project:
     - contributions.ipynb
     - notebooks/01_traffic_safety_cleaning.ipynb
     - notebooks/01_traffic_safety_analysis.ipynb
+    - notebooks/02_crime.ipynb
     - notebooks/03_use_of_force.ipynb
     - notebooks/04_calls_for_service.ipynb
 
 website:
-  title: "Berkeley Police Analysis Final - Team 26"
+  title: "Patterns in Berkeley Policing: Traffic Safety, Crime, Use of Force, and Calls for Service"
   navbar:
     left:
       - text: "Overview"
@@ -28,6 +29,9 @@ website:
           - text: "Traffic Stops and Collisions"
             href: notebooks/01_traffic_safety_analysis.ipynb
 
+          - text: "Arrests"
+            href: notebooks/02_crime.ipynb
+
           - text: "Use of Force"
             href: notebooks/03_use_of_force.ipynb
 
@@ -42,7 +46,7 @@ website:
         href: https://github.com/UCB-stat159-f26/final-project-team-26
 
   page-footer:
-    center: "UC Berkeley STAT 159"
+    center: "UC Berkeley STAT 159 - Team 26"
 
 execute:
   echo: true
@@ -55,3 +59,6 @@ format:
     toc: true
     toc-depth: 3
     css: styles.css
+    smooth-scroll: true
+    code-fold: true
+    code-summary: "Show code"

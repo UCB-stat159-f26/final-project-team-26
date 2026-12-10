@@ -16,3 +16,5 @@ __pycache__/
 # Quarto generated files
 _site/
 .quarto/
+/.quarto/
+/_site/

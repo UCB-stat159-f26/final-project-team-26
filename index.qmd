@@ -1,5 +1,5 @@
 ---
-title: Berkeley Police Analysis Final - Team 26
+title: Patterns in Berkeley Policing - Traffic Stops, Crime, Use of Force, and Calls for Service
 jupyter:
   jupytext:
     text_representation:
@@ -15,40 +15,47 @@ jupyter:
 
 ## Project Overview
 
-This project examines policing patterns and public safety within Berkeley, California. Throughout this analysis, we used publically available datasets from the Berkeley Police Department's Transparency Hub.
+This project examines policing patterns and public safety within Berkeley, California, using publicly available datasets from the Berkeley Police Department's Transparency Hub.
 
-This includes but is not limited to: stop data, arrests, calls for service, use of force, and collision data. For our project, each team member chose their own dataset to build off of with one or more of the previously mentioned datasets, including a perspective combining BPD's stop data with its collision data. We investigated four research topics to better understand patterns in police activity across Berkeley.
-
+The hub includes stop data, arrests, calls for service, use of force, and collision data. Each team member chose their own research question using one or more of these datasets, including one question that combines BPD's stop data with its collision data. Together, we investigated four research topics to better understand patterns in police activity across Berkeley.
 
 ## Research Topics
 
-### Traffic Stops and Collisions
+:::: {.cards}
 
+::: {.card-item}
+### Traffic Stops and Collisions
 Is there a relationship between having a high number of traffic stops and high collision rates in an area?
 
 [View Analysis](notebooks/01_traffic_safety_analysis.ipynb)
+:::
 
+::: {.card-item}
 ### Arrests
-
 Are recorded arrest counts increasing over time for both males and females, and are their rates of growth significantly different?
 
 [View Analysis](notebooks/02_crime.ipynb)
+:::
 
+::: {.card-item}
 ### Use of Force
-
 How do the frequency and severity of reported police use of force differ across racial groups in Berkeley, and how have these patterns changed over time?
 
 [View Analysis](notebooks/03_use_of_force.ipynb)
+:::
 
+::: {.card-item}
 ### Calls for Service
-
-Which call characteristics are associated with the call's outcome, and how well can they predict it? are the questions
+Which call characteristics are associated with a police report being written, and how well can they predict it?
 
 [View Analysis](notebooks/04_calls_for_service.ipynb)
+:::
+
+::::
 
 ## Data
 
-The datasets used in this project are publicly available through [Berkeley Police Department Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/).
+The datasets used in this project are publicly available through the [Berkeley Police Department Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/).
 
 ## Reproducibility
 
