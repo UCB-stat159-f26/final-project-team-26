@@ -19,6 +19,7 @@ The raw datasets for each of these analyses can be found in [`data/raw/`](data/r
 
 ## Repository Structure
 
+```
 final-project-team-26/
 ├── README.md                      # Project overview, setup, and how to run the analysis
 ├── instructions.md                # The course's final project instructions
@@ -64,6 +65,7 @@ final-project-team-26/
     ├── calls_for_service/
     ├── traffic_safety/
     └── use_of_force/
+```
     
 ## Setup
 
