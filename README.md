@@ -1,4 +1,4 @@
-# Patterns in Berkeley Policing: Traffic Stops, Crime, Use of Force, and Calls for Service
+# Patterns in Berkeley Policing: Traffic Safety, Crime, Use of Force, and Calls for Service
 *Stat 159 Final Project - Team 26*
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD)
