@@ -9,3 +9,10 @@ __pycache__/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 .pytest_cache/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Quarto generated files
+_site/
+.quarto/
