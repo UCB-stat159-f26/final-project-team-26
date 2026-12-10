@@ -24,7 +24,7 @@ final-project-team-26/
 ├── README.md                      # Project overview, setup, and how to run the analysis
 ├── instructions.md                # The course's final project instructions
 ├── environment.yml                # Conda environment with all dependencies
-├── pyproject.toml                 # Installs the modules in `src/` so notebooks can import them
+├── pyproject.toml                 # Installs the modules in src/ so notebooks can import them
 ├── .gitignore                     # Files git should not track (caches, generated website files)
 │
 ├── main.ipynb                     # Main report: summarizes and discusses all four analyses
@@ -67,23 +67,39 @@ final-project-team-26/
     ├── traffic_safety/
     └── use_of_force/
 ```
-    
+
 ## Setup
-1. Clone the repository: `git clone https://github.com/UCB-stat159-f26/final-project-team-26.git`, then move into the folder.
-2. Create the environment with `conda env create -f environment.yml`, then activate it with `conda activate bpd-analysis`.
-3. The environment also installs the modules in `src/` (through `pyproject.toml`), so the notebooks can import them.
+1. Clone the repository: `git clone https://github.com/UCB-stat159-f26/final-project-team-26.git`, then move into it with `cd final-project-team-26`.
+2. From the repository root, create the environment with `conda env create -f environment.yml`, then activate it with `conda activate bpd-analysis`.
+3. The environment also installs the modules in `src/` (through `pyproject.toml`), so the notebooks can import them. 
 
 ## Data
-The raw data comes from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search). The raw files are in [`data/raw/`](data/raw/), and the cleaned versions saved by the notebooks are in [`data/processed/`](data/processsed/). 
+The raw data comes from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search). The raw files are in [`data/raw/`](data/raw/), and the cleaned versions saved by the notebooks are in [`data/processed/`](data/processed/). 
 
-**Note:** the Transparency Hub updates its datasets over time, so a new download may have more rows than the ones used here.
+**Note:** the Transparency Hub updates its datasets over time, so a new download may have more rows than the ones used here. Refer to the `Date Downloaded` column in the `Overview` section for the dates these datasets were downloaded.
 
 ## Running the Analysis
+TODO: makefile instructions
+
+You can also run the notebooks by hand from the [`notebooks/`](notebooks/) folder. Run each analysis notebook in order:
+
+1. [`01_traffic_safety_cleaning.ipynb`](notebooks/01_traffic_safety_cleaning.ipynb)
+2. [`01_traffic_safety_analysis.ipynb`](notebooks/01_traffic_safety_analysis.ipynb)
+3. [`02_crime.ipynb`](notebooks/02_crime.ipynb)
+4. [`03_use_of_force.ipynb`](notebooks/03_use_of_force.ipynb)
+5. [`04_calls_for_service.ipynb`](notebooks/04_calls_for_service.ipynb)
+
+Then, run the [`main.ipynb`](main.ipynb) report, which reads the figures and data that the analysis notebooks save.
 
 ## Testing
+Run the tests from the repository root with the `bpd-analysis` environment active, using the command `pytest`.
 
 ## Results
-
+- **Traffic safety analysis:** Areas with more police stops also had more traffic collisions (Spearman correlation of 0.84, with a 95% confidence interval of 0.78 to 0.88). The relationship held for vehicle (0.80), pedestrian (0.85), and bicycle stops (0.65, though there were only 469 bicycle stops), for injury collisions only (0.84), and in each full year from 2021 to 2025 (0.70 to 0.80).
+- **Crime trend analysis:** TODO
+- **Force race analysis:** Black subjects made up the largest share of reported use of force (45.57% of 2,199 unique subject-incident records), followed by White (28.51%) and Hispanic (15.46%) subjects, and they had the most records in every year from 2021 to 2025. Level 1 was the most common force level across groups, and Level 4 was extremely rare.
+- **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Adding source, progress, and priority as predictors raises it only slightly (0.869), while time and location add almost nothing. 
+  
 ## License
 TODO
 
