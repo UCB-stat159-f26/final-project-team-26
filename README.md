@@ -98,7 +98,7 @@ Run the tests from the repository root with the `bpd-analysis` environment activ
 - **Traffic safety analysis:** Areas with more police stops also had more traffic collisions (Spearman correlation of 0.84, with a 95% confidence interval of 0.78 to 0.88). The relationship held for vehicle (0.80), pedestrian (0.85), and bicycle stops (0.65, though there were only 469 bicycle stops), for injury collisions only (0.84), and in each full year from 2021 to 2025 (0.70 to 0.80).
 - **Crime trend analysis:** TODO
 - **Force race analysis:** Black subjects made up the largest share of reported use of force (45.57% of 2,199 unique subject-incident records), followed by White (28.51%) and Hispanic (15.46%) subjects, and they had the most records in every year from 2021 to 2025. Level 1 was the most common force level across groups, and Level 4 was extremely rare.
-- **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Adding source, progress, and priority as predictors raises it only slightly (0.869), while time and location add almost nothing. 
+- **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Burglary, stolen vehicle, and grand theft calls had report rates of 80-84%, while parking violation and wireless 911 calls were under 1%. Adding source, progress, and priority as predictors raises the AUC only slightly (0.869), while time and location add almost nothing. 
   
 ## License
 TODO
