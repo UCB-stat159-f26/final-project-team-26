@@ -1,4 +1,15 @@
 import pandas as pd
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from calls_outcome_analysis import (
+    to_local_time,
+    clean_priority,
+    build_outcome_flags,
+    drop_rows,
+    group_call_types)
 
 from calls_outcome_analysis import (
     to_local_time,

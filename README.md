@@ -105,6 +105,14 @@ final-project-team-26/
 
 3. The environment also installs the modules in `src/` (through `pyproject.toml`), so the notebooks can import them.
 
+**Note for Berkeley DataHub users:** If Conda activation fails
+because the shell has not been initialized, run:
+
+```bash
+source /srv/conda/etc/profile.d/conda.sh
+conda activate bpd-analysis
+```
+
 ## Running the Analysis
 
 You can run the notebooks by hand from the [`notebooks/`](notebooks/) folder. Run each analysis notebook in order:

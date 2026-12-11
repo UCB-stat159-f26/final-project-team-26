@@ -1,5 +1,10 @@
 import pandas as pd
-from src.force_race_analysis import clean_data, add_date
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from force_race_analysis import clean_data, add_date
 
 """Test for the duplicate removal, filtering and categorical standardization."""
 def test_clean_data():
