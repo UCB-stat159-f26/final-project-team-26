@@ -11,8 +11,8 @@ This project uses datasets from the [Berkeley Police Transparency Hub](https://b
 | Question | Data | Date Downloaded | Owner |
 |---|---|---|---|
 | Is there a relationship between having a high number of traffic stops and high collision rates in an area? | [Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/3c9b2272178549698b3fde550ca33ba9/about) & [Collision Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/fcb1720b81844fed9d2212ffe2f35c74/about) | 12/07/2026 | Zacharia |
-| Are recorded arrest counts increasing over time for both males and females, and are their rates of growth significantly different? | [Crime Data (Arrests)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/1c7ee9682ff84bf08bc833e43ab6286b/about) | FILL IN | Mireya |
-| How do the frequency and severity of reported police use of force differ across racial groups in Berkeley, and how have these patterns changed over time? | [Use of Force](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/about) | FILL IN | Kandra |
+| Are recorded arrest counts increasing over time for both males and females, and are their rates of growth significantly different? | [Crime Data (Arrests)](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/1c7ee9682ff84bf08bc833e43ab6286b/about) | | How have violent and nonviolent crime trends in Berkeley changed between 2016 and 2025, and do their rates of change differ significantly? | [Crime Cases Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/4f77ec668f354c24aeabc101cfc23e35/explore) | 12/10/2026 | Mireya |
+| How do the frequency and severity of reported police use of force differ across racial groups in Berkeley, and how have these patterns changed over time? | [Use of Force](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/589c81d7e33f49748525c9c9df751ab7/about) | 12/08/2026 | Kandra |
 | Which call characteristics are associated with a police report being written, and how well can they predict it? | [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/3be134af40954e19a3d308779a65f175/about) | 12/07/2026 | Lily |
 
 The raw datasets for each of these analyses can be found in [`data/raw/`](data/raw/) and the cleaned datasets can be found in [`data/processed/`](data/processed/).
@@ -41,17 +41,19 @@ final-project-team-26/
 ├── notebooks/                     # Analysis notebooks, one section per research question
 │   ├── 01_traffic_safety_cleaning.ipynb   # Cleans stop and collision data
 │   ├── 01_traffic_safety_analysis.ipynb   # Stops vs. collisions analysis
-│   ├── 02_crime_analysis.ipynb            # Crime trends analysis
+│   ├── 02_crime_trend_analysis.ipynb      # Crime trends analysis
 │   ├── 03_use_of_force.ipynb              # Use of force by race analysis
 │   └── 04_calls_for_service.ipynb         # Call outcomes analysis 
 │
 ├── src/                           # Functions imported by the notebooks
 │   ├── calls_outcome_analysis.py          # Calls for service functions
+│   ├── crime_trend_analysis.py            # Crime functions
 │   ├── force_race_analysis.py             # Use of force functions
 │   └── stops_collisions_analysis.py       # Stops and collisions functions
 │
 ├── tests/                         # Tests for the functions in src/
 │   ├── test_calls_outcome_analysis.py
+│   ├── test_crime_trend_analysis.py
 │   ├── test_force_race_analysis.py
 │   └── test_stops_collisions_analysis.py
 │
@@ -59,12 +61,14 @@ final-project-team-26/
 │   ├── raw/                       # Original files downloaded from the Berkeley Police Transparency Hub
 │   └── processed/                 # Cleaned datasets saved by the analysis notebooks
 │       ├── calls_for_service/
+│       ├── crime_cases/
 │       ├── traffic_safety/
 │       └── use_of_force/
 │
 └── outputs/                       # Figures and tables saved by the analysis notebooks
     ├── calls_for_service/
     ├── traffic_safety/
+	├── crime_cases/
     └── use_of_force/
 ```
 
@@ -79,24 +83,48 @@ The raw data comes from the [Berkeley Police Transparency Hub](https://bpd-trans
 **Note:** the Transparency Hub updates its datasets over time, so a new download may have more rows than the ones used here. Refer to the `Date Downloaded` column in the `Overview` section for the dates these datasets were downloaded.
 
 ## Running the Analysis
-TODO: makefile instructions
 
 You can also run the notebooks by hand from the [`notebooks/`](notebooks/) folder. Run each analysis notebook in order:
 
 1. [`01_traffic_safety_cleaning.ipynb`](notebooks/01_traffic_safety_cleaning.ipynb)
 2. [`01_traffic_safety_analysis.ipynb`](notebooks/01_traffic_safety_analysis.ipynb)
-3. [`02_crime.ipynb`](notebooks/02_crime.ipynb)
+3. [`02_crime_trend_analysis.ipynb`](notebooks/02_crime_trend_analysis.ipynb)
 4. [`03_use_of_force.ipynb`](notebooks/03_use_of_force.ipynb)
 5. [`04_calls_for_service.ipynb`](notebooks/04_calls_for_service.ipynb)
 
 Then, run the [`main.ipynb`](main.ipynb) report, which reads the figures and data that the analysis notebooks save.
+
+## Makefile Instructions
+
+The Makefile automates the execution of the analysis notebooks,
+installation of project modules, and unit testing.
+
+To create the Conda environment on Berkeley DataHub, run:
+
+```bash
+make env
+conda activate bpd-analysis
+```
+
+Once the environment is active, the following commands can be
+executed from the repository root:
+
+| Command | Description |
+|---|---|
+| `make setup` | Installs the project Python modules |
+| `make all`   | Executes all analysis notebooks and the main report in order |
+| `make test`  | Runs all project unit tests |
+| `make help`  | Displays available Makefile commands |
+
+Both `make all` and `make test` automatically install the project
+modules before execution.
 
 ## Testing
 Run the tests from the repository root with the `bpd-analysis` environment active, using the command `pytest`.
 
 ## Results
 - **Traffic safety analysis:** Areas with more police stops also had more traffic collisions (Spearman correlation of 0.84, with a 95% confidence interval of 0.78 to 0.88). The relationship held for vehicle (0.80), pedestrian (0.85), and bicycle stops (0.65, though there were only 469 bicycle stops), for injury collisions only (0.84), and in each full year from 2021 to 2025 (0.70 to 0.80).
-- **Crime trend analysis:** TODO
+- **Crime trend analysis:** Between 2016 and 2025, recorded nonviolent crime decreased by approximately 17.66%, while violent crime increased by 0.15%. Both crime classifications reached their highest annual counts in 2023 before their trends began to diverge. The log-linear regression model estimated an annual increase of 0.64% for violent crime and an annual decline of 0.86% for nonviolent crime. However, the difference in estimated growth trends was not statistically significant at the 5% significance level (p-value = 0.3564).
 - **Force race analysis:** Black subjects made up the largest share of reported use of force (45.57% of 2,199 unique subject-incident records), followed by White (28.51%) and Hispanic (15.46%) subjects, and they had the most records in every year from 2021 to 2025. Level 1 was the most common force level across groups, and Level 4 was extremely rare.
 - **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Burglary, stolen vehicle, and grand theft calls had report rates of 80-84%, while parking violation and wireless 911 calls were under 1%. Adding source, progress, and priority as predictors raises the AUC only slightly (0.869), while time and location add almost nothing. 
   
