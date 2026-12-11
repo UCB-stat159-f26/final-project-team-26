@@ -3,8 +3,6 @@
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD)
 
-## Project Website
-
 Our [project website](https://ucb-stat159-f26.github.io/final-project-team-26/) provides an overview of our research, individual analyses, main report, and team contributions. The website was developed using Quarto and is hosted through GitHub Pages. Visitors can also launch Binder directly from the website to reproduce our analyses in an interactive Jupyter environment.
 
 ## Overview
@@ -38,18 +36,18 @@ final-project-team-26/
 │
 ├── main.ipynb                     # Main report: summarizes and discusses all four analyses
 ├── contributions.ipynb            # Author contributions and personal reflections
-├── _quarto.yml                    # Website configuration
-├── index.qmd                      # Website homepage
 │
-├── website/                       # Everything used to build the Quarto website
-│   └── styles.css                 # Custom website styling (navigation and heading colors)
+├── _quarto.yml                    # Website configuration (navigation, theme, page list)
+├── index.qmd                      # Website homepage
+├── styles.css                     # Website styling (colors, cards, navigation)
+├── _freeze/                       # Saved Quarto outputs so the website rebuilds consistently
 │
 ├── notebooks/                     # Analysis notebooks, one section per research question
 │   ├── 01_traffic_safety_cleaning.ipynb   # Cleans stop and collision data
 │   ├── 01_traffic_safety_analysis.ipynb   # Stops vs. collisions analysis
 │   ├── 02_crime_trend_analysis.ipynb      # Crime trends analysis
 │   ├── 03_use_of_force.ipynb              # Use of force by race analysis
-│   └── 04_calls_for_service.ipynb         # Call outcomes analysis 
+│   └── 04_calls_for_service.ipynb         # Calls outcome analysis
 │
 ├── src/                           # Functions imported by the notebooks
 │   ├── calls_outcome_analysis.py          # Calls for service functions
@@ -65,6 +63,11 @@ final-project-team-26/
 │
 ├── data/
 │   ├── raw/                       # Original files downloaded from the Berkeley Police Transparency Hub
+│   │   ├── calls_for_service/
+│   │   ├── crime_data/
+│   │   ├── stop_data/
+│   │   ├── traffic_safety/
+│   │   └── use_of_force/
 │   └── processed/                 # Cleaned datasets saved by the analysis notebooks
 │       ├── calls_for_service/
 │       ├── crime_cases/
@@ -74,7 +77,7 @@ final-project-team-26/
 └── outputs/                       # Figures and tables saved by the analysis notebooks
     ├── calls_for_service/
     ├── traffic_safety/
-	├── crime_cases/
+    ├── crime_cases/
     └── use_of_force/
 ```
 
@@ -99,7 +102,7 @@ The raw data comes from the [Berkeley Police Transparency Hub](https://bpd-trans
 
 ## Running the Analysis
 
-You can also run the notebooks by hand from the [`notebooks/`](notebooks/) folder. Run each analysis notebook in order:
+You can run the notebooks by hand from the [`notebooks/`](notebooks/) folder. Run each analysis notebook in order:
 
 1. [`01_traffic_safety_cleaning.ipynb`](notebooks/01_traffic_safety_cleaning.ipynb)
 2. [`01_traffic_safety_analysis.ipynb`](notebooks/01_traffic_safety_analysis.ipynb)
@@ -140,8 +143,8 @@ Run the tests from the repository root with the `bpd-analysis` environment activ
 ## Results
 - **Traffic safety analysis:** Areas with more police stops also had more traffic collisions (Spearman correlation of 0.84, with a 95% confidence interval of 0.78 to 0.88). The relationship held for vehicle (0.80), pedestrian (0.85), and bicycle stops (0.65, though there were only 469 bicycle stops), for injury collisions only (0.84), and in each full year from 2021 to 2025 (0.70 to 0.80).
 - **Crime trend analysis:** Between 2016 and 2025, recorded nonviolent crime decreased by approximately 17.66%, while violent crime increased by 0.15%. Both crime classifications reached their highest annual counts in 2023 before their trends began to diverge. The log-linear regression model estimated an annual increase of 0.64% for violent crime and an annual decline of 0.86% for nonviolent crime. However, the difference in estimated growth trends was not statistically significant at the 5% significance level (p-value = 0.3564).
-- **Force race analysis:** Black subjects made up the largest share of reported use of force (45.57% of 2,199 unique subject-incident records), followed by White (28.51%) and Hispanic (15.46%) subjects, and they had the most records in every year from 2021 to 2025. Level 1 was the most common force level across groups, and Level 4 was extremely rare.
-- **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Burglary, stolen vehicle, and grand theft calls had report rates of 80-84%, while parking violation and wireless 911 calls were under 1%. Adding source, progress, and priority as predictors raises the AUC only slightly (0.869), while time and location add almost nothing.
+- **Use of force analysis:** Black subjects made up the largest share of reported use of force (45.57% of 2,199 unique subject-incident records), followed by White (28.51%) and Hispanic (15.46%) subjects, and they had the most records in every year from 2021 to 2025. Level 1 was the most common force level across groups, and Level 4 was extremely rare.
+- **Calls for service analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Burglary, stolen vehicle, and grand theft calls had report rates of 80-84%, while parking violation and wireless 911 calls were under 1%. Adding source, progress, and priority as predictors raises the AUC only slightly (0.869), while time and location add almost nothing.
 
 ## Website
 
