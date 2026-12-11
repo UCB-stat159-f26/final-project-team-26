@@ -163,7 +163,7 @@ by running the following command from the repository root:
 quarto render
 ```
 
-The rendered website is generated in the `_site/` directory.
+Rendering the website creates a local `_site/` folder, which is not tracked by git.
 The website is published using GitHub Pages.
   
 ## License
