@@ -155,7 +155,7 @@ AI recommended separating the analysis into these functions:
 - `to_local_time()` — Convert UTC timestamps to Berkeley time and add hour, weekday, month, year, and season columns.
 - `clean_priority()` — Shorten priority labels such as "Level 2" to "P2".
 - `build_outcome_flags()` — Create the `report_created` indicator, which is 1 if the disposition shows a case, incident report, or arrest was written and 0 otherwise.
-- `drop_columns()` — Remove online reports and calls with no recorded outcome.
+- `drop_rows()` — Remove online reports and calls with no recorded outcome.
 - `group_call_types()` — Keep the most common call types and label the rest as "Other".
 
 ### 3. Debugging
