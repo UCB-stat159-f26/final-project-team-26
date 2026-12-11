@@ -17,7 +17,7 @@ This project uses datasets from the [Berkeley Police Transparency Hub](https://b
 
 The raw datasets for each of these analyses can be found in [`data/raw/`](data/raw/) and the cleaned datasets can be found in [`data/processed/`](data/processed/).
 
-**Note:** The Transparency Hub updates its datasets over time, so a new download may have more rows than the ones used here. Refer to the `Date Downloaded` column for the dates these datasets were downloaded.
+**Note:** The Transparency Hub updates its datasets over time, so a new download may contain more rows than the data used in this project. The `Date Downloaded` column above shows when each dataset was downloaded.
 
 ## Motivation
 
