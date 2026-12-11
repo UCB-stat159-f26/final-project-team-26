@@ -1,0 +1,84 @@
+# AI Documentation — STAT 159 Final Project, Team 26
+
+## AI Documentation for Crime Trend Analysis
+
+**Author:** Mireya Abeywardane
+
+**Model:** ChatGPT by OpenAI
+
+AI was used to help organize my code structure and determine which functions would be most appropriate to include in my `src/` directory. I wanted to ensure that my analysis was organized, modular, and reproducible while avoiding unnecessary or repetitive code.
+
+### 1. Function Development and Code Organization
+
+AI helped me determine which components of my analysis would be beneficial to separate into reusable functions rather than having all of my code directly within my analysis notebook.
+
+**Input (paraphrased):** Which functions would be best to include in my source file to keep my crime trend analysis organized?
+
+**Output (summarized):**
+
+AI recommended separating the following components into individual functions:
+
+- `classify_crime()` — Classify incidents as violent, nonviolent, or unclassified.
+- `clean_crime_data()` — Clean and filter the original crime dataset.
+- `aggregate_crime()` — Aggregate crime counts annually by crime classification.
+- `normalize_crime()` — Normalize annual crime counts relative to the baseline year.
+
+These functions were incorporated into `src/crime_trend_analysis.py` and evaluated using unit tests.
+
+### 2. Code Structure and Output Organization
+
+AI also helped me simplify the structure of my code, improve the clarity of table column names, and determine which statistical outputs were necessary to retain.
+
+**Input (paraphrased):** How can I simplify my code and only keep the necessary outputs so that my repository does not become disorganized?
+
+**Output (summarized):**
+
+AI recommended maintaining intermediate calculations within the analysis notebook while only exporting the tables and visualizations that were most relevant to the research question. It also suggested using consistent naming conventions throughout the outputs directory and removing redundant saving statements.
+
+### 3. Repository Structure and Reproducibility
+
+AI was also used to assist with the structure of the Makefile, troubleshooting Git commands, and organizing the repository. This helped me understand how to automate notebook execution, update the project environment, and execute the group's unit tests.
+
+AI-assisted code was reviewed and evaluated through notebook execution, unit testing, and examination of the generated outputs.
+
+---
+
+## AI Documentation for Traffic Safety Analysis
+
+**Author:** Zacharia Makari
+
+**Model:** [Fill in AI tool and model used]
+
+**Description of AI Usage:** [Fill in]
+
+**Input:** [Fill in]
+
+**Output:** [Fill in]
+
+---
+
+## AI Documentation for Use of Force Analysis
+
+**Author:** Kandra Chau
+
+**Model:** [Fill in AI tool and model used]
+
+**Description of AI Usage:** [Fill in]
+
+**Input:** [Fill in]
+
+**Output:** [Fill in]
+
+---
+
+## AI Documentation for Calls for Service Analysis
+
+**Author:** Lily Ridley
+
+**Model:** [Fill in AI tool and model used]
+
+**Description of AI Usage:** [Fill in]
+
+**Input:** [Fill in]
+
+**Output:** [Fill in]
