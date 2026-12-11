@@ -2,8 +2,8 @@
 
 We license this project using the Reproducible Research Standard (Stodden, 2009),
 as recommended in class. This means each part of the project is covered by the
-license that best fits it, so others can freely reuse our work as long as they
-credit us.
+license that best fits it, so others can freely reuse under the respective 
+licensing conditions outlined below.
 
 -------------------------------------------------------------------------------
 1. CODE
@@ -47,6 +47,8 @@ https://creativecommons.org/licenses/by/4.0/
 Covers the cleaned data in data/processed/ and the tables saved in outputs/.
 Dedicated to the public domain under Creative Commons Zero 1.0 Universal (CC0 1.0):
 https://creativecommons.org/publicdomain/zero/1.0/
+
+This dedication applies only to rights held by the project authors and does not override any rights or licensing conditions associated with the original BPD datasets.
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
