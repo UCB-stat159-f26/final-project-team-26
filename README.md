@@ -68,7 +68,7 @@ final-project-team-26/
 ├── data/
 │   ├── raw/                       # Original files downloaded from the Berkeley Police Transparency Hub
 │   │   ├── calls_for_service/
-│   │   ├── crime_data/
+│   │   ├── crime_cases/
 │   │   ├── stop_data/
 │   │   ├── traffic_safety/
 │   │   └── use_of_force/
