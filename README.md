@@ -88,9 +88,22 @@ final-project-team-26/
 ```
 
 ## Setup
-1. Clone the repository: `git clone https://github.com/UCB-stat159-f26/final-project-team-26.git`, then move into it with `cd final-project-team-26`.
-2. From the repository root, create the environment with `conda env create -f environment.yml`, then activate it with `conda activate bpd-analysis`.
-3. The environment also installs the modules in `src/` (through `pyproject.toml`), so the notebooks can import them. 
+
+1. Clone the repository and move into it:
+
+   ```bash
+   git clone https://github.com/UCB-stat159-f26/final-project-team-26.git
+   cd final-project-team-26
+   ```
+
+2. From the repository root, create and activate the environment:
+
+   ```bash
+   conda env create -f environment.yml
+   conda activate bpd-analysis
+   ```
+
+3. The environment also installs the modules in `src/` (through `pyproject.toml`), so the notebooks can import them.
 
 ## Running the Analysis
 
@@ -103,6 +116,8 @@ You can run the notebooks by hand from the [`notebooks/`](notebooks/) folder. Ru
 5. [`04_calls_for_service.ipynb`](notebooks/04_calls_for_service.ipynb)
 
 Then, run the [`main.ipynb`](main.ipynb) report, which reads the figures and data that the analysis notebooks save.
+
+Alternatively, `make all` runs all of these notebooks in order. See the Makefile Instructions below.
 
 ## Makefile Instructions
 
@@ -155,7 +170,7 @@ quarto render
 ```
 
 Rendering the website creates a local `_site/` folder, which is not tracked by git.
-The website is published using GitHub Pages.
+The website is published using GitHub Pages at [https://ucb-stat159-f26.github.io/final-project-team-26/](https://ucb-stat159-f26.github.io/final-project-team-26/).
   
 ## License
 This project follows the Reproducible Research Standard: code is under the BSD 3-Clause License, text and figures are under CC BY 4.0, and our processed data is under CC0. The raw BPD data is not covered. See [LICENSE](LICENSE) for details.
