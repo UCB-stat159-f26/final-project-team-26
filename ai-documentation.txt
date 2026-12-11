@@ -111,10 +111,89 @@ Following these recommendations, I successfully launched the project through Bin
 
 **Author:** Lily Ridley
 
-**Model:** [Fill in AI tool and model used]
+**Model:** Claude Sonnet 5.5 by Anthropic
 
-**Description of AI Usage:** [Fill in]
+AI was used to help me structure my code and make modeling decisions for the calls for service analysis, as well as assisting with the README structure and the design of the website. I used AI to help me understand and decide on methods for my analysis rather than having it just do the analysis for me.
 
-**Input:** [Fill in]
+### 1. Analysis Design and Modeling
 
-**Output:** [Fill in]
+AI helped me define a measurable outcome for the analysis (whether a police report was written) from the comma-separated disposition tags in the data, how to clean the dataset, and what the modeling process should look like.
+
+**Input (paraphrased):** How can I measure whether a report was written, and how can I tell which call characteristics predict it?
+
+**Output (summarized):**
+
+AI recommended the following:
+
+- Building a report indicator from the disposition tags and removing calls with missing or online-only dispositions
+- Training on earlier years and testing on later years, and evaluating with AUC
+- Comparing nested models and dropping one group of predictors at a time to see how much each adds
+
+### 2. Source Module and Unit Tests
+
+AI helped me decide which parts of my cleaning and analysis code to move into reusable functions in `src/calls_outcome_analysis.py`, and helped me write unit tests for them in `tests/test_calls_outcome_analysis.py`.
+
+AI recommended separating the analysis into these functions:
+
+- `to_local_time()` — Convert UTC timestamps to Berkeley time and add hour, weekday, month, year, and season columns.
+- `clean_priority()` — Shorten priority labels such as "Level 2" to "P2".
+- `build_outcome_flags()` — Create the `report_created` indicator, which is 1 if the disposition shows a case, incident report, or arrest was written and 0 otherwise.
+- `drop_columns()` — Remove online reports and calls with no recorded outcome.
+- `group_call_types()` — Keep the most common call types and label the rest as "Other".
+
+### 3. Debugging
+
+AI helped me troubleshoot errors in my notebook, including import errors, column name mismatches, syntax errors, and a truncated raw data file. I fixed these by re-downloading the full dataset and correcting my code.
+
+### 4. README and Repository Structure
+
+AI helped me structure the README, including the overview table of our research questions and the repository structure section. I used it to format these sections in markdown and to keep them consistent with the actual files in our repository.
+
+**Input (paraphrased):** Can you make a markdown table for the README overview with each team member's research question, the data used, the date it was downloaded, and the owner?
+
+**Output (summarized):**
+
+AI produced a fillable markdown table that I completed with our team's information, with one row per research question and links to each dataset. For example:
+
+```markdown
+| Question | Data | Date Downloaded | Owner |
+|---|---|---|---|
+| Which call characteristics are associated with a police report being written, and how well can they predict it? | [Calls for Service](link) | Date | Lily |
+```
+
+**Input (paraphrased):** Can you make a markdown repository structure with comments that describe each file and folder?
+
+**Output (summarized):**
+
+AI produced a tree of the repository inside a code block, with space for a short comment on each file, and some example comments:
+
+```
+final-project-team-26/
+├── README.md              # Project overview, setup, and how to run the analysis
+├── environment.yml        # Conda environment with all dependencies
+├── notebooks/             # Analysis notebooks, one section per research question
+├── src/                   # Functions imported by the notebooks
+└── tests/                 # Tests for the functions in src/
+```
+
+AI also helped me fix markdown rendering problems, such as tables and trees that did not display correctly, and update the structure when we reorganized the website files. I checked the final structure against the files in our repository and filled in the details myself.
+
+### 5. Website, Git, and Quarto Troubleshooting
+
+AI helped me fix errors in the Quarto configuration, resolve broken links by reorganizing the website files, and suggest colors and fonts for the site. It also assisted me in cleaning up the repository and merging changes from my teammates.
+
+**Input (paraphrased):** Quarto shows "Unable to resolve link target" warnings when I render my website, because my notebooks are outside the website folder. Why can't I just use `../` in the file paths?
+
+**Output (summarized):**
+
+AI explained that Quarto only includes files inside the folder that contains `_quarto.yml`, so files outside it cannot be rendered or linked, and `../` paths do not work around this. It recommended moving `_quarto.yml`, `index.qmd`, `styles.css`, and `_freeze/` to the repository root so that all notebooks are inside the website project.
+
+**Input (paraphrased):** Quarto gives me an error that the property `right` in my navbar is invalid, and later a YAML indentation error. How do I fix it?
+
+**Output (summarized):**
+
+AI identified that the `right:` section had been pasted inside the `left:` list because of incorrect indentation, and provided a corrected section for `_quarto.yml`. When the error came back, it suggested that the editor was adding extra indentation when I pasted, and recommended writing the file from the terminal instead.
+
+I also used AI for suggestions on fonts, colors, and spacing, which I tried in the local preview and adjusted until I liked the result.
+
+AI-assisted code and text were reviewed by running my notebook and tests, comparing the results with the outputs, and previewing the website locally.
