@@ -17,6 +17,8 @@ This project uses datasets from the [Berkeley Police Transparency Hub](https://b
 
 The raw datasets for each of these analyses can be found in [`data/raw/`](data/raw/) and the cleaned datasets can be found in [`data/processed/`](data/processed/).
 
+**Note:** The Transparency Hub updates its datasets over time, so a new download may have more rows than the ones used here. Refer to the `Date Downloaded` column for the dates these datasets were downloaded.
+
 ## Motivation
 
 Understanding patterns in police activity is important for evaluating public safety, policing practices, and the allocation of public resources. Using publicly available data from the Berkeley Police Department's Transparency Hub, our project investigates the relationship between traffic stops and collisions, changes in violent and nonviolent crime, racial differences in reported use of force, and the characteristics of calls that result in police reports. Together, these analyses aim to provide a better understanding of policing patterns and public safety in Berkeley through data-driven research.
@@ -89,20 +91,6 @@ final-project-team-26/
 1. Clone the repository: `git clone https://github.com/UCB-stat159-f26/final-project-team-26.git`, then move into it with `cd final-project-team-26`.
 2. From the repository root, create the environment with `conda env create -f environment.yml`, then activate it with `conda activate bpd-analysis`.
 3. The environment also installs the modules in `src/` (through `pyproject.toml`), so the notebooks can import them. 
-
-## Data
-
-The raw data comes from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search). The raw files are in [`data/raw/`](data/raw/), and the cleaned versions saved by the notebooks are in [`data/processed/`](data/processed/).
-
-### Data Sources
-
-- [Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data)
-- [Traffic Safety Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety)
-- [Crime Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/crimes)
-- [Use of Force Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/use-of-force)
-- [Calls for Service Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats)
-
-**Note:** The Transparency Hub updates its datasets over time, so a new download may have more rows than the ones used here. Refer to the `Date Downloaded` column in the `Overview` section for the dates these datasets were downloaded.
 
 ## Running the Analysis
 
