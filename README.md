@@ -3,7 +3,9 @@
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD)
 
-Website: TODO
+## Project Website
+
+Our [project website](https://ucb-stat159-f26.github.io/final-project-team-26/) provides an overview of our research, individual analyses, main report, and team contributions. The website was developed using Quarto and is hosted through GitHub Pages. Visitors can also launch Binder directly from the website to reproduce our analyses in an interactive Jupyter environment.
 
 ## Overview
 This project uses datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search) to ask four questions about how policing in Berkeley shows up in the data. Each team member investigated one question, and the [`main.ipynb`](main.ipynb) report brings the results together.
