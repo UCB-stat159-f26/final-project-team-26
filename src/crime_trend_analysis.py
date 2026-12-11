@@ -32,7 +32,7 @@ NONVIOLENT_CRIMES = [
 
 
 def classify_crime(incident_type):
-      """Classify a reported crime incident by its offense description.
+    """Classify a reported crime incident by its offense description.
 
     Parameters
     ----------
@@ -54,7 +54,7 @@ def classify_crime(incident_type):
 
 
 def clean_crime_data(df, start_year=2016, end_year=2025):
-     """Clean and filter reported crime cases within Berkeley.
+    """Clean and filter reported crime cases within Berkeley.
 
     Parameters
     ----------
@@ -97,7 +97,7 @@ def clean_crime_data(df, start_year=2016, end_year=2025):
 
 
 def aggregate_crime(df):
-     """Aggregate reported crime counts annually by crime category.
+    """Aggregate reported crime counts annually by crime category.
 
     Parameters
     ----------
