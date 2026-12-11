@@ -4,7 +4,7 @@ from calls_outcome_analysis import (
     to_local_time,
     clean_priority,
     build_outcome_flags,
-    drop_columns,
+    drop_rows,
     group_call_types)
 
 def test_daylight_savings():
@@ -32,7 +32,7 @@ def test_select_analysis_sample():
     df = pd.DataFrame({
         "Source": ["Telephone", "OnLine", "911 Call"],
         "Dispositions": ["Incident Report", "Incident Report", None]})
-    out = drop_columns(build_outcome_flags(df))
+    out = drop_rows(build_outcome_flags(df))
     assert out["Source"].tolist() == ["Telephone"]
 
 def test_group_call_types():
