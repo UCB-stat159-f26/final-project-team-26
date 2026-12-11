@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Temporal Patterns in Violent and Nonviolent Crime in Berkeley – Patterns in Berkeley Policing</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-57c427be20fad7b851b767b23a147c4a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../website/styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Patterns in Berkeley Policing</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../main.html"> 
+<span class="menu-text">Main Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="../notebooks/01_traffic_safety_cleaning.html">
+ <span class="dropdown-text">Traffic Safety Cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/01_traffic_safety_analysis.html">
+ <span class="dropdown-text">Traffic Safety Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/02_crime_trend_analysis.html">
+ <span class="dropdown-text">Crime Trends</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/03_use_of_force.html">
+ <span class="dropdown-text">Use of Force</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/04_calls_for_service.html">
+ <span class="dropdown-text">Calls for Service</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../contributions.html"> 
+<span class="menu-text">Contributions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UCB-stat159-f26/final-project-team-26"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD"> 
+<span class="menu-text">Binder</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notebooks/01_traffic_safety_cleaning.html">Research Analyses</a></li><li class="breadcrumb-item"><a href="../notebooks/02_crime_trend_analysis.html">Crime Trends</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../main.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Report</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Research Analyses</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/01_traffic_safety_cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traffic Safety Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/01_traffic_safety_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traffic Safety Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/02_crime_trend_analysis.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Crime Trends</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/03_use_of_force.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Use of Force</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/04_calls_for_service.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calls for Service</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">About the Project</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributions and Reflections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-loading-and-exploration" id="toc-data-loading-and-exploration" class="nav-link" data-scroll-target="#data-loading-and-exploration">Data Loading and Exploration</a>
+  <ul class="collapse">
+  <li><a href="#assessing-data-quality" id="toc-assessing-data-quality" class="nav-link" data-scroll-target="#assessing-data-quality">Assessing Data Quality</a></li>
+  <li><a href="#examining-case-identifiers" id="toc-examining-case-identifiers" class="nav-link" data-scroll-target="#examining-case-identifiers">Examining Case Identifiers</a></li>
+  <li><a href="#distribution-of-recorded-incident-types" id="toc-distribution-of-recorded-incident-types" class="nav-link" data-scroll-target="#distribution-of-recorded-incident-types">Distribution of Recorded Incident Types</a></li>
+  <li><a href="#geographic-coverage" id="toc-geographic-coverage" class="nav-link" data-scroll-target="#geographic-coverage">Geographic Coverage</a></li>
+  </ul></li>
+  <li><a href="#data-cleaning-and-preprocessing" id="toc-data-cleaning-and-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-and-preprocessing">Data Cleaning and Preprocessing</a>
+  <ul class="collapse">
+  <li><a href="#crime-classification" id="toc-crime-classification" class="nav-link" data-scroll-target="#crime-classification">Crime Classification</a></li>
+  <li><a href="#evaluating-the-effect-of-preprocessing" id="toc-evaluating-the-effect-of-preprocessing" class="nav-link" data-scroll-target="#evaluating-the-effect-of-preprocessing">Evaluating the Effect of Preprocessing</a></li>
+  <li><a href="#saving-the-processed-dataset" id="toc-saving-the-processed-dataset" class="nav-link" data-scroll-target="#saving-the-processed-dataset">Saving the Processed Dataset</a></li>
+  </ul></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a>
+  <ul class="collapse">
+  <li><a href="#how-have-violent-and-nonviolent-crime-trends-in-berkeley-changed-between-2016-and-2025-and-do-their-rates-of-growth-differ-significantly" id="toc-how-have-violent-and-nonviolent-crime-trends-in-berkeley-changed-between-2016-and-2025-and-do-their-rates-of-growth-differ-significantly" class="nav-link" data-scroll-target="#how-have-violent-and-nonviolent-crime-trends-in-berkeley-changed-between-2016-and-2025-and-do-their-rates-of-growth-differ-significantly">How have violent and nonviolent crime trends in Berkeley changed between 2016 and 2025, and do their rates of growth differ significantly?</a></li>
+  <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis">Statistical Analysis</a></li>
+  <li><a href="#normalization-of-annual-crime-counts" id="toc-normalization-of-annual-crime-counts" class="nav-link" data-scroll-target="#normalization-of-annual-crime-counts">Normalization of Annual Crime Counts</a></li>
+  <li><a href="#annual-growth-rates" id="toc-annual-growth-rates" class="nav-link" data-scroll-target="#annual-growth-rates">Annual Growth Rates</a></li>
+  <li><a href="#long-term-growth-comparison" id="toc-long-term-growth-comparison" class="nav-link" data-scroll-target="#long-term-growth-comparison">Long-Term Growth Comparison</a></li>
+  </ul></li>
+  <li><a href="#regression-analysis" id="toc-regression-analysis" class="nav-link" data-scroll-target="#regression-analysis">Regression Analysis</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-of-regression-results" id="toc-interpretation-of-regression-results" class="nav-link" data-scroll-target="#interpretation-of-regression-results">Interpretation of Regression Results</a></li>
+  <li><a href="#hypothesis-testing" id="toc-hypothesis-testing" class="nav-link" data-scroll-target="#hypothesis-testing">Hypothesis Testing</a></li>
+  <li><a href="#interpretation-of-hypothesis-test" id="toc-interpretation-of-hypothesis-test" class="nav-link" data-scroll-target="#interpretation-of-hypothesis-test">Interpretation of Hypothesis Test</a></li>
+  <li><a href="#visualization-of-estimated-regression-trends" id="toc-visualization-of-estimated-regression-trends" class="nav-link" data-scroll-target="#visualization-of-estimated-regression-trends">Visualization of Estimated Regression Trends</a></li>
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization">Visualization</a></li>
+  <li><a href="#results-and-discussion" id="toc-results-and-discussion" class="nav-link" data-scroll-target="#results-and-discussion">Results and Discussion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notebooks/01_traffic_safety_cleaning.html">Research Analyses</a></li><li class="breadcrumb-item"><a href="../notebooks/02_crime_trend_analysis.html">Crime Trends</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Temporal Patterns in Violent and Nonviolent Crime in Berkeley</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This analysis examines reported crime using the Berkeley PD Cases 2016 to Current dataset provided by the Berkeley Police Transparency Hub. We plan to investigate how violent and nonviolent crime trends have changed over time in Berkeley, California. Specifically, this analysis aims to examine the frequency and distribution of reported crimes, compares their proportional changes over time, and investigates whether violent and nonviolent crimes have experienced statistically different rates of change between 2016 and 2025.</p>
+<p>For the work of this analysis, we plan to use Pandas, NumPy, Matplotlib, Seaborn, and Statsmodels via Jupyter Notebook, as well as a Python 3 kernel. The cleaning and outcome-building steps can be found in <code>src/crime_trend_analysis.py</code> and are tested in <code>tests/test_crime_trend_analysis.py</code>.</p>
+</section>
+<section id="data-loading-and-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="data-loading-and-exploration">Data Loading and Exploration</h2>
+<p>Prior to conducting the analysis, we plan to determine if there are any potential quality issues and identify the correct preprocessing steps by looking into the dataset’s temporal coverage, missing values, variables, and structure.</p>
+<p>Importing the libraries that we plan to use for this analysis:</p>
+<div id="2446f2ea-b003-403c-b030-dce87befc5e2" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import the necessary libraries and functions</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Load in the dataset:</p>
+<div id="63c01cb2-9680-4b61-8f6c-a797673aedbc" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># File paths for raw data, processed data, and outputs</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>raw_path <span class="op">=</span> Path(<span class="st">"../data/raw/crime_data/crime_cases.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>processed_path <span class="op">=</span> Path(<span class="st">"../data/processed/crime_cases/cleaned_crime.csv"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>outputs_path <span class="op">=</span> Path(<span class="st">"../outputs/crime_cases"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Create directories for processed data and analysis outputs</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>processed_path.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>outputs_path.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the raw crime dataset</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(raw_path)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Preview the first five records</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Case_Number</th>
+<th data-quarto-table-cell-role="th">Occurred_Datetime</th>
+<th data-quarto-table-cell-role="th">Incident_Type</th>
+<th data-quarto-table-cell-role="th">Statute</th>
+<th data-quarto-table-cell-role="th">Statute_Description</th>
+<th data-quarto-table-cell-role="th">Statute_Type</th>
+<th data-quarto-table-cell-role="th">Block_Address</th>
+<th data-quarto-table-cell-role="th">City</th>
+<th data-quarto-table-cell-role="th">ZIP_Code</th>
+<th data-quarto-table-cell-role="th">ObjectId</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2025-00021341</td>
+<td>2025/05/11 06:00:00+00</td>
+<td>Disturbance</td>
+<td>PC 602(I)</td>
+<td>TRESPASS:&nbsp;&nbsp;DESTROY FENCE</td>
+<td>Penal Code</td>
+<td>2100 CENTER ST</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2021-00013841</td>
+<td>2021/03/30 00:10:00+00</td>
+<td>Theft Misdemeanor (Under $950)</td>
+<td>PC 484 (A)</td>
+<td>Petty Theft</td>
+<td>Penal Code</td>
+<td>2100 CENTER ST</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2025-00017162</td>
+<td>2025/04/17 03:05:00+00</td>
+<td>Disturbance</td>
+<td>PC 594(A)(1)</td>
+<td>VANDALISM:DEFACE PROPERTY</td>
+<td>Penal Code</td>
+<td>2100 SHATTUCK AVE</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2021-00090675</td>
+<td>2021/03/26 21:30:00+00</td>
+<td>Burglary Commercial</td>
+<td>PC 459</td>
+<td>Burglary</td>
+<td>Penal Code</td>
+<td>2100 CENTER ST</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2021-00013203</td>
+<td>2021/03/26 18:30:00+00</td>
+<td>Disturbance</td>
+<td>PC 422</td>
+<td>THREATEN CRIME W/INTENT TO TERRORIZE</td>
+<td>Penal Code</td>
+<td>2100 SHATTUCK AVE</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>As a standard data cleaning procedure, we want to look at the column names:</p>
+<div id="0dc3dde2-11ef-425a-83e8-cab23b108c55" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine the column names in the dataset</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df.columns.tolist()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>['Case_Number',
+ 'Occurred_Datetime',
+ 'Incident_Type',
+ 'Statute',
+ 'Statute_Description',
+ 'Statute_Type',
+ 'Block_Address',
+ 'City',
+ 'ZIP_Code',
+ 'ObjectId']</code></pre>
+</div>
+</div>
+<p>After loading the dataset, we want to use df.info() to examine the column names and data types.</p>
+<div id="f734a2d3-12c5-4d99-ace2-bdb9f01c96f1" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine the dataset's structure and data types</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df.info()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 146882 entries, 0 to 146881
+Data columns (total 10 columns):
+ #   Column               Non-Null Count   Dtype
+---  ------               --------------   -----
+ 0   Case_Number          146882 non-null  str  
+ 1   Occurred_Datetime    146881 non-null  str  
+ 2   Incident_Type        146882 non-null  str  
+ 3   Statute              146882 non-null  str  
+ 4   Statute_Description  146882 non-null  str  
+ 5   Statute_Type         146837 non-null  str  
+ 6   Block_Address        142727 non-null  str  
+ 7   City                 146882 non-null  str  
+ 8   ZIP_Code             146882 non-null  int64
+ 9   ObjectId             146882 non-null  int64
+dtypes: int64(2), str(8)
+memory usage: 29.6 MB</code></pre>
+</div>
+</div>
+<p>In order to determine if we have run into any potential data quality issues, we examine the number of missing values in each column.</p>
+<section id="assessing-data-quality" class="level3">
+<h3 class="anchored" data-anchor-id="assessing-data-quality">Assessing Data Quality</h3>
+<p>In order to determine whether missing observations could impact our analysis, we examine potential data quality issues such as the frequency and percentage of missing values in each column.</p>
+<div id="b60c36ee-562f-4d62-99e3-f7af44a66f6e" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the frequency and percentage of missing values</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>missing_count <span class="op">=</span> df.isna().<span class="bu">sum</span>()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>missing_percentage <span class="op">=</span> df.isna().mean() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>missing_values_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Missing Count"</span>: missing_count,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Missing Percentage"</span>: missing_percentage</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>missing_values_df.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Missing Count</th>
+<th data-quarto-table-cell-role="th">Missing Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Case_Number</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Occurred_Datetime</th>
+<td>1</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Incident_Type</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Statute</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Statute_Description</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Statute_Type</th>
+<td>45</td>
+<td>0.03</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Block_Address</th>
+<td>4155</td>
+<td>2.83</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">City</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ZIP_Code</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ObjectId</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="examining-case-identifiers" class="level3">
+<h3 class="anchored" data-anchor-id="examining-case-identifiers">Examining Case Identifiers</h3>
+<p>When examining the cases, we want to prevent the overcounting of crimes and determine the proper unit of analysis. We must look into repeated records and the amount of unique case identifiers to account for the possibility that multiple different offences may be associated with the same police case.</p>
+<div id="6b9c8441-cede-4f48-8fe4-310a58afe610" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine the number of unique and repeated cases</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Total records:"</span>, <span class="bu">len</span>(df))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Unique cases:"</span>, df[<span class="st">"Case_Number"</span>].nunique())</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Repeated case numbers:"</span>, df[<span class="st">"Case_Number"</span>].duplicated().<span class="bu">sum</span>())</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Exact duplicate rows:"</span>, df.duplicated().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Total records: 146882
+Unique cases: 107305
+Repeated case numbers: 39577
+Exact duplicate rows: 0</code></pre>
+</div>
+</div>
+<div id="4b68a0de-bedb-4832-bc26-5745400724c0" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine a sample of records with repeated case numbers</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>repeated_cases <span class="op">=</span> df[df[<span class="st">"Case_Number"</span>].duplicated(keep<span class="op">=</span><span class="va">False</span>)]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>repeated_cases.sort_values(<span class="st">"Case_Number"</span>).head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Case_Number</th>
+<th data-quarto-table-cell-role="th">Occurred_Datetime</th>
+<th data-quarto-table-cell-role="th">Incident_Type</th>
+<th data-quarto-table-cell-role="th">Statute</th>
+<th data-quarto-table-cell-role="th">Statute_Description</th>
+<th data-quarto-table-cell-role="th">Statute_Type</th>
+<th data-quarto-table-cell-role="th">Block_Address</th>
+<th data-quarto-table-cell-role="th">City</th>
+<th data-quarto-table-cell-role="th">ZIP_Code</th>
+<th data-quarto-table-cell-role="th">ObjectId</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64975</th>
+<td>2016-00000005</td>
+<td>2016/01/01 08:28:00+00</td>
+<td>Alcohol Related Offense</td>
+<td>VC 23152 (b)</td>
+<td>DUI:&nbsp;&nbsp;Unlawful to drive vehicle with 0.08% BAC...</td>
+<td>Vehicle Code</td>
+<td>BOWDITCH ST&nbsp;&nbsp;&amp;&nbsp;&nbsp;DURANT AVE</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>64976</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">64976</th>
+<td>2016-00000005</td>
+<td>2016/01/01 08:28:00+00</td>
+<td>Alcohol Related Offense</td>
+<td>VC 23152 (a)</td>
+<td>DUI:&nbsp;&nbsp;Under the influence of any alcoholic bev...</td>
+<td>Vehicle Code</td>
+<td>BOWDITCH ST&nbsp;&nbsp;&amp;&nbsp;&nbsp;DURANT AVE</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>64977</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24672</th>
+<td>2016-00000101</td>
+<td>2016/01/02 00:30:00+00</td>
+<td>Domestic violence</td>
+<td>PC 236</td>
+<td>False Imprisonment</td>
+<td>Penal Code</td>
+<td>1700 SHATTUCK AVE</td>
+<td>BERKELEY</td>
+<td>94709</td>
+<td>24673</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">24673</th>
+<td>2016-00000101</td>
+<td>2016/01/02 00:30:00+00</td>
+<td>Domestic violence</td>
+<td>PC 211</td>
+<td>Robbery</td>
+<td>Penal Code</td>
+<td>1700 SHATTUCK AVE</td>
+<td>BERKELEY</td>
+<td>94709</td>
+<td>24674</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24674</th>
+<td>2016-00000101</td>
+<td>2016/01/02 00:30:00+00</td>
+<td>Domestic violence</td>
+<td>PC 273.5 (a)</td>
+<td>Corporal injury on spouse or cohabitant (hospi...</td>
+<td>Penal Code</td>
+<td>1700 SHATTUCK AVE</td>
+<td>BERKELEY</td>
+<td>94709</td>
+<td>24675</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">106467</th>
+<td>2016-00000141</td>
+<td>2016/01/02 04:00:00+00</td>
+<td>Gun/Weapon</td>
+<td>PC 25850 (c)</td>
+<td>Carrying a loaded firearm in public with prior...</td>
+<td>Penal Code</td>
+<td>3200 SACRAMENTO ST</td>
+<td>BERKELEY</td>
+<td>94702</td>
+<td>106468</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">106474</th>
+<td>2016-00000141</td>
+<td>2016/01/02 04:00:00+00</td>
+<td>Gun/Weapon</td>
+<td>PC 29800 (a)</td>
+<td>Felon or addict possess a firearm</td>
+<td>Penal Code</td>
+<td>3200 SACRAMENTO ST</td>
+<td>BERKELEY</td>
+<td>94702</td>
+<td>106475</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">106525</th>
+<td>2016-00000141</td>
+<td>2016/01/02 04:00:00+00</td>
+<td>Gun/Weapon</td>
+<td>PC 30305 (a)</td>
+<td>Prohibited person own/possess ammunition</td>
+<td>Penal Code</td>
+<td>3200 SACRAMENTO ST</td>
+<td>BERKELEY</td>
+<td>94702</td>
+<td>106526</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">110417</th>
+<td>2016-00000150</td>
+<td>2016/01/02 04:20:00+00</td>
+<td>Narcotics Violation</td>
+<td>PC 4573</td>
+<td>Bring controlled substance into prison or jail</td>
+<td>Penal Code</td>
+<td>2700 COLLEGE AVE</td>
+<td>BERKELEY</td>
+<td>94705</td>
+<td>110418</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">110463</th>
+<td>2016-00000150</td>
+<td>2016/01/02 04:20:00+00</td>
+<td>Narcotics Violation</td>
+<td>PC 1203.2 - M</td>
+<td>Probation Violation : Misdemeanor</td>
+<td>Penal Code</td>
+<td>2700 COLLEGE AVE</td>
+<td>BERKELEY</td>
+<td>94705</td>
+<td>110464</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="87ffcab5-aeee-4725-b9e4-67e5c8c4d27b" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count the number of distinct incident types per case</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>distinct_case_types <span class="op">=</span> df.groupby(<span class="st">"Case_Number"</span>)[<span class="st">"Incident_Type"</span>].nunique()</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>distinct_case_types.value_counts().sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>Incident_Type
+1    107305
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Multiple records associated with the same case number may represent different offenses rather than duplicate observations. Furthermore, each police case will be counted once per crime category per year during preprocessing.</p>
+<div id="1e0a7187-bbb3-47ec-afb0-21d1ed73407d" class="cell" data-execution_count="9">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the frequency of each recorded incident type</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>incident_counts <span class="op">=</span> df[<span class="st">"Incident_Type"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate relative frequencies</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>incident_overview <span class="op">=</span> pd.DataFrame({<span class="st">"Frequency"</span>: incident_counts,<span class="st">"Percentage"</span>: incident_counts <span class="op">/</span> <span class="bu">len</span>(df) <span class="op">*</span> <span class="dv">100</span>})</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the frequency table</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>incident_overview.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Frequency</th>
+<th data-quarto-table-cell-role="th">Percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Incident_Type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Theft Misdemeanor (Under $950)</th>
+<td>21683</td>
+<td>14.76</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Burglary Auto</th>
+<td>15819</td>
+<td>10.77</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Disturbance</th>
+<td>13371</td>
+<td>9.10</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Vehicle Stolen</th>
+<td>9724</td>
+<td>6.62</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Theft Felony (over $950)</th>
+<td>8254</td>
+<td>5.62</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Vandalism</th>
+<td>7611</td>
+<td>5.18</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Narcotics Violation</th>
+<td>7562</td>
+<td>5.15</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Burglary Residential</th>
+<td>7422</td>
+<td>5.05</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Assault/Battery Misdemeanor</th>
+<td>6794</td>
+<td>4.63</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Robbery</th>
+<td>5137</td>
+<td>3.50</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Domestic violence</th>
+<td>5085</td>
+<td>3.46</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Theft from Auto</th>
+<td>5046</td>
+<td>3.44</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Burglary Commercial</th>
+<td>5032</td>
+<td>3.43</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Fraud/Forgery</th>
+<td>4576</td>
+<td>3.12</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Identity Theft</th>
+<td>3866</td>
+<td>2.63</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Vehicle Code Violation</th>
+<td>3710</td>
+<td>2.53</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Assault/Battery Felony</th>
+<td>3586</td>
+<td>2.44</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Alcohol Related Offense</th>
+<td>2554</td>
+<td>1.74</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Gun/Weapon</th>
+<td>2295</td>
+<td>1.56</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Brandishing a weapon</th>
+<td>1395</td>
+<td>0.95</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sexual Assault Felony</th>
+<td>1364</td>
+<td>0.93</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Vehicle Recovered</th>
+<td>1016</td>
+<td>0.69</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Arson</th>
+<td>684</td>
+<td>0.47</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Sexual Assault Misdemeanor</th>
+<td>643</td>
+<td>0.44</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Child Abuse</th>
+<td>628</td>
+<td>0.43</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Theft from Person</th>
+<td>555</td>
+<td>0.38</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sexual Assault Juvenile</th>
+<td>452</td>
+<td>0.31</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2nd Response</th>
+<td>280</td>
+<td>0.19</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Outside Agency Report</th>
+<td>221</td>
+<td>0.15</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Municipal Code Offense</th>
+<td>98</td>
+<td>0.07</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Kidnapping</th>
+<td>88</td>
+<td>0.06</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Runaway Juvenile (601 W&amp;I)</th>
+<td>78</td>
+<td>0.05</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Missing Junvenile</th>
+<td>62</td>
+<td>0.04</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Homicide</th>
+<td>58</td>
+<td>0.04</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Disturbance - Noise</th>
+<td>48</td>
+<td>0.03</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Prostitution, gambling, etc.</th>
+<td>48</td>
+<td>0.03</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">City Incident Documentation</th>
+<td>22</td>
+<td>0.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Death Investigation</th>
+<td>9</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Missing Adult</th>
+<td>5</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Driving under the influence</th>
+<td>1</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="distribution-of-recorded-incident-types" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-of-recorded-incident-types">Distribution of Recorded Incident Types</h3>
+<p>We chose to examine the ten most frequently reported incident types to better understand the dataset composition. This will serve as context for the violent and nonviolent crime classification system used in the subsequent analysis.</p>
+<div id="f331b1da-87c4-44a4-a22a-1929fbdece33" class="cell" data-execution_count="10">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Determine the top 10 most frequently reported incident types</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>top_10_incidents <span class="op">=</span> df[<span class="st">"Incident_Type"</span>].value_counts().head(<span class="dv">10</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a horizontal frequency chart</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>x_axis <span class="op">=</span> top_10_incidents.values</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>y_axis <span class="op">=</span> top_10_incidents.index</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>sns.barplot(x<span class="op">=</span> x_axis, y<span class="op">=</span> y_axis, color<span class="op">=</span><span class="st">"blue"</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Add titles and labels</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Ten Most Frequently Recorded Incident Types"</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Frequency of Records"</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Incident Type"</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>fig.savefig(outputs_path <span class="op">/</span> <span class="st">"crime_incident_frequencies.png"</span>,dpi<span class="op">=</span><span class="dv">300</span>,bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_crime_trend_analysis_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Furthermore, in order to determine the proper time period for our analysis, we must examine the time frame of the given dataset.</p>
+<div id="88ce6bcd-b154-4844-8667-2f17d8135469" class="cell" data-execution_count="11">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert occurrence dates into datetime format in the utc timezone</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> pd.to_datetime(df[<span class="st">"Occurred_Datetime"</span>], utc<span class="op">=</span><span class="va">True</span>, errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert timestamps to Berkeley local time</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> dates.dt.tz_convert(<span class="st">"America/Los_Angeles"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine time frames and invalid dates</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Earliest date:"</span>, dates.<span class="bu">min</span>())</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Latest date:"</span>, dates.<span class="bu">max</span>())</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Invalid dates:"</span>, dates.isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Earliest date: 2016-01-01 00:00:00-08:00
+Latest date: 2026-07-24 19:30:00-07:00
+Invalid dates: 1</code></pre>
+</div>
+</div>
+<p>We can see from the latest date that the entirety of 2026 is not included in the dataset, so we will exclude these observations in the annual comparisons. Our analysis will focus on the years 2016 through 2025 under the current assumption that the dataset provides adequate data in each of these years.</p>
+</section>
+<section id="geographic-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="geographic-coverage">Geographic Coverage</h3>
+<p>Since the focus of our research question is on crimes that happen within the Berkeley city limits, we must analyze the geographic elements in the dataset to determine if any of the arrest records we are including have occurred outside of city limits.</p>
+<div id="0ab63ca5-1c1b-4314-8edc-c30744791f44" class="cell" data-execution_count="12">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine the frequency of records associated with each city</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"City"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<pre><code>City
+BERKELEY    146882
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="data-cleaning-and-preprocessing" class="level2">
+<h2 class="anchored" data-anchor-id="data-cleaning-and-preprocessing">Data Cleaning and Preprocessing</h2>
+<p>We need to clean and organize the data prior to conducting the analysis. The cleaning process includes: limiting the analysis to the years 2016 through 2025, removing duplicate cases, classifying incidents as violent or nonviolent, and converting the dates of incident occurrence to datetime format.</p>
+<p>Since the 2026 data does not represent a complete calendar year, it will be excluded.</p>
+<div id="51b7df20-d9ee-43c9-ba4f-a01ecfcd5132" class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add the source directory to Python's module search path</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(Path(<span class="st">"../src"</span>).resolve()))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Import analysis functions</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> crime_trend_analysis <span class="im">import</span> (</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    classify_crime,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    clean_crime_data,</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    aggregate_crime,</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    normalize_crime</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="crime-classification" class="level3">
+<h3 class="anchored" data-anchor-id="crime-classification">Crime Classification</h3>
+<p>The recorded incident types must first be separated into two categories in order for us to compare the temporal trends of violent and nonviolent crimes.</p>
+<p>We chose to categorize the violent crimes as homicide, robbery, assault, sexual assault, domestic violence, and kidnapping. The nonviolent crimes are categorized as property, financial, and drug-related offenses primarily.</p>
+<p>Incident types that cannot be clearly classified into either category will be excluded from the analysis.</p>
+<div id="2e6796a6-cdb5-4826-8657-d5a21d2328cf" class="cell" data-execution_count="14">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classify each recorded incident</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>crime_categories <span class="op">=</span> df[<span class="st">"Incident_Type"</span>].<span class="bu">apply</span>(classify_crime)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate frequencies and percentages for the classifications </span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> crime_categories.value_counts()</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>perc <span class="op">=</span> crime_categories.value_counts(normalize<span class="op">=</span><span class="va">True</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>classification_summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Frequency"</span>: freq,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Percentage"</span>: perc</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>classification_summary.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Frequency</th>
+<th data-quarto-table-cell-role="th">Percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Incident_Type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Nonviolent</th>
+<td>97150</td>
+<td>66.14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Unclassified</th>
+<td>26525</td>
+<td>18.06</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Violent</th>
+<td>23207</td>
+<td>15.80</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="56ccbed5-c423-4563-bfdc-6719035f0ec2" class="cell" data-execution_count="15">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine the unclassified incident types in a dataframe</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>df.loc[crime_categories <span class="op">==</span> <span class="st">"Unclassified"</span>, <span class="st">"Incident_Type"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<pre><code>Incident_Type
+Disturbance                     13371
+Vehicle Code Violation           3710
+Alcohol Related Offense          2554
+Gun/Weapon                       2295
+Brandishing a weapon             1395
+Vehicle Recovered                1016
+Arson                             684
+Child Abuse                       628
+2nd Response                      280
+Outside Agency Report             221
+Municipal Code Offense             98
+Runaway Juvenile (601 W&amp;I)         78
+Missing Junvenile                  62
+Disturbance - Noise                48
+Prostitution, gambling, etc.       48
+City Incident Documentation        22
+Death Investigation                 9
+Missing Adult                       5
+Driving under the influence         1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Based on some of the incident descriptions, there may not be enough information to properly classify a crime as violent or nonviolent. To avoid classifying an incident incorrectly, we exclude these incident types from the analysis.</p>
+<p>Rather than implementing an exact replication of an official crime classification system, we build our classification process from an operational definition specifically for this analysis.</p>
+<p>Now that we have classified the different incident types, we remove the unclassified incidents, remove duplicate case numbers within each crime category and year, and restrict the dataset to crimes occurring in Berkeley between 2016 and 2025.</p>
+<p>These restrictions will prevent individual cases from being counted multiple times within the same crime category.</p>
+<div id="646b1dc0-be2d-442b-9821-4c1fdc37b85f" class="cell" data-execution_count="16">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply the custom crime data cleaning function</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> clean_crime_data(df)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>df_clean.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Case_Number</th>
+<th data-quarto-table-cell-role="th">Occurred_Datetime</th>
+<th data-quarto-table-cell-role="th">Incident_Type</th>
+<th data-quarto-table-cell-role="th">Statute</th>
+<th data-quarto-table-cell-role="th">Statute_Description</th>
+<th data-quarto-table-cell-role="th">Statute_Type</th>
+<th data-quarto-table-cell-role="th">Block_Address</th>
+<th data-quarto-table-cell-role="th">City</th>
+<th data-quarto-table-cell-role="th">ZIP_Code</th>
+<th data-quarto-table-cell-role="th">ObjectId</th>
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2021-00013841</td>
+<td>2021/03/30 00:10:00+00</td>
+<td>Theft Misdemeanor (Under $950)</td>
+<td>PC 484 (A)</td>
+<td>Petty Theft</td>
+<td>Penal Code</td>
+<td>2100 CENTER ST</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>2</td>
+<td>2021</td>
+<td>Nonviolent</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2021-00090675</td>
+<td>2021/03/26 21:30:00+00</td>
+<td>Burglary Commercial</td>
+<td>PC 459</td>
+<td>Burglary</td>
+<td>Penal Code</td>
+<td>2100 CENTER ST</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>4</td>
+<td>2021</td>
+<td>Nonviolent</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2025-00016978</td>
+<td>2025/04/16 01:19:00+00</td>
+<td>Theft Misdemeanor (Under $950)</td>
+<td>PC 484 (A) - (building)</td>
+<td>PETTY THEFT OF PROPERTY FROM BUILDING</td>
+<td>Penal Code</td>
+<td>2100 SHATTUCK AVE</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>6</td>
+<td>2025</td>
+<td>Nonviolent</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2021-00004090</td>
+<td>2021/01/31 02:55:00+00</td>
+<td>Robbery</td>
+<td>PC 211</td>
+<td>Robbery</td>
+<td>Penal Code</td>
+<td>2100 OXFORD ST</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>9</td>
+<td>2021</td>
+<td>Violent</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2025-00090402</td>
+<td>2025/04/12 01:30:00+00</td>
+<td>Vandalism</td>
+<td>VC 10852</td>
+<td>Tamper with vehicle</td>
+<td>Vehicle Code</td>
+<td>2100&nbsp;&nbsp; CENTER ST</td>
+<td>BERKELEY</td>
+<td>94704</td>
+<td>10</td>
+<td>2025</td>
+<td>Nonviolent</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="7d28e215-ce99-4a7e-be86-8093a689a595" class="cell" data-execution_count="17">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the crime frequencies with the cleaned data</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>cleaned_counts <span class="op">=</span> df_clean[<span class="st">"Crime_Category"</span>].value_counts()</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>freq <span class="op">=</span> cleaned_counts</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>perc <span class="op">=</span> cleaned_counts <span class="op">/</span> <span class="bu">len</span>(df_clean) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>cleaned_summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Frequency"</span>: freq,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Percentage"</span>: perc</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>cleaned_summary.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Frequency</th>
+<th data-quarto-table-cell-role="th">Percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Nonviolent</th>
+<td>74049</td>
+<td>84.59</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Violent</th>
+<td>13486</td>
+<td>15.41</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="evaluating-the-effect-of-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="evaluating-the-effect-of-preprocessing">Evaluating the Effect of Preprocessing</h3>
+<p>To analyze how the preprocessing steps have impacted our data, we will compare the dimensions of our cleaned dataset with the original dataset.</p>
+<div id="b46f597f-ce78-4e28-9914-82810931bc8f" class="cell" data-execution_count="18">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare dataset sizes before and after cleaning</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>cleaning_summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Dataset Stage"</span>: [<span class="st">"Original Dataset"</span>, <span class="st">"Cleaned Dataset"</span>],</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Number of Records"</span>: [<span class="bu">len</span>(df), <span class="bu">len</span>(df_clean)]</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>cleaning_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Dataset Stage</th>
+<th data-quarto-table-cell-role="th">Number of Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Original Dataset</td>
+<td>146882</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Cleaned Dataset</td>
+<td>87535</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="f69488ad-79fa-4ae4-b120-3a4513e59a2e" class="cell" data-execution_count="19">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Determine the percentage of records that remained after cleaning</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>retention_percentage <span class="op">=</span> <span class="bu">len</span>(df_clean) <span class="op">/</span> <span class="bu">len</span>(df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Percentage of records remaining: </span><span class="sc">{</span>retention_percentage<span class="sc">:.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Percentage of records remaining: 59.60%</code></pre>
+</div>
+</div>
+<div id="d8bb6f32-ebab-428c-9021-f4e4a267375c" class="cell" data-execution_count="20">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if any missing values are in the cleaned dataset's variables</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>df_clean[[<span class="st">"Case_Number"</span>, <span class="st">"Year"</span>, <span class="st">"Crime_Category"</span>]].isna().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<pre><code>Case_Number       0
+Year              0
+Crime_Category    0
+dtype: int64</code></pre>
+</div>
+</div>
+<div id="da2eacca-882c-46e2-8201-77b84aabac44" class="cell" data-execution_count="21">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check that repeated case classifications have been removed</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>df_clean.duplicated(subset<span class="op">=</span>[<span class="st">"Case_Number"</span>, <span class="st">"Crime_Category"</span>, <span class="st">"Year"</span>]).<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<pre><code>np.int64(0)</code></pre>
+</div>
+</div>
+<div id="b18935ca-f2db-4d9b-be8b-9470cd720a44" class="cell" data-execution_count="22">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check that the clean dataset spans across 2016 through 2025</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"Year"</span>].value_counts().sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<pre><code>Year
+2016     8926
+2017     9596
+2018     8071
+2019     9218
+2020     8115
+2021     7957
+2022     9320
+2023    10010
+2024     8729
+2025     7593
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+</section>
+<section id="saving-the-processed-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="saving-the-processed-dataset">Saving the Processed Dataset</h3>
+<p>In order to create a reproducible analysis, we save our cleaned dataset to the processed data folder, so that future analysis can be conducted without the cleaning procedure.</p>
+<div id="2aaa3b79-91ba-4124-96af-262a95564162" class="cell" data-execution_count="23">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the cleaned crime dataset</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>df_clean.to_csv(processed_path, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="research-question" class="level2">
+<h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
+<section id="how-have-violent-and-nonviolent-crime-trends-in-berkeley-changed-between-2016-and-2025-and-do-their-rates-of-growth-differ-significantly" class="level3">
+<h3 class="anchored" data-anchor-id="how-have-violent-and-nonviolent-crime-trends-in-berkeley-changed-between-2016-and-2025-and-do-their-rates-of-growth-differ-significantly">How have violent and nonviolent crime trends in Berkeley changed between 2016 and 2025, and do their rates of growth differ significantly?</h3>
+<p>In order to investigate the given research question we will aggregate the number of violent and nonviolent crime cases by year.</p>
+<p>For consistency across the two crime categories, we will normalize the crime counts relative to their respective counts in 2016 since the categories occur at different frequencies. This allows us to compare proportional changes rather than absolute differences in the number of crimes.</p>
+<p>In addition, we will analyze the two crime trend’s relationship, statistical summaries, and the annual growth rates. We will determine if there is evidence that the growth trends differ significantly between the categories with a regression model.</p>
+<div id="4f203f30-3b02-4793-b123-c284f8523410" class="cell" data-execution_count="24">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Aggregate crime cases by year and category</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>annual_crime <span class="op">=</span> aggregate_crime(df_clean)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Clarify column names</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>annual_counts_table <span class="op">=</span> annual_crime.rename(columns<span class="op">=</span>{</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Nonviolent"</span>: <span class="st">"Nonviolent Cases"</span>,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Violent"</span>: <span class="st">"Violent Cases"</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Save annual crime counts</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>annual_counts_table.to_csv(outputs_path <span class="op">/</span> <span class="st">"crime_annual_counts.csv"</span>,index_label<span class="op">=</span><span class="st">"Year"</span>)</span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>annual_counts_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="24">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+<th data-quarto-table-cell-role="th">Nonviolent Cases</th>
+<th data-quarto-table-cell-role="th">Violent Cases</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2016</th>
+<td>7561</td>
+<td>1365</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2017</th>
+<td>8136</td>
+<td>1460</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2018</th>
+<td>6818</td>
+<td>1253</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019</th>
+<td>7875</td>
+<td>1343</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2020</th>
+<td>6994</td>
+<td>1121</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2021</th>
+<td>6778</td>
+<td>1179</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>7894</td>
+<td>1426</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>8423</td>
+<td>1587</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>7344</td>
+<td>1385</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>6226</td>
+<td>1367</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="statistical-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h3>
+<p>Before we examine the trends across timelines, we will analyze different elements of the annual crime counts in order to determine the variability between violent and nonviolent crime, central tendency, and the differences in frequency between the crime classifications.</p>
+<div id="6f773164-0b2d-475b-9473-0b358ba2c6ad" class="cell" data-execution_count="25">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use pandas '.describe()' function to gather crime statistics from annual crime dataset</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>crime_statistics <span class="op">=</span> annual_crime.describe()</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>crime_statistics.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+<th data-quarto-table-cell-role="th">Nonviolent</th>
+<th data-quarto-table-cell-role="th">Violent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>10.00</td>
+<td>10.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>7404.90</td>
+<td>1348.60</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>695.65</td>
+<td>136.18</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>6226.00</td>
+<td>1121.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>6862.00</td>
+<td>1275.50</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>7452.50</td>
+<td>1366.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>7889.25</td>
+<td>1415.75</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>8423.00</td>
+<td>1587.00</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="ab9899ad-880d-49e4-99fc-c9d139c49f8a" class="cell" data-execution_count="26">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify the years with the highest and lowest crime counts</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>max_year <span class="op">=</span> annual_crime.idxmax()</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>min_year <span class="op">=</span> annual_crime.idxmin()</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>peak_years <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Peak Crime Year"</span>: max_year,</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Lowest Crime Year"</span>: min_year})</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>peak_years</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Peak Crime Year</th>
+<th data-quarto-table-cell-role="th">Lowest Crime Year</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Nonviolent</th>
+<td>2023</td>
+<td>2025</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Violent</th>
+<td>2023</td>
+<td>2020</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="0823224e-e314-4754-bd8a-4215160f7f2d" class="cell" data-execution_count="27">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the variability for the crime categories</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>variation_table <span class="op">=</span> (annual_crime.std() <span class="op">/</span> annual_crime.mean()) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>variation_table.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="27">
+<pre><code>Crime_Category
+Nonviolent     9.39
+Violent       10.10
+dtype: float64</code></pre>
+</div>
+</div>
+</section>
+<section id="normalization-of-annual-crime-counts" class="level3">
+<h3 class="anchored" data-anchor-id="normalization-of-annual-crime-counts">Normalization of Annual Crime Counts</h3>
+<p>Both categories will begin with an index value of 100 because they are normalized using 2016 as the baseline year.</p>
+<p>If an index value is above 100, it indicates that there has been an increase in crime relative to 2016, while an index value below 100 indicates a decrease.</p>
+<p>The crime index is calculated using:</p>
+<p><span class="math display">\[
+\text{Crime Index}_t =
+\frac{\text{Crime Count}_t}
+{\text{Crime Count}_{2016}}\times 100
+\]</span></p>
+<div id="9b07b25e-93c5-4996-950e-ce051f4da650" class="cell" data-execution_count="28">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Normalize annual crime counts relative to 2016</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>normalized_crime_2016 <span class="op">=</span> normalize_crime(annual_crime)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Clarify column names</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>normalized_table <span class="op">=</span> normalized_crime_2016.rename(columns<span class="op">=</span>{</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Nonviolent"</span>: <span class="st">"Nonviolent Index"</span>,</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Violent"</span>: <span class="st">"Violent Index"</span></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Display normalized crime counts</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>normalized_table.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="28">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+<th data-quarto-table-cell-role="th">Nonviolent Index</th>
+<th data-quarto-table-cell-role="th">Violent Index</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2016</th>
+<td>100.00</td>
+<td>100.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2017</th>
+<td>107.60</td>
+<td>106.96</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2018</th>
+<td>90.17</td>
+<td>91.79</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019</th>
+<td>104.15</td>
+<td>98.39</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2020</th>
+<td>92.50</td>
+<td>82.12</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2021</th>
+<td>89.64</td>
+<td>86.37</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>104.40</td>
+<td>104.47</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>111.40</td>
+<td>116.26</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>97.13</td>
+<td>101.47</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>82.34</td>
+<td>100.15</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="annual-growth-rates" class="level3">
+<h3 class="anchored" data-anchor-id="annual-growth-rates">Annual Growth Rates</h3>
+<p>Despite the normalization permitting us to examine long term changes in crime rates relative to the starting year (2016), it is also valuable to understand how the two crime categories change from one year to the next.</p>
+<p>In order to understand if violent and nonviolent crimes exhibit similar short term growth patterns, we will calculate annual percentage changes.</p>
+<p>The annual percentage change is calculated using:</p>
+<p><span class="math display">\[
+g_t = \frac{C_t-C_{t-1}}{C_{t-1}}\times 100
+\]</span></p>
+<div id="7d23b592-6123-4b4d-94d7-ca3d7b2385d0" class="cell" data-execution_count="29">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate percentage changes by year</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>annual_growth <span class="op">=</span> annual_crime.pct_change() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Clarify column names</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>annual_growth_table <span class="op">=</span> annual_growth.rename(columns<span class="op">=</span>{</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Nonviolent"</span>: <span class="st">"Nonviolent Growth (%)"</span>,</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Violent"</span>: <span class="st">"Violent Growth (%)"</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>annual_growth.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="29">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+<th data-quarto-table-cell-role="th">Nonviolent</th>
+<th data-quarto-table-cell-role="th">Violent</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2016</th>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2017</th>
+<td>7.60</td>
+<td>6.96</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2018</th>
+<td>-16.20</td>
+<td>-14.18</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019</th>
+<td>15.50</td>
+<td>7.18</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2020</th>
+<td>-11.19</td>
+<td>-16.53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2021</th>
+<td>-3.09</td>
+<td>5.17</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>16.47</td>
+<td>20.95</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>6.70</td>
+<td>11.29</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>-12.81</td>
+<td>-12.73</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>-15.22</td>
+<td>-1.30</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="b3a44c2b-dd1f-4d49-b1d3-9a43a046fb53" class="cell" data-execution_count="30">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the difference between annual growth rates</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>growth_difference <span class="op">=</span> (annual_growth[<span class="st">"Violent"</span>] <span class="op">-</span> annual_growth[<span class="st">"Nonviolent"</span>])</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>growth_difference.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="30">
+<pre><code>Year
+2016      NaN
+2017    -0.65
+2018     2.02
+2019    -8.32
+2020    -5.34
+2021     8.26
+2022     4.48
+2023     4.59
+2024     0.08
+2025    13.92
+dtype: float64</code></pre>
+</div>
+</div>
+<div id="ffcb2a7b-1eb5-4ca6-8a62-a3ba44ffaf6c" class="cell" data-execution_count="31">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the average absolute annual growth difference</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>growth_difference.<span class="bu">abs</span>().mean().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="31">
+<pre><code>np.float64(5.3)</code></pre>
+</div>
+</div>
+</section>
+<section id="long-term-growth-comparison" class="level3">
+<h3 class="anchored" data-anchor-id="long-term-growth-comparison">Long-Term Growth Comparison</h3>
+<p>We chose to calculate the overall percentage change between 2016 and 2025 as well as the compound annual growth rate (CAGR) to compare long-term changes in violent and nonviolent crime.</p>
+<p>The compound annual growth rate represents the constant annual rate of change that would produce the observed difference between the initial and final crime counts.</p>
+<p><span class="math display">\[
+\text{CAGR} =
+\left(\frac{C_{2025}}{C_{2016}}\right)^{1/9}-1
+\]</span></p>
+<div id="81fd8676-da1b-453c-bda2-65cddeb63c38" class="cell" data-execution_count="32">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate overall percentage change relative to 2016</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>overall_percent_change <span class="op">=</span> normalized_crime_2016.loc[<span class="dv">2025</span>] <span class="op">-</span> <span class="dv">100</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>overall_percent_change.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="32">
+<pre><code>Crime_Category
+Nonviolent   -17.66
+Violent        0.15
+Name: 2025, dtype: float64</code></pre>
+</div>
+</div>
+<div id="5da2c547-567f-4e5e-8066-6f51708faf10" class="cell" data-execution_count="33">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Determine the number of years between the endpoints</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>years <span class="op">=</span> <span class="dv">2025</span> <span class="op">-</span> <span class="dv">2016</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate compound annual growth rates</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>crime_2025 <span class="op">=</span> annual_crime.loc[<span class="dv">2025</span>]</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>crime_2016 <span class="op">=</span> annual_crime.loc[<span class="dv">2016</span>]</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>cagr <span class="op">=</span> ((crime_2025 <span class="op">/</span> crime_2016) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> years) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>cagr.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="33">
+<pre><code>Crime_Category
+Nonviolent   -2.14
+Violent       0.02
+dtype: float64</code></pre>
+</div>
+</div>
+<div id="bfe8ef28-cf4b-4086-a978-f6571b10a355" class="cell" data-execution_count="34">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge the long term growth statistics into a summary table</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>crime_2025 <span class="op">=</span> annual_crime.loc[<span class="dv">2025</span>]</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>crime_2016 <span class="op">=</span> annual_crime.loc[<span class="dv">2016</span>]</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>growth_summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2016 Count"</span>: crime_2016,</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"2025 Count"</span>: crime_2025,</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Overall Change (%)"</span>: overall_percent_change,</span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Annualized Growth (%)"</span>: cagr</span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the growth summary</span></span>
+<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>growth_summary.to_csv(outputs_path <span class="op">/</span> <span class="st">"crime_growth_summary.csv"</span>)</span>
+<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the growth summary</span></span>
+<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>growth_summary.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="34">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">2016 Count</th>
+<th data-quarto-table-cell-role="th">2025 Count</th>
+<th data-quarto-table-cell-role="th">Overall Change (%)</th>
+<th data-quarto-table-cell-role="th">Annualized Growth (%)</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Crime_Category</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Nonviolent</th>
+<td>7561</td>
+<td>6226</td>
+<td>-17.66</td>
+<td>-2.14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Violent</th>
+<td>1365</td>
+<td>1367</td>
+<td>0.15</td>
+<td>0.02</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="regression-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="regression-analysis">Regression Analysis</h2>
+<p>The descriptive statistics we have gathered offer insight on the observed changes in crime counts, but in order to examine the underlying growth trends of violent and nonviolent crimes, we must conduct a regression analysis.</p>
+<p>We will conduct a log-linear regression model that compares the crime classifications against time. By using a logarithmic transformation, we can extend our analysis beyond absolute changes in crime counts to proportional comparisons.</p>
+<p>The regression model is given by:</p>
+<p><span class="math display">\[
+\log(C_{it}) =
+\beta_0+\beta_1t+\beta_2V_i+
+\beta_3(t \times V_i)+u_{it}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(C_{it}\)</span> represents the annual crime count.</li>
+<li><span class="math inline">\(t\)</span> represents the number of years since 2016.</li>
+<li><span class="math inline">\(V_i\)</span> is an indicator equal to 1 for violent crime and 0 for nonviolent crime.</li>
+<li><span class="math inline">\(t \times V_i\)</span> represents the interaction between time and crime category.</li>
+<li><span class="math inline">\(u_{it}\)</span> represents the error term.</li>
+</ul>
+<div id="3ac11e53-24eb-49f7-ad1e-b8f17c484c13" class="cell" data-execution_count="35">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Restructure annual crime counts for regression</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>regression_data <span class="op">=</span> annual_crime.reset_index().melt(id_vars<span class="op">=</span><span class="st">"Year"</span>, var_name<span class="op">=</span><span class="st">"Crime_Classification"</span>,value_name<span class="op">=</span><span class="st">"Count"</span>)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create time and logarithmic crime count variables</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>regression_data[<span class="st">"Time"</span>] <span class="op">=</span> regression_data[<span class="st">"Year"</span>] <span class="op">-</span> <span class="dv">2016</span></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> (regression_data[<span class="st">"Count"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">all</span>()</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>regression_data[<span class="st">"Log_Count"</span>] <span class="op">=</span> np.log(regression_data[<span class="st">"Count"</span>])</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>regression_data.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="35">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Crime_Classification</th>
+<th data-quarto-table-cell-role="th">Count</th>
+<th data-quarto-table-cell-role="th">Time</th>
+<th data-quarto-table-cell-role="th">Log_Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2016</td>
+<td>Nonviolent</td>
+<td>7561</td>
+<td>0</td>
+<td>8.930759</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2017</td>
+<td>Nonviolent</td>
+<td>8136</td>
+<td>1</td>
+<td>9.004054</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2018</td>
+<td>Nonviolent</td>
+<td>6818</td>
+<td>2</td>
+<td>8.827321</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2019</td>
+<td>Nonviolent</td>
+<td>7875</td>
+<td>3</td>
+<td>8.971448</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2020</td>
+<td>Nonviolent</td>
+<td>6994</td>
+<td>4</td>
+<td>8.852808</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="bebcf25f-e82b-45e4-8859-32b490215898" class="cell" data-execution_count="36">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate crime growth trends using an interaction term</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>regression_model <span class="op">=</span> smf.ols(<span class="st">"Log_Count ~ Time * C(Crime_Classification)"</span>, data<span class="op">=</span>regression_data).fit()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="06d7126d-c471-4cb0-a80a-7d22196082e5" class="cell" data-execution_count="37">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summarize the relevant regression statistics</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>regression_results <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Coefficient"</span>: regression_model.params,</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Standard Error"</span>: regression_model.bse,</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"P-value"</span>: regression_model.pvalues,</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Lower CI"</span>: regression_model.conf_int()[<span class="dv">0</span>],</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Upper CI"</span>: regression_model.conf_int()[<span class="dv">1</span>]</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Change coefficients</span></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>regression_results.index <span class="op">=</span> [</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Intercept (Nonviolent)"</span>,</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Violent vs. Nonviolent"</span>,</span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Time (Nonviolent)"</span>,</span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Time × Violent"</span></span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a>regression_results.<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="37">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Coefficient</th>
+<th data-quarto-table-cell-role="th">Standard Error</th>
+<th data-quarto-table-cell-role="th">P-value</th>
+<th data-quarto-table-cell-role="th">Lower CI</th>
+<th data-quarto-table-cell-role="th">Upper CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Intercept (Nonviolent)</th>
+<td>8.9449</td>
+<td>0.0599</td>
+<td>0.0000</td>
+<td>8.8178</td>
+<td>9.0720</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Violent vs. Nonviolent</th>
+<td>-1.7716</td>
+<td>0.0848</td>
+<td>0.0000</td>
+<td>-1.9513</td>
+<td>-1.5918</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Time (Nonviolent)</th>
+<td>-0.0087</td>
+<td>0.0112</td>
+<td>0.4507</td>
+<td>-0.0325</td>
+<td>0.0151</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Time × Violent</th>
+<td>0.0151</td>
+<td>0.0159</td>
+<td>0.3564</td>
+<td>-0.0186</td>
+<td>0.0487</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="00f240cb-89c6-478e-8c91-0fe058d08449" class="cell" data-execution_count="38">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the regression coefficient table</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>regression_results.to_csv(outputs_path <span class="op">/</span> <span class="st">"crime_regression_coefficients.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="ec2b605c-e107-497c-8772-9d8add0b43f9" class="cell" data-execution_count="39">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find estimates slopes for crime categories</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>nonviolent_slope <span class="op">=</span> regression_model.params[<span class="st">"Time"</span>]</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>violent_slope <span class="op">=</span> nonviolent_slope <span class="op">+</span> regression_model.params[<span class="st">"Time:C(Crime_Classification)[T.Violent]"</span>]</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert coefficients into annual percentage growth rates</span></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>nonviolent_rate <span class="op">=</span> (np.exp(nonviolent_slope) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>violent_rate <span class="op">=</span> (np.exp(violent_slope) <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>estimated_crime_growth <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Estimated Annual Growth (%)"</span>: [</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>        (nonviolent_rate),</span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a>        (violent_rate)]}, index<span class="op">=</span>[<span class="st">"Nonviolent"</span>, <span class="st">"Violent"</span>])</span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a>estimated_crime_growth.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="39">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Estimated Annual Growth (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Nonviolent</th>
+<td>-0.86</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Violent</th>
+<td>0.64</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="interpretation-of-regression-results" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-of-regression-results">Interpretation of Regression Results</h3>
+<p>According to the regression coefficients above, violent crime exhibited an estimated annual increase of approximately 0.64% while nonviolent crime experienced an estimated annual decline of roughly 0.86% between 2016 and 2025.</p>
+<p>Despite the estimated growth rates suggesting that the two crime classifications have different time frames, we cannot confidently conclude that the difference is statistically significant. To further our analysis, we will conduct a hypothesis test on the interaction coefficient between time and crime classification.</p>
+</section>
+<section id="hypothesis-testing" class="level3">
+<h3 class="anchored" data-anchor-id="hypothesis-testing">Hypothesis Testing</h3>
+<p>To determine whether violent and nonviolent crimes experience significantly different growth trends, we conduct a hypothesis test on the interaction coefficient between time and crime classification.</p>
+<p><span class="math display">\[H_0: \beta_3 = 0\]</span></p>
+<p><span class="math display">\[H_A: \beta_3 \neq 0\]</span></p>
+<p>Null hypothesis: The two crime categories have equal growth slopes. Alternative hypothesis: The two crime categories have different growth slopes.</p>
+<p>We conduct this test using a significance level of 0.05.</p>
+<div id="d1d5948a-e47b-4ec0-a734-e347d8ed38d3" class="cell" data-execution_count="40">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract the p-value of the interaction coefficient</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>p_value <span class="op">=</span> regression_model.pvalues[<span class="st">"Time:C(Crime_Classification)[T.Violent]"</span>]</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the significance level</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>alpha <span class="op">=</span> <span class="fl">0.05</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P-value: </span><span class="sc">{</span>p_value<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Determine statistical significance</span></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> alpha:</span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Reject the null hypothesis."</span>)</span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Fail to reject the null hypothesis."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>P-value: 0.3564
+Fail to reject the null hypothesis.</code></pre>
+</div>
+</div>
+</section>
+<section id="interpretation-of-hypothesis-test" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-of-hypothesis-test">Interpretation of Hypothesis Test</h3>
+<p>Since the p-value of 0.3564 is greater than the significance level of 0.05, we fail to reject the null hypothesis.</p>
+<p>The hypothesis test has allowed us to conclude that there is insufficient statistical evidence to conclude that the underlying growth trends differ significantly under the OLS model assumptions despite violent crime experiencing higher annual growth rates than nonviolent crimes.</p>
+</section>
+<section id="visualization-of-estimated-regression-trends" class="level3">
+<h3 class="anchored" data-anchor-id="visualization-of-estimated-regression-trends">Visualization of Estimated Regression Trends</h3>
+<p>To further examine the differences in annual growth trends, we visualize the observed log-transformed crime counts alongside the fitted regression lines for violent and nonviolent crimes.</p>
+<div id="839a57ab-892e-47a9-b0dc-ee6dc06bca1d" class="cell" data-execution_count="41">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate predicted values from the regression model</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>regression_data[<span class="st">"Fitted_Log_Count"</span>] <span class="op">=</span> regression_model.predict(regression_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="60d48fbe-9f8d-4db0-8c8b-1046a547d8e2" class="cell" data-execution_count="42">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate predicted values from the regression model</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>regression_data[<span class="st">"Fitted_Log_Count"</span>] <span class="op">=</span> regression_model.predict(regression_data)</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create regression visualization</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot observed crime counts</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>regression_data,</span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"Time"</span>,</span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"Log_Count"</span>,</span>
+<span id="cb59-12"><a href="#cb59-12" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"Crime_Classification"</span>,</span>
+<span id="cb59-13"><a href="#cb59-13" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax</span>
+<span id="cb59-14"><a href="#cb59-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb59-15"><a href="#cb59-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-16"><a href="#cb59-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot fitted regression lines</span></span>
+<span id="cb59-17"><a href="#cb59-17" aria-hidden="true" tabindex="-1"></a>sns.lineplot(</span>
+<span id="cb59-18"><a href="#cb59-18" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>regression_data,</span>
+<span id="cb59-19"><a href="#cb59-19" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"Time"</span>,</span>
+<span id="cb59-20"><a href="#cb59-20" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"Fitted_Log_Count"</span>,</span>
+<span id="cb59-21"><a href="#cb59-21" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"Crime_Classification"</span>,</span>
+<span id="cb59-22"><a href="#cb59-22" aria-hidden="true" tabindex="-1"></a>    legend<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb59-23"><a href="#cb59-23" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax</span>
+<span id="cb59-24"><a href="#cb59-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb59-25"><a href="#cb59-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-26"><a href="#cb59-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Add titles and labels</span></span>
+<span id="cb59-27"><a href="#cb59-27" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Estimated Crime Growth Trends in Berkeley (2016–2025)"</span>)</span>
+<span id="cb59-28"><a href="#cb59-28" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb59-29"><a href="#cb59-29" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Log of Annual Crime Counts"</span>)</span>
+<span id="cb59-30"><a href="#cb59-30" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">10</span>), labels<span class="op">=</span><span class="bu">range</span>(<span class="dv">2016</span>, <span class="dv">2026</span>))</span>
+<span id="cb59-31"><a href="#cb59-31" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb59-32"><a href="#cb59-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-33"><a href="#cb59-33" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb59-34"><a href="#cb59-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-35"><a href="#cb59-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Save regression visualization</span></span>
+<span id="cb59-36"><a href="#cb59-36" aria-hidden="true" tabindex="-1"></a>fig.savefig(outputs_path <span class="op">/</span> <span class="st">"crime_regression_trends.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb59-37"><a href="#cb59-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-38"><a href="#cb59-38" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_crime_trend_analysis_files/figure-html/cell-43-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="visualization" class="level3">
+<h3 class="anchored" data-anchor-id="visualization">Visualization</h3>
+<p>The following visualization compares the proportional changes in violent and nonviolent crime in Berkeley between 2016 and 2025.</p>
+<div id="b7d984bb-0dbf-40ba-89b4-6d84382590ed" class="cell" data-execution_count="43">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>sns.lineplot(</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>normalized_crime_2016,</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    markers<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>    dashes<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>ax.axhline(</span>
+<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a>    <span class="dv">100</span>,</span>
+<span id="cb60-12"><a href="#cb60-12" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"gray"</span>,</span>
+<span id="cb60-13"><a href="#cb60-13" aria-hidden="true" tabindex="-1"></a>    linestyle<span class="op">=</span><span class="st">"--"</span>,</span>
+<span id="cb60-14"><a href="#cb60-14" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.6</span></span>
+<span id="cb60-15"><a href="#cb60-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb60-16"><a href="#cb60-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-17"><a href="#cb60-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Add titles and labels</span></span>
+<span id="cb60-18"><a href="#cb60-18" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Normalized Violent and Nonviolent Crime Trends in Berkeley (2016–2025)"</span>)</span>
+<span id="cb60-19"><a href="#cb60-19" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb60-20"><a href="#cb60-20" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Crime Index (2016 = 100)"</span>)</span>
+<span id="cb60-21"><a href="#cb60-21" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(normalized_crime_2016.index)</span>
+<span id="cb60-22"><a href="#cb60-22" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Crime Classification"</span>)</span>
+<span id="cb60-23"><a href="#cb60-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-24"><a href="#cb60-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the visualization for the final project report</span></span>
+<span id="cb60-25"><a href="#cb60-25" aria-hidden="true" tabindex="-1"></a>fig.savefig(outputs_path <span class="op">/</span> <span class="st">"crime_normalized_trends.png"</span>,dpi<span class="op">=</span><span class="dv">300</span>,bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
+<span id="cb60-26"><a href="#cb60-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-27"><a href="#cb60-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_crime_trend_analysis_files/figure-html/cell-44-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="results-and-discussion" class="level3">
+<h3 class="anchored" data-anchor-id="results-and-discussion">Results and Discussion</h3>
+<p>This analysis employed exploratory data analysis, normalization, and regression modeling in order to examine the temporal trends of violent and nonviolent crimes in Berkeley between 2016 and 2025.</p>
+<p>The visualization of normalized crime counts demonstrates that violent and nonviolent crimes followed relatively similar long-term patterns throughout much of the study period. Both crime categories experienced a decline between 2019 and 2020, coinciding with the beginning of the COVID-19 pandemic, which was followed by a sizable increase between 2021 and 2023. Relative to the 2016 baseline, both categories reached their highest recorded annual counts in 2023. After 2023, the trends begin to diverge, with nonviolent crime experiencing a sharp decline in recorded cases, while violent crime remains at or above its 2016 baseline. Finally, in 2025, violent crime returned to approximately its 2016 level, while nonviolent crime decreased by approximately 18% relative to its baseline.</p>
+<p>According to the regression model, the two crime classifications exhibited different estimated annual growth trends. Violent crime crime exhibited an estimated annual increase of 0.64%, while nonviolent crime experienced an estimated annual decline of approximately 0.86%.</p>
+<p>According to our hypothesis test, the p-value of 0.3564 indicates that the difference in the estimated annual growth trends is not statistically significant under the conventional OLS assumptions at the 5% significance level since 0.3564 &gt; 0.05.</p>
+<p>Ultimately, although the visualization and regression estimates suggest differences in the direction and magnitude of crime growth, there is insufficient statistical evidence to conclude that violent and nonviolent crimes experienced significantly different underlying growth trends throughout the study period.</p>
+</section>
+<section id="limitations" class="level3">
+<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
+<p>Since this analysis is based on reported crime data, we are unable to accurately depict all crimes in Berkeley with the provided data because some incidents may have not been reported. More notably, the incident types that could not be classified under our proposed definition were excluded as well which may impact the trends we have observed in our analysis.</p>
+<p>Furthermore, our sample size being limited to ten years may limit the potential accuracy of the hypothesis test regression analysis. The model also assumes independent errors, although crime counts across consecutive years may be correlated. Finally, this analysis examines proportional changes in recorded crime counts rather than population-adjusted crime rates. These limitations should be considered when interpreting the statistical findings.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>UC Berkeley STAT 159 - Team 26</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

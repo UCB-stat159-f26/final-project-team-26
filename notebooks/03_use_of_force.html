@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Racial and Temporal Patterns in Berkeley Police Use of Force – Patterns in Berkeley Policing</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-57c427be20fad7b851b767b23a147c4a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../website/styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Patterns in Berkeley Policing</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../main.html"> 
+<span class="menu-text">Main Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="../notebooks/01_traffic_safety_cleaning.html">
+ <span class="dropdown-text">Traffic Safety Cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/01_traffic_safety_analysis.html">
+ <span class="dropdown-text">Traffic Safety Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/02_crime_trend_analysis.html">
+ <span class="dropdown-text">Crime Trends</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/03_use_of_force.html">
+ <span class="dropdown-text">Use of Force</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/04_calls_for_service.html">
+ <span class="dropdown-text">Calls for Service</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../contributions.html"> 
+<span class="menu-text">Contributions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UCB-stat159-f26/final-project-team-26"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD"> 
+<span class="menu-text">Binder</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notebooks/01_traffic_safety_cleaning.html">Research Analyses</a></li><li class="breadcrumb-item"><a href="../notebooks/03_use_of_force.html">Use of Force</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../main.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Report</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Research Analyses</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/01_traffic_safety_cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traffic Safety Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/01_traffic_safety_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traffic Safety Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/02_crime_trend_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Crime Trends</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/03_use_of_force.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Use of Force</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/04_calls_for_service.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calls for Service</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">About the Project</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributions and Reflections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-loading-and-exploration" id="toc-data-loading-and-exploration" class="nav-link" data-scroll-target="#data-loading-and-exploration">Data Loading and Exploration</a>
+  <ul class="collapse">
+  <li><a href="#assessing-the-data-quality" id="toc-assessing-the-data-quality" class="nav-link" data-scroll-target="#assessing-the-data-quality">1.1 Assessing the Data Quality</a></li>
+  <li><a href="#further-exploration-looking-into-key-variables" id="toc-further-exploration-looking-into-key-variables" class="nav-link" data-scroll-target="#further-exploration-looking-into-key-variables">1.2 Further Exploration – Looking into Key Variables</a></li>
+  <li><a href="#exploring-temporal-coverage" id="toc-exploring-temporal-coverage" class="nav-link" data-scroll-target="#exploring-temporal-coverage">1.3 Exploring Temporal Coverage</a></li>
+  </ul></li>
+  <li><a href="#data-cleaning-and-preprocessing" id="toc-data-cleaning-and-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-and-preprocessing">2. Data Cleaning and Preprocessing</a>
+  <ul class="collapse">
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">2.1 Data Cleaning</a></li>
+  <li><a href="#validating-the-cleaned-dataset" id="toc-validating-the-cleaned-dataset" class="nav-link" data-scroll-target="#validating-the-cleaned-dataset">2.3 Validating the Cleaned Dataset</a></li>
+  <li><a href="#establishing-the-analysis" id="toc-establishing-the-analysis" class="nav-link" data-scroll-target="#establishing-the-analysis">2.4 Establishing the analysis</a></li>
+  </ul></li>
+  <li><a href="#frequency-of-force-by-race" id="toc-frequency-of-force-by-race" class="nav-link" data-scroll-target="#frequency-of-force-by-race">3 Frequency of Force by Race</a>
+  <ul class="collapse">
+  <li><a href="#deeper-dive-into-the-types-of-force-used-by-race" id="toc-deeper-dive-into-the-types-of-force-used-by-race" class="nav-link" data-scroll-target="#deeper-dive-into-the-types-of-force-used-by-race">5 Deeper Dive into the Types of Force Used by Race</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notebooks/01_traffic_safety_cleaning.html">Research Analyses</a></li><li class="breadcrumb-item"><a href="../notebooks/03_use_of_force.html">Use of Force</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Racial and Temporal Patterns in Berkeley Police Use of Force</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This analysis examines the reported police use of force using the dataset provided by the Berkeley Police Transparency Hub. I plan to investigate the incidents of police use of force that occurred in Berkeley, California, while concentrating on the racial differences and temporal trends. Specifically, this analysis explores the frequency of the reported use of force and how it differs across the racial groups and how these trends have changed over time.</p>
+<p>For the work of this analysis, I plan on using Pandas via Jupyter Notebook, as well as a Python 3 kernel.</p>
+</section>
+<section id="data-loading-and-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="data-loading-and-exploration">Data Loading and Exploration</h2>
+<p>Before I am able to conduct the analysis, I plan on examining the dataset’s structure, variables, missing values, and coverage in order to identify potential quality issues in order to determine the correct preprocessing steps.</p>
+<p>Several cleaning decisions that help shape the analysis: - Duplicates: Exact duplicates were removed in order to prevent double counting of valies - Filter out certain locations: Records occurring outside Berkeley were recorded, so we want to exclude the cities outside of Berkeley to concentrate the analysis - Label Standardization: Removed whitespace from the Race and Use of Force Level columns in order to maintain consistency within the labels - Date Conversion: Extracted and converted the columns for the analysis - Unit of Analysis: Unique subject combindations were used to understand the distribution of recorded levels - Incomplete periods: This dataset started in 2021-2026, although the data from 2026 excludes the current period, as the year has not finished - Force level: Records that were placed under the Not Appl were excluded from the analysis, as we want to focus on the Force Levels</p>
+<p>Before I am able to conduct the analysis, I plan on examining the dataset’s structure, variables, missing values, and coverage in order to identify potential quality issues in order to determine the correct preprocessing steps.</p>
+<p>Importing the libraries that I plan to use for this analysis:</p>
+<div id="bed5c3a5-9cae-4ad0-a01a-daf888bd49ef" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import the necessary libraries and functions</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(Path(<span class="st">".."</span>).resolve()))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src.force_race_analysis <span class="im">import</span> clean_data, add_date</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># File paths for raw data, processed data, and outputs</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>raw_path <span class="op">=</span> Path(<span class="st">"../data/raw/use_of_force/use_of_force.csv"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>processed_path <span class="op">=</span> Path(<span class="st">"../data/processed/use_of_force/cleaned_use_of_force.csv"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>outputs_path <span class="op">=</span> Path(<span class="st">"../outputs/use_of_force"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>outputs_path.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Load in the dataset:</p>
+<div id="18a714d2-f332-481c-b705-733377a819ad" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> Path(<span class="st">"../data/raw/use_of_force/use_of_force.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(data)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Incident Number</th>
+<th data-quarto-table-cell-role="th">Subject_Incident Number</th>
+<th data-quarto-table-cell-role="th">Sex</th>
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">Subject Role</th>
+<th data-quarto-table-cell-role="th">Subject Age</th>
+<th data-quarto-table-cell-role="th">Block Address</th>
+<th data-quarto-table-cell-role="th">City</th>
+<th data-quarto-table-cell-role="th">Use of Force Number</th>
+<th data-quarto-table-cell-role="th">Officer_Incident Number</th>
+<th data-quarto-table-cell-role="th">Officer Role</th>
+<th data-quarto-table-cell-role="th">Use of Force Level</th>
+<th data-quarto-table-cell-role="th">Use of Force Type</th>
+<th data-quarto-table-cell-role="th">OccurredDate</th>
+<th data-quarto-table-cell-role="th">Subject Arrested</th>
+<th data-quarto-table-cell-role="th">Use of Force Reason</th>
+<th data-quarto-table-cell-role="th">Subject Altered State</th>
+<th data-quarto-table-cell-role="th">NonBerkeley Address</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>4485</td>
+<td>3080.0</td>
+<td>Male</td>
+<td>White</td>
+<td>Other Party</td>
+<td>58.0</td>
+<td>2100 Block of Grant</td>
+<td>Berkeley</td>
+<td>8667</td>
+<td>10546</td>
+<td>Cover Officer</td>
+<td>Level 1</td>
+<td>Level 1 Control Hold PCT</td>
+<td>2026-12-05</td>
+<td>No</td>
+<td>5150 Detention</td>
+<td>Not Applicable</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>4485</td>
+<td>3079.0</td>
+<td>Female</td>
+<td>White</td>
+<td>Other Party</td>
+<td>51.0</td>
+<td>2100 Block of Grant</td>
+<td>Berkeley</td>
+<td>8666</td>
+<td>10546</td>
+<td>Cover Officer</td>
+<td>Level 1</td>
+<td>Level 1 Grab</td>
+<td>2026-12-05</td>
+<td>No</td>
+<td>5150 Detention</td>
+<td>Not Applicable</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>4485</td>
+<td>3078.0</td>
+<td>Male</td>
+<td>White</td>
+<td>Involved Party</td>
+<td>26.0</td>
+<td>2100 Block of Grant</td>
+<td>Berkeley</td>
+<td>8666</td>
+<td>10546</td>
+<td>Cover Officer</td>
+<td>Level 1</td>
+<td>Level 1 Grab</td>
+<td>2026-12-05</td>
+<td>No</td>
+<td>5150 Detention</td>
+<td>Not Applicable</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>4485</td>
+<td>3078.0</td>
+<td>Male</td>
+<td>White</td>
+<td>Involved Party</td>
+<td>26.0</td>
+<td>2100 Block of Grant</td>
+<td>Berkeley</td>
+<td>8667</td>
+<td>10546</td>
+<td>Cover Officer</td>
+<td>Level 1</td>
+<td>Level 1 Control Hold PCT</td>
+<td>2026-12-05</td>
+<td>No</td>
+<td>5150 Detention</td>
+<td>Not Applicable</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>4485</td>
+<td>3079.0</td>
+<td>Female</td>
+<td>White</td>
+<td>Other Party</td>
+<td>51.0</td>
+<td>2100 Block of Grant</td>
+<td>Berkeley</td>
+<td>8665</td>
+<td>10543</td>
+<td>Cover Officer</td>
+<td>Level 1</td>
+<td>Level 1 Control Hold PCT</td>
+<td>2026-12-05</td>
+<td>No</td>
+<td>5150 Detention</td>
+<td>Not Applicable</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>As a standard data cleaning procedure, we want to look at the column names</p>
+<div id="3c7af292-2c9e-45a8-bef1-6de3cfbd9823" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df.columns.tolist()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>['Incident Number',
+ 'Subject_Incident Number',
+ 'Sex',
+ 'Race',
+ 'Subject Role',
+ 'Subject Age',
+ 'Block Address',
+ 'City',
+ 'Use of Force Number',
+ 'Officer_Incident Number',
+ 'Officer Role',
+ 'Use of Force Level',
+ 'Use of Force Type',
+ 'OccurredDate',
+ 'Subject Arrested',
+ 'Use of Force Reason',
+ 'Subject Altered State',
+ 'NonBerkeley Address']</code></pre>
+</div>
+</div>
+<p>After loading the dataset, we would want to examine the column names and data types using data.info().</p>
+<div id="6c0c4109-fb8f-4118-b066-b171d90a9d8c" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df.info()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 9959 entries, 0 to 9958
+Data columns (total 18 columns):
+ #   Column                   Non-Null Count  Dtype  
+---  ------                   --------------  -----  
+ 0   Incident Number          9959 non-null   int64  
+ 1   Subject_Incident Number  9910 non-null   float64
+ 2   Sex                      9909 non-null   str    
+ 3   Race                     9909 non-null   str    
+ 4   Subject Role             9851 non-null   str    
+ 5   Subject Age              9653 non-null   float64
+ 6   Block Address            9729 non-null   str    
+ 7   City                     9748 non-null   str    
+ 8   Use of Force Number      9959 non-null   int64  
+ 9   Officer_Incident Number  9959 non-null   int64  
+ 10  Officer Role             9946 non-null   str    
+ 11  Use of Force Level       9959 non-null   str    
+ 12  Use of Force Type        9959 non-null   str    
+ 13  OccurredDate             9959 non-null   str    
+ 14  Subject Arrested         9959 non-null   str    
+ 15  Use of Force Reason      9958 non-null   str    
+ 16  Subject Altered State    9950 non-null   str    
+ 17  NonBerkeley Address      9959 non-null   bool   
+dtypes: bool(1), float64(2), int64(3), str(12)
+memory usage: 2.5 MB</code></pre>
+</div>
+</div>
+<section id="assessing-the-data-quality" class="level3">
+<h3 class="anchored" data-anchor-id="assessing-the-data-quality">1.1 Assessing the Data Quality</h3>
+<p>Before beginning the analysis, we want to inspect the dataset for different aspects that may appear as a data quality issue. In order to assess the quality issues, we are going to examine for null values and duplicates in order to ensure the proper adjustment for our analysis.</p>
+<p>First, we are going to create a function that looks for missing values. This function uses the .isna() function built in from Pandas to assess</p>
+<div id="f3257ad6-ae96-4e85-8ad1-a3222f97fe6c" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>missing_values <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Missing Count"</span>: df.isna().<span class="bu">sum</span>(),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Missing Percentage"</span>: df.isna().mean() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>missing_values.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Missing Count</th>
+<th data-quarto-table-cell-role="th">Missing Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Incident Number</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Subject_Incident Number</th>
+<td>49</td>
+<td>0.49</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sex</th>
+<td>50</td>
+<td>0.50</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Race</th>
+<td>50</td>
+<td>0.50</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Subject Role</th>
+<td>108</td>
+<td>1.08</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Subject Age</th>
+<td>306</td>
+<td>3.07</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Block Address</th>
+<td>230</td>
+<td>2.31</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">City</th>
+<td>211</td>
+<td>2.12</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Use of Force Number</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Officer_Incident Number</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Officer Role</th>
+<td>13</td>
+<td>0.13</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Use of Force Level</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Use of Force Type</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">OccurredDate</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Subject Arrested</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Use of Force Reason</th>
+<td>1</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Subject Altered State</th>
+<td>9</td>
+<td>0.09</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">NonBerkeley Address</th>
+<td>0</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>We will also look into the duplicated values within the dataset. The results yield the amount of rows that contain duplicates.</p>
+<div id="bba81082-6f0d-45d9-b073-11b71c3805c9" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df.duplicated().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>np.int64(118)</code></pre>
+</div>
+</div>
+<p>Since we have 118 duplicate values, let’s inspect the duplicate records to understand what they look like in the dataset.</p>
+<div id="75d73d4c-9fb8-4059-912a-101dfb9dc93c" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df[df.duplicated(keep<span class="op">=</span><span class="va">False</span>)].sort_values(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Incident Number"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>).head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Incident Number</th>
+<th data-quarto-table-cell-role="th">Subject_Incident Number</th>
+<th data-quarto-table-cell-role="th">Sex</th>
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">Subject Role</th>
+<th data-quarto-table-cell-role="th">Subject Age</th>
+<th data-quarto-table-cell-role="th">Block Address</th>
+<th data-quarto-table-cell-role="th">City</th>
+<th data-quarto-table-cell-role="th">Use of Force Number</th>
+<th data-quarto-table-cell-role="th">Officer_Incident Number</th>
+<th data-quarto-table-cell-role="th">Officer Role</th>
+<th data-quarto-table-cell-role="th">Use of Force Level</th>
+<th data-quarto-table-cell-role="th">Use of Force Type</th>
+<th data-quarto-table-cell-role="th">OccurredDate</th>
+<th data-quarto-table-cell-role="th">Subject Arrested</th>
+<th data-quarto-table-cell-role="th">Use of Force Reason</th>
+<th data-quarto-table-cell-role="th">Subject Altered State</th>
+<th data-quarto-table-cell-role="th">NonBerkeley Address</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">9689</th>
+<td>1644</td>
+<td>956.0</td>
+<td>Male</td>
+<td>Hispanic</td>
+<td>Arrested</td>
+<td>39.0</td>
+<td>2800 Block of Gonzaga</td>
+<td>Richmond</td>
+<td>1294</td>
+<td>2739</td>
+<td>Cover Officer</td>
+<td>Level 2</td>
+<td>Level 2 Slung Rifle DNP</td>
+<td>2021-06-15</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>None detected</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9688</th>
+<td>1644</td>
+<td>956.0</td>
+<td>Male</td>
+<td>Hispanic</td>
+<td>Arrested</td>
+<td>39.0</td>
+<td>2800 Block of Gonzaga</td>
+<td>Richmond</td>
+<td>1294</td>
+<td>2739</td>
+<td>Cover Officer</td>
+<td>Level 2</td>
+<td>Level 2 Slung Rifle DNP</td>
+<td>2021-06-15</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>None detected</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">9628</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1396</td>
+<td>2982</td>
+<td>Supervisor</td>
+<td>Level 1</td>
+<td>Level 1 Control Hold PCT</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9629</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1397</td>
+<td>2983</td>
+<td>Primary Officer</td>
+<td>Level 1</td>
+<td>Level 1 Grab</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6591</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1400</td>
+<td>2984</td>
+<td>Cover Officer</td>
+<td>Level 1</td>
+<td>Level 1 Control Hold PCT</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">6592</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1399</td>
+<td>2984</td>
+<td>Cover Officer</td>
+<td>Level 1</td>
+<td>Level 1 Grab</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6587</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1398</td>
+<td>2983</td>
+<td>Primary Officer</td>
+<td>Level 1</td>
+<td>Level 1 Control Hold PCT</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">6588</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1395</td>
+<td>2982</td>
+<td>Supervisor</td>
+<td>Level 1</td>
+<td>Level 1 Grab</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">9626</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1398</td>
+<td>2983</td>
+<td>Primary Officer</td>
+<td>Level 1</td>
+<td>Level 1 Control Hold PCT</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9627</th>
+<td>1786</td>
+<td>821.0</td>
+<td>Male</td>
+<td>Asian</td>
+<td>Arrested</td>
+<td>38.0</td>
+<td>2200 Block of Block of Shattuck</td>
+<td>Berkeley</td>
+<td>1395</td>
+<td>2982</td>
+<td>Supervisor</td>
+<td>Level 1</td>
+<td>Level 1 Grab</td>
+<td>2021-07-22</td>
+<td>Yes</td>
+<td>Effect an Arrest</td>
+<td>Unknown</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The dataset contains 118 duplicate rows. Upon further investigation, I also observed that a single incident can involve multiple officers, as well as the applications of force towards the same subject.</p>
+<p>Although there are multiple records showcasing the same incident, they are not necessarily duplicates, as they provide insightful information regarding the event. During the stage of preprocessing the data, I plan on removing the exact duplicates that do not have a variation within the dataset, while keeping the distinct applications of force.</p>
+<p>For this section, we want to count the number of distinct values in each column in order to understand the relationship between the columns.</p>
+<p>We want to look at the Incident Number, Subject Incident Number, Use of Force Number, and Officer Incident Number to understand the amount of indentifiers for each event.</p>
+<div id="e354d9f2-9a83-4994-9b9a-70d7e504377d" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>id_col <span class="op">=</span> [</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Incident Number"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Subject_Incident Number"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Use of Force Number"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Officer_Incident Number"</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>df[id_col].nunique()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>Incident Number            1974
+Subject_Incident Number    1923
+Use of Force Number        7592
+Officer_Incident Number    5229
+dtype: int64</code></pre>
+</div>
+</div>
+<p>These results suggest that a single event can involve multiple officers, as well as different applications of force, which results are consistent when analyzing the duplicate records</p>
+<p>Although the number of unique identifiers have been shown, I also want to see if the identifiers contain any missing values, which will assist with determining the analysis for the use of force across the different racial groups.</p>
+<div id="9fe73e58-3a1d-4f18-a8c1-1ae085003e27" class="cell" data-execution_count="9">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>df[id_col].isna().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>Incident Number             0
+Subject_Incident Number    49
+Use of Force Number         0
+Officer_Incident Number     0
+dtype: int64</code></pre>
+</div>
+</div>
+<p>Among the columns, only the subject incident number contains missing values, with 49 missing records.</p>
+<p>As a result, I want to look into whether the records contain missing racial information, which can impact the results of the analysis. I want to understand whether the missing subject identifiers are associated with missing demographic information or for any reason of force.</p>
+<div id="9e2904aa-47bb-41da-a014-5959533cd4a4" class="cell" data-execution_count="10">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>missing_subjects <span class="op">=</span> df[df[<span class="st">"Subject_Incident Number"</span>].isna()]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>missing_subjects[<span class="st">"Race"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<pre><code>Race
+NaN    49
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="a10474df-eac9-4aff-82e4-1ba3bf5ec423" class="cell" data-execution_count="11">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>missing_subjects[<span class="st">"Use of Force Reason"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<pre><code>Use of Force Reason
+Effect an Arrest        18
+5150 Detention           8
+Assault on Officer       6
+Combative                5
+Assault on Citizen       5
+Fleeing                  3
+brandishing a weapon     2
+Reported as Armed        1
+Perceived as Armed       1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>These results showcase how the the missing subject identifiers also contain missing racial information. The leading causes for the missing values are related to the Use of Force. In this analysis, I am focused on race, so I plan on excluding the records with missing racial information during the next step.</p>
+</section>
+<section id="further-exploration-looking-into-key-variables" class="level3">
+<h3 class="anchored" data-anchor-id="further-exploration-looking-into-key-variables">1.2 Further Exploration – Looking into Key Variables</h3>
+<p>After assessing the structure of the dataset, I want to explore the relevant variables that relate to my question, like looking into the distributions of race, levels of force, types of force, and reported reasons for force.</p>
+<p>Understanding the distribution of these variables will help identify any inconsistencies that need to be acknowledged later during the data processing step.</p>
+<p>Looking into the racial distribution overall (2021-2026).</p>
+<div id="c8771a70-8be8-4e22-aebf-165bd661764a" class="cell" data-execution_count="12">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Race"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<pre><code>Race
+Black              4615
+White              2693
+Hispanic           1495
+Other               509
+Asian               336
+Bi-Racial           104
+Unknown              72
+Indian               65
+NaN                  50
+Native American      20
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Looking into the Force Level distribution overall (2021-2026).</p>
+<div id="c1b43b2e-2ef2-49ad-823c-547b84b39825" class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Use of Force Level"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<pre><code>Use of Force Level
+Level 1     6428
+Level 2     2980
+Level 3      533
+Not Appl      10
+Level 4        8
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Looking into the types of force distribution overall (2021-2026).</p>
+<div id="0be0ca80-0e01-4361-9509-ceb927767163" class="cell" data-execution_count="14">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Use of Force Type"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<pre><code>Use of Force Type
+Level 1 Grab                2910
+Level 1 Control Hold PCT    1541
+Level 1 Body Weight          927
+Level 2 Handgun Pointed      913
+Level 1 Takedown             443
+Level 2 Firearm Pointed      391
+Level 2 Rifle Pointed        313
+Level 1 Push                 301
+Level 2 Handgun DNP          296
+Level 2 Grab                 247
+Level 2 Takedown             233
+Level 2 Control Hold PCT     209
+Level 1 Leverage             175
+Level 3 Takedown             141
+Level 2 Bodyweight           131
+Level 1 Lowered TGSP         115
+Level 2 Slung Rifle DNP       70
+Level 3 Grab                  69
+Level 2 Firearm DNP           63
+Level 3 Less than Lethal      55
+Level 3 Strike/Kick           48
+Level 3 Handgun Pointed       47
+Level 2 Leverage              34
+Level 3 Control Hold PCT      32
+Level 3 Body Weight           31
+Level 2 Strike/Kick           29
+Level 2 Push                  28
+Level 3 Impact Weapon         27
+Level 3 Rifle Pointed         18
+Level 1 Strike/Kick           16
+Level 2 Shotgun Pointed       16
+Level 3 Handgun DNP           15
+Level 3 OC                    14
+Level 3 Leverage              12
+Not Applicable                10
+Level 3 Personal Body W       10
+Level 3 Firearm Pointed        9
+Level 4 OIS                    8
+Level 2 Pressure Point         7
+Level 3 Push                   4
+Levle 3 Impact Weapon          1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Looking into the reasons for the use of force distribution</p>
+<div id="38420c0e-c816-4506-afdb-2358848b5889" class="cell" data-execution_count="15">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"Use of Force Reason"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<pre><code>Use of Force Reason
+Effect an Arrest             3569
+5150 Detention               1319
+Resisting Arrest             1094
+Combative                     676
+Fleeing                       578
+Assault on Officer            564
+Assault on Citizen            553
+Reported as Armed             472
+Clearing a Structure          306
+Perceived as Armed            233
+Resisting Jail Transfer       174
+brandishing a weapon          148
+Clearing a Vehicle            125
+Damaging Property              37
+Block Search                   36
+Forced DUI Blood Draw          36
+Clearing Outdoor Area          31
+Resisting DNA Buccal Swab       7
+NaN                             1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Within the data set, it includes different cities around the Bay Area. Since the research question is focused on incidents that occured in Berkeley, I want to look at the other cities within the dataset in order to understand the overall distribution</p>
+<div id="7c1a4b16-1137-4381-a70f-6e44caba8b60" class="cell" data-execution_count="16">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"City"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<pre><code>City
+Berkeley         8888
+Oakland           479
+NaN               211
+Dublin             85
+Hayward            75
+Antioch            44
+Orinda             30
+Albany             27
+San Leandro        24
+Richmond           20
+Emeryville         19
+Pinole             12
+Madison             9
+Pleasanton          8
+Alameda             7
+Stockton            6
+Dixon               5
+San Francisco       4
+Suisun City         2
+Baltimore           2
+San Pablo           1
+Elk Grove           1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>I want to look to examine if there are any discrepancies within the City and NonBerkeley Address. In the case there are inconsistencies, it would have to be acknowledged during the preprocessing steps.</p>
+<div id="8d553ec9-4ca3-4206-b4ef-2431c6bc0de0" class="cell" data-execution_count="17">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pd.crosstab(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">"City"</span>].fillna(<span class="st">"Missing"</span>),</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">"NonBerkeley Address"</span>]</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">NonBerkeley Address</th>
+<th data-quarto-table-cell-role="th">False</th>
+<th data-quarto-table-cell-role="th">True</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">City</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Alameda</th>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Albany</th>
+<td>0</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Antioch</th>
+<td>0</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Baltimore</th>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Berkeley</th>
+<td>8888</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Dixon</th>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Dublin</th>
+<td>0</td>
+<td>85</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Elk Grove</th>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Emeryville</th>
+<td>0</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Hayward</th>
+<td>0</td>
+<td>75</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Madison</th>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Missing</th>
+<td>0</td>
+<td>211</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Oakland</th>
+<td>0</td>
+<td>479</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Orinda</th>
+<td>0</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Pinole</th>
+<td>0</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pleasanton</th>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Richmond</th>
+<td>0</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">San Francisco</th>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">San Leandro</th>
+<td>0</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">San Pablo</th>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Stockton</th>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Suisun City</th>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="exploring-temporal-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="exploring-temporal-coverage">1.3 Exploring Temporal Coverage</h3>
+<p>An aspect of the analysis is to look into how the patterns in regards to the use of force have changed over time, so I want to look into the temporal coverage of the dataset and identify any inconsistencies that may affect the analysis down the line</p>
+<div id="9db44989-8b2a-4991-8a15-8857e748361d" class="cell" data-execution_count="18">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> pd.to_datetime(df[<span class="st">"OccurredDate"</span>], errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Earliest date:"</span>, dates.<span class="bu">min</span>())</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Latest date:"</span>, dates.<span class="bu">max</span>())</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing or invalid dates:"</span>, dates.isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Earliest date: 2021-01-02 00:00:00
+Latest date: 2026-12-05 00:00:00
+Missing or invalid dates: 0</code></pre>
+</div>
+</div>
+<div id="93a489e9-8643-4e0a-98f8-dbc2362d4c76" class="cell" data-execution_count="19">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>dates.dt.year.value_counts().sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<pre><code>OccurredDate
+2021    1670
+2022    1619
+2023    1640
+2024    1406
+2025    1598
+2026    2026
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>The results of this shows that the dataset does not have any missing or invalid values in the dates.</p>
+<p>From the result of the sorted counts of different events, 2026 currently contains the highest number of records, although it is important to acknowledge that the year is incomplete. Another aspect ot consider is how these counts will not reflect the later analysis, as it represents the raw data before filtering out for certain events. As a result, the dataset will be a lot smaller later.</p>
+</section>
+</section>
+<section id="data-cleaning-and-preprocessing" class="level2">
+<h2 class="anchored" data-anchor-id="data-cleaning-and-preprocessing">2. Data Cleaning and Preprocessing</h2>
+<p>Based off of the current findings, I identified some areas that need to be addressed before conducting the analysis within this stage.</p>
+<p>In order to ensure the reproducibility within the dataset, I plan on implementing functions that help clean and process the dataset.</p>
+<section id="data-cleaning" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning">2.1 Data Cleaning</h3>
+<p>Based on the results from our data exploration, I remove the exact records, filter for the occurance to be within Berkeley, and standardize the categorical values through removing spaces to maintain a consistent state among all categories.</p>
+<div id="69b06e1b-170d-4e3b-bd60-8179ca213475" class="cell" data-execution_count="20">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src.force_race_analysis <span class="im">import</span> clean_data, add_date</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> clean_data(df)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> add_date(df_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="30ba7d7c-c52b-461d-8d55-2f520f3db106" class="cell" data-execution_count="21">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>df_clean[[<span class="st">"OccurredDate"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>]].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">OccurredDate</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">month</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2026-12-05</td>
+<td>2026</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2026-12-05</td>
+<td>2026</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2026-12-05</td>
+<td>2026</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2026-12-05</td>
+<td>2026</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2026-12-05</td>
+<td>2026</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="validating-the-cleaned-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="validating-the-cleaned-dataset">2.3 Validating the Cleaned Dataset</h3>
+<p>After cleaning the dataset, I perform validation checks in order to ensure that the duplicates have been removed and correspond to the occasions within Berkeley.</p>
+<div id="21fa374c-0ae8-4a5f-8eae-5f557e94416f" class="cell" data-execution_count="22">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Original number of records:"</span>, <span class="bu">len</span>(df))</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cleaned number of records:"</span>, <span class="bu">len</span>(df_clean))</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Records removed:"</span>, <span class="bu">len</span>(df) <span class="op">-</span> <span class="bu">len</span>(df_clean))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Original number of records: 9959
+Cleaned number of records: 8880
+Records removed: 1079</code></pre>
+</div>
+</div>
+<p>Checking duplicates</p>
+<div id="d37e4821-2cd4-488c-a095-f769b51555b2" class="cell" data-execution_count="23">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>df_clean.duplicated().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="23">
+<pre><code>np.int64(0)</code></pre>
+</div>
+</div>
+<p>Checking to see that locations are only within Berkeley</p>
+<div id="6f9ec03c-28c8-410b-9ddf-b0bb7141bc18" class="cell" data-execution_count="24">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"NonBerkeley Address"</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="24">
+<pre><code>NonBerkeley Address
+False    8880
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="958e5276-9556-4938-bc5b-b7b970c3a35a" class="cell" data-execution_count="25">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"City"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<pre><code>City
+Berkeley    8880
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>Validating the categorical variables</p>
+<div id="0fced618-e688-41ea-a861-c457bd1e1e6f" class="cell" data-execution_count="26">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"Use of Force Level"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<pre><code>Use of Force Level
+Level 1     5953
+Level 2     2431
+Level 3      485
+Not Appl       8
+Level 4        3
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="0deefeb6-63e9-46d2-91b7-44fe7fa50722" class="cell" data-execution_count="27">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"Race"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="27">
+<pre><code>Race
+Black              4062
+White              2453
+Hispanic           1304
+Other               483
+Asian               295
+Bi-Racial            92
+Indian               65
+Unknown              63
+NaN                  43
+Native American      20
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>This is section is focused on examining the records across different racial groups, so below I’ve excluded reports that are missing racial information.</p>
+<div id="a7fe652b-072b-4ccc-b07c-05c002c2b877" class="cell" data-execution_count="28">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>df_race <span class="op">=</span> df_clean.dropna(subset<span class="op">=</span>[<span class="st">"Race"</span>]).copy()</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>df_race <span class="op">=</span> df_race[df_race[<span class="st">"Race"</span>] <span class="op">!=</span> <span class="st">"Unknown"</span>].copy()</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Records before filtering:"</span>, <span class="bu">len</span>(df_clean))</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Records after filtering:"</span>, <span class="bu">len</span>(df_race))</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Records removed:"</span>, <span class="bu">len</span>(df_clean) <span class="op">-</span> <span class="bu">len</span>(df_race))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Records before filtering: 8880
+Records after filtering: 8774
+Records removed: 106</code></pre>
+</div>
+</div>
+</section>
+<section id="establishing-the-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="establishing-the-analysis">2.4 Establishing the analysis</h3>
+<p>I have created three datasets that serve different purposes.</p>
+<p>df - The original, raw dataset</p>
+<p>df_clean - The cleaned dataset focused on occurences within Berkeley</p>
+<p>df_race - Cleaned dataset with racial information, with N/A variables filtered out</p>
+<p>Since some records showcase the same event with different information, I plan on establishing an adequate unit of analysis before analyzing the dataset in order to avoid double counting. The categories cover different events and each one has a unique identifier, so it is important to label and figure out a measurement that is consistent with everything else.</p>
+<p>Examine unique identifiers</p>
+<div id="e191ba7f-b7b7-4f46-b174-60ba960a5237" class="cell" data-execution_count="29">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>df_race[[</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Incident Number"</span>,</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Subject_Incident Number"</span>,</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Use of Force Number"</span>,</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Officer_Incident Number"</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>]].nunique()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="29">
+<pre><code>Incident Number            1773
+Subject_Incident Number    1714
+Use of Force Number        6889
+Officer_Incident Number    4728
+dtype: int64</code></pre>
+</div>
+</div>
+<p>Identify repeated force identifiers</p>
+<div id="552b6c79-2a53-491b-9ec0-6fa0fc4c8b54" class="cell" data-execution_count="30">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>df_race[<span class="st">"Use of Force Number"</span>].duplicated().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="30">
+<pre><code>np.int64(1885)</code></pre>
+</div>
+</div>
+<div id="350cd0cf-d6de-4246-b914-60713d1b265a" class="cell" data-execution_count="31">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>force_consistency <span class="op">=</span> df_race.groupby(<span class="st">"Use of Force Number"</span>)[[</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Incident Number"</span>,</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Subject_Incident Number"</span>,</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Race"</span>,</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Use of Force Level"</span>,</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Use of Force Type"</span>,</span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"OccurredDate"</span></span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>]].nunique(dropna<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a>(force_consistency <span class="op">&gt;</span> <span class="dv">1</span>).<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="31">
+<pre><code>Incident Number               0
+Subject_Incident Number    1253
+Race                        622
+Use of Force Level            0
+Use of Force Type             0
+OccurredDate                  0
+dtype: int64</code></pre>
+</div>
+</div>
+<div id="d7ad5949-dd0c-4658-a301-dd19fff3f662" class="cell" data-execution_count="32">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>df_race[<span class="st">"Subject_Incident Number"</span>].isna().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="32">
+<pre><code>np.int64(0)</code></pre>
+</div>
+</div>
+<div id="61089ea6-b351-40b3-9b94-f13be5138afa" class="cell" data-execution_count="33">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>df_subject <span class="op">=</span> df_race.dropna(</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>    subset<span class="op">=</span>[<span class="st">"Subject_Incident Number"</span>]</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>).drop_duplicates(</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>    subset<span class="op">=</span>[<span class="st">"Incident Number"</span>, <span class="st">"Subject_Incident Number"</span>]</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>).copy()</span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>df_force <span class="op">=</span> df_race.dropna(</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>    subset<span class="op">=</span>[<span class="st">"Subject_Incident Number"</span>]</span>
+<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a>).drop_duplicates(</span>
+<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a>    subset<span class="op">=</span>[<span class="st">"Incident Number"</span>, <span class="st">"Subject_Incident Number"</span>,</span>
+<span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Use of Force Number"</span>]</span>
+<span id="cb58-12"><a href="#cb58-12" aria-hidden="true" tabindex="-1"></a>).copy()</span>
+<span id="cb58-13"><a href="#cb58-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-14"><a href="#cb58-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Subject-incident records:"</span>, <span class="bu">len</span>(df_subject))</span>
+<span id="cb58-15"><a href="#cb58-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Subject-force records:"</span>, <span class="bu">len</span>(df_force))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Subject-incident records: 2199
+Subject-force records: 8774</code></pre>
+</div>
+</div>
+<div id="3fe829b7-a301-49c5-80d3-ca6fb8f4750d" class="cell" data-execution_count="34">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the cleaned data</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>processed_path.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>df_clean.to_csv(processed_path, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="frequency-of-force-by-race" class="level2">
+<h2 class="anchored" data-anchor-id="frequency-of-force-by-race">3 Frequency of Force by Race</h2>
+<p>Within this section, I analyze the distribution of the reported use of force within Berkeley, focusing on the racial groups. I find the distribution through looking into the relative proportion and frequency of each racial group within the dataset.</p>
+<div id="542f3d06-9a04-4dd5-83c9-68e1949bcbd2" class="cell" data-execution_count="35">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>race_counts <span class="op">=</span> df_subject[<span class="st">"Race"</span>].value_counts()</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>race_summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Count"</span>: race_counts,</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Percentage"</span>: (race_counts <span class="op">/</span> race_counts.<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>race_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="35">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Count</th>
+<th data-quarto-table-cell-role="th">Percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>1002</td>
+<td>45.57</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>627</td>
+<td>28.51</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>340</td>
+<td>15.46</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Other</th>
+<td>115</td>
+<td>5.23</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Asian</th>
+<td>66</td>
+<td>3.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<td>25</td>
+<td>1.14</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Indian</th>
+<td>19</td>
+<td>0.86</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Native American</th>
+<td>5</td>
+<td>0.23</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Visualization of the distribution</p>
+<div id="67b06da5-8c9b-4b79-90ce-02c1dfc00ffd" class="cell" data-execution_count="36">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>))</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>race_summary[<span class="st">"Count"</span>].sort_values().plot(</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>    kind<span class="op">=</span><span class="st">"barh"</span>,</span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax</span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Frequency of Reported Use of Force by Race"</span>)</span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Number of Incident Records"</span>)</span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Race"</span>)</span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a><span class="co">#Saving the figure</span></span>
+<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a>plt.savefig(</span>
+<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a>    outputs_path <span class="op">/</span> <span class="st">"force_race_frequency.png"</span>,</span>
+<span id="cb62-16"><a href="#cb62-16" aria-hidden="true" tabindex="-1"></a>    dpi<span class="op">=</span><span class="dv">300</span>,</span>
+<span id="cb62-17"><a href="#cb62-17" aria-hidden="true" tabindex="-1"></a>    bbox_inches<span class="op">=</span><span class="st">"tight"</span></span>
+<span id="cb62-18"><a href="#cb62-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb62-19"><a href="#cb62-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-20"><a href="#cb62-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03_use_of_force_files/figure-html/cell-37-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The results showcase a large proportion of reported police force in Berkeley at 45%. This accounts for almost half of the reports in terms of records with identified racial information. These results reflect the distribution of reported use of force, but not the differences in frequency of police encounters.</p>
+<p>To understand the frequency of the use of force by race, I decided to group the year and race together in order to understand the distribution per year, rather than overall</p>
+<div id="7913cd6f-dfad-4f69-9abe-617806f1afc9" class="cell" data-execution_count="37">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>year_race <span class="op">=</span> df_subject.groupby(</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"year"</span>, <span class="st">"Race"</span>]</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>year_race</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="37">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">Asian</th>
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<th data-quarto-table-cell-role="th">Indian</th>
+<th data-quarto-table-cell-role="th">Native American</th>
+<th data-quarto-table-cell-role="th">Other</th>
+<th data-quarto-table-cell-role="th">White</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2021</th>
+<td>14</td>
+<td>3</td>
+<td>170</td>
+<td>76</td>
+<td>8</td>
+<td>2</td>
+<td>14</td>
+<td>130</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>13</td>
+<td>8</td>
+<td>176</td>
+<td>51</td>
+<td>6</td>
+<td>1</td>
+<td>24</td>
+<td>102</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>14</td>
+<td>6</td>
+<td>192</td>
+<td>51</td>
+<td>1</td>
+<td>0</td>
+<td>19</td>
+<td>89</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>4</td>
+<td>6</td>
+<td>145</td>
+<td>48</td>
+<td>3</td>
+<td>1</td>
+<td>14</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>5</td>
+<td>1</td>
+<td>147</td>
+<td>49</td>
+<td>1</td>
+<td>1</td>
+<td>18</td>
+<td>88</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>16</td>
+<td>1</td>
+<td>172</td>
+<td>65</td>
+<td>0</td>
+<td>0</td>
+<td>26</td>
+<td>118</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Visualization of the yearly breakdown of use of force by race</p>
+<div id="08504aad-fc9c-4d8d-96be-d131ab00a390" class="cell" data-execution_count="38">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>year_race.loc[<span class="dv">2021</span>:<span class="dv">2025</span>].plot(</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax,</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>    marker<span class="op">=</span><span class="st">"o"</span></span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Annual Trends in Reported Use of Force by Race"</span>)</span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Number of Subject-Incident Records"</span>)</span>
+<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">2021</span>, <span class="dv">2026</span>))</span>
+<span id="cb64-11"><a href="#cb64-11" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Race"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.05</span>, <span class="dv">1</span>))</span>
+<span id="cb64-12"><a href="#cb64-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-13"><a href="#cb64-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb64-14"><a href="#cb64-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-15"><a href="#cb64-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Saving the figure</span></span>
+<span id="cb64-16"><a href="#cb64-16" aria-hidden="true" tabindex="-1"></a>plt.savefig(</span>
+<span id="cb64-17"><a href="#cb64-17" aria-hidden="true" tabindex="-1"></a>    outputs_path <span class="op">/</span> <span class="st">"force_race_annual_frequency.png"</span>,</span>
+<span id="cb64-18"><a href="#cb64-18" aria-hidden="true" tabindex="-1"></a>    dpi<span class="op">=</span><span class="dv">300</span>,</span>
+<span id="cb64-19"><a href="#cb64-19" aria-hidden="true" tabindex="-1"></a>    bbox_inches<span class="op">=</span><span class="st">"tight"</span></span>
+<span id="cb64-20"><a href="#cb64-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb64-21"><a href="#cb64-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-22"><a href="#cb64-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-23"><a href="#cb64-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03_use_of_force_files/figure-html/cell-39-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>To break down the trends and to further examine the patterns, I decided to analyze the monthly trends, broken down by race, to look at certain value fluctuations. Overall the trends for use of force reports are trending downwards for White, Black, and Hispanic groups, with a slight fluctuation for the Black racial group in 2023.</p>
+<div id="ecadd4db-fd56-43ff-b276-d4cbf95eebcf" class="cell" data-execution_count="39">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>monthly_race <span class="op">=</span> df_subject.groupby(</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>    [pd.Grouper(key<span class="op">=</span><span class="st">"OccurredDate"</span>, freq<span class="op">=</span><span class="st">"MS"</span>), <span class="st">"Race"</span>]</span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>monthly_race <span class="op">=</span> monthly_race.asfreq(<span class="st">"MS"</span>, fill_value<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="c71e62f5-e0f4-4008-af31-d8c98bd5fbff" class="cell" data-execution_count="40">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>))</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>monthly_race.loc[:<span class="st">"2026-11-30"</span>].plot(ax<span class="op">=</span>ax)</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Monthly Trends in Reported Use of Force by Race"</span>)</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Date"</span>)</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Number of Subject-Incident Records"</span>)</span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Race"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.05</span>, <span class="dv">1</span>))</span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb66-11"><a href="#cb66-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Saving the figure</span></span>
+<span id="cb66-12"><a href="#cb66-12" aria-hidden="true" tabindex="-1"></a>plt.savefig(</span>
+<span id="cb66-13"><a href="#cb66-13" aria-hidden="true" tabindex="-1"></a>    outputs_path <span class="op">/</span> <span class="st">"force_race_monthly_frequency.png"</span>,</span>
+<span id="cb66-14"><a href="#cb66-14" aria-hidden="true" tabindex="-1"></a>    dpi<span class="op">=</span><span class="dv">300</span>,</span>
+<span id="cb66-15"><a href="#cb66-15" aria-hidden="true" tabindex="-1"></a>    bbox_inches<span class="op">=</span><span class="st">"tight"</span></span>
+<span id="cb66-16"><a href="#cb66-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb66-17"><a href="#cb66-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-18"><a href="#cb66-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03_use_of_force_files/figure-html/cell-41-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>To get a clearer view of the analysis, I decided to break down visualizations by race</p>
+<div id="417e8783-0ce3-4178-8b61-a75c2b909bcd" class="cell" data-execution_count="41">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>axes <span class="op">=</span> monthly_race.loc[:<span class="st">"2026-11-30"</span>].plot(</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>    subplots<span class="op">=</span><span class="va">True</span>,layout<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">2</span>),figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">10</span>),sharex<span class="op">=</span><span class="va">True</span>,sharey<span class="op">=</span><span class="va">True</span>,legend<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes.flatten():</span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"Count"</span>)</span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>    ax.grid(alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a>plt.suptitle(<span class="st">"Monthly Trends in Reported Use of Force by Race"</span>)</span>
+<span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb67-10"><a href="#cb67-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-11"><a href="#cb67-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Saving the figure</span></span>
+<span id="cb67-12"><a href="#cb67-12" aria-hidden="true" tabindex="-1"></a>plt.savefig(</span>
+<span id="cb67-13"><a href="#cb67-13" aria-hidden="true" tabindex="-1"></a>    outputs_path <span class="op">/</span> <span class="st">"force_race_monthly_frequency_breakdown.png"</span>,</span>
+<span id="cb67-14"><a href="#cb67-14" aria-hidden="true" tabindex="-1"></a>    dpi<span class="op">=</span><span class="dv">300</span>,</span>
+<span id="cb67-15"><a href="#cb67-15" aria-hidden="true" tabindex="-1"></a>    bbox_inches<span class="op">=</span><span class="st">"tight"</span></span>
+<span id="cb67-16"><a href="#cb67-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb67-17"><a href="#cb67-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-18"><a href="#cb67-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03_use_of_force_files/figure-html/cell-42-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Overall given the different peaks and declines with the fluctuating rates, we are unable to determine a consistent trend within the months, although these months are on trend with the annual rates.</p>
+<p>Given the visualization, I wanted to look at the proportion of use of force for each racial category overall in proportion to the total, per year.</p>
+<div id="fc687012-774e-4827-b590-6261063c1114" class="cell" data-scrolled="true" data-execution_count="42">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>year_pct <span class="op">=</span> year_race.div(</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>    year_race.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>), axis<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>year_pct.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="42">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">Asian</th>
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<th data-quarto-table-cell-role="th">Indian</th>
+<th data-quarto-table-cell-role="th">Native American</th>
+<th data-quarto-table-cell-role="th">Other</th>
+<th data-quarto-table-cell-role="th">White</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2021</th>
+<td>3.36</td>
+<td>0.72</td>
+<td>40.77</td>
+<td>18.23</td>
+<td>1.92</td>
+<td>0.48</td>
+<td>3.36</td>
+<td>31.18</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>3.41</td>
+<td>2.10</td>
+<td>46.19</td>
+<td>13.39</td>
+<td>1.57</td>
+<td>0.26</td>
+<td>6.30</td>
+<td>26.77</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>3.76</td>
+<td>1.61</td>
+<td>51.61</td>
+<td>13.71</td>
+<td>0.27</td>
+<td>0.00</td>
+<td>5.11</td>
+<td>23.92</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>1.25</td>
+<td>1.87</td>
+<td>45.17</td>
+<td>14.95</td>
+<td>0.93</td>
+<td>0.31</td>
+<td>4.36</td>
+<td>31.15</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>1.61</td>
+<td>0.32</td>
+<td>47.42</td>
+<td>15.81</td>
+<td>0.32</td>
+<td>0.32</td>
+<td>5.81</td>
+<td>28.39</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>4.02</td>
+<td>0.25</td>
+<td>43.22</td>
+<td>16.33</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>6.53</td>
+<td>29.65</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>In this visualization, we are able to take the year_pct and visualize the the race breakdown per year.</p>
+<div id="cb60b520-3049-48dd-98da-98762df08c6f" class="cell" data-execution_count="43">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>year_pct.loc[<span class="dv">2021</span>:<span class="dv">2025</span>].plot(</span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>    kind<span class="op">=</span><span class="st">"bar"</span>,</span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>    stacked<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax</span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-9"><a href="#cb69-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Racial Composition of Reported Use of Force by Year"</span>)</span>
+<span id="cb69-10"><a href="#cb69-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb69-11"><a href="#cb69-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Percentage of Subject-Incident Records (%)"</span>)</span>
+<span id="cb69-12"><a href="#cb69-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb69-13"><a href="#cb69-13" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Race"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.02</span>, <span class="dv">1</span>))</span>
+<span id="cb69-14"><a href="#cb69-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-15"><a href="#cb69-15" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb69-16"><a href="#cb69-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb69-17"><a href="#cb69-17" aria-hidden="true" tabindex="-1"></a><span class="co">#Saving the figure</span></span>
+<span id="cb69-18"><a href="#cb69-18" aria-hidden="true" tabindex="-1"></a>plt.savefig(</span>
+<span id="cb69-19"><a href="#cb69-19" aria-hidden="true" tabindex="-1"></a>    outputs_path <span class="op">/</span> <span class="st">"force_race_composition.png"</span>,</span>
+<span id="cb69-20"><a href="#cb69-20" aria-hidden="true" tabindex="-1"></a>    dpi<span class="op">=</span><span class="dv">300</span>,</span>
+<span id="cb69-21"><a href="#cb69-21" aria-hidden="true" tabindex="-1"></a>    bbox_inches<span class="op">=</span><span class="st">"tight"</span></span>
+<span id="cb69-22"><a href="#cb69-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb69-23"><a href="#cb69-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-24"><a href="#cb69-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03_use_of_force_files/figure-html/cell-44-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>As a result, although from 2021-2025, the overall number of records involving Black subjects decreased, their proportion of use of force have remained consistent, even slowly increasing since 2021.</p>
+<section id="deeper-dive-into-the-types-of-force-used-by-race" class="level3">
+<h3 class="anchored" data-anchor-id="deeper-dive-into-the-types-of-force-used-by-race">5 Deeper Dive into the Types of Force Used by Race</h3>
+<p>After looking into the distributions of the use of force by race, I was curious to see the types of force used, separated by race in order to get a better understanding of the distributions.</p>
+<p>I wanted to look at the overall counts of the usages of force, using the df_force dataframe, which was created earlier within this notebook.</p>
+<div id="6b3cf9a0-7895-4a1c-81be-ef86b801ed5a" class="cell" data-execution_count="44">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>df_force[<span class="st">"Use of Force Level"</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="44">
+<pre><code>Use of Force Level
+Level 1     5885
+Level 2     2408
+Level 3      470
+Not Appl       8
+Level 4        3
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>To break down the levels further, I want to look into the counts of the race by usages of force, overall from 2021-2026.</p>
+<div id="e3217daa-483b-4d67-ba20-441e87aafaf0" class="cell" data-execution_count="45">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>race_level <span class="op">=</span> pd.crosstab(</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>    df_force[<span class="st">"Race"</span>],</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>    df_force[<span class="st">"Use of Force Level"</span>]</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a>race_level</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="45">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Use of Force Level</th>
+<th data-quarto-table-cell-role="th">Level 1</th>
+<th data-quarto-table-cell-role="th">Level 2</th>
+<th data-quarto-table-cell-role="th">Level 3</th>
+<th data-quarto-table-cell-role="th">Level 4</th>
+<th data-quarto-table-cell-role="th">Not Appl</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Asian</th>
+<td>217</td>
+<td>62</td>
+<td>15</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<td>55</td>
+<td>30</td>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>2628</td>
+<td>1216</td>
+<td>216</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>823</td>
+<td>423</td>
+<td>54</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Indian</th>
+<td>41</td>
+<td>24</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Native American</th>
+<td>14</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Other</th>
+<td>320</td>
+<td>139</td>
+<td>22</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>1787</td>
+<td>511</td>
+<td>153</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Noticing that there is a Not Appl column, I wanted to drop the column as it did not provide sufficient data for our question, since I wanted this to concentrate on the levels of force per race.</p>
+<div id="a9133d68-84f6-4631-8d15-55626d1ac0ab" class="cell" data-scrolled="true" data-execution_count="46">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>race_level <span class="op">=</span> race_level.drop(</span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>[<span class="st">"Not Appl"</span>], errors<span class="op">=</span><span class="st">"ignore"</span></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>race_level_pct <span class="op">=</span> race_level.div(</span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>    race_level.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>), axis<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>race_level_pct.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="46">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Use of Force Level</th>
+<th data-quarto-table-cell-role="th">Level 1</th>
+<th data-quarto-table-cell-role="th">Level 2</th>
+<th data-quarto-table-cell-role="th">Level 3</th>
+<th data-quarto-table-cell-role="th">Level 4</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Asian</th>
+<td>73.56</td>
+<td>21.02</td>
+<td>5.08</td>
+<td>0.34</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<td>59.78</td>
+<td>32.61</td>
+<td>7.61</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>64.71</td>
+<td>29.94</td>
+<td>5.32</td>
+<td>0.02</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>63.26</td>
+<td>32.51</td>
+<td>4.15</td>
+<td>0.08</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Indian</th>
+<td>63.08</td>
+<td>36.92</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Native American</th>
+<td>70.00</td>
+<td>15.00</td>
+<td>15.00</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Other</th>
+<td>66.53</td>
+<td>28.90</td>
+<td>4.57</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>72.91</td>
+<td>20.85</td>
+<td>6.24</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Here, I am looking to visualize the data in order to have a better understanding of the distributions of force level from 2021-2026</p>
+<div id="893832ca-63e3-48e0-9858-d7fa3552f313" class="cell" data-execution_count="47">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>))</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>race_level_pct.plot(</span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>    kind<span class="op">=</span><span class="st">"barh"</span>,</span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>    stacked<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax</span>
+<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-9"><a href="#cb74-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Distribution of Use of Force Levels by Race (2021-2026)"</span>)</span>
+<span id="cb74-10"><a href="#cb74-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Percentage of Subject-Force Records"</span>)</span>
+<span id="cb74-11"><a href="#cb74-11" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Race"</span>)</span>
+<span id="cb74-12"><a href="#cb74-12" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Force Level"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.02</span>, <span class="dv">1</span>))</span>
+<span id="cb74-13"><a href="#cb74-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-14"><a href="#cb74-14" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb74-15"><a href="#cb74-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Saving the figure</span></span>
+<span id="cb74-16"><a href="#cb74-16" aria-hidden="true" tabindex="-1"></a>plt.savefig(</span>
+<span id="cb74-17"><a href="#cb74-17" aria-hidden="true" tabindex="-1"></a>    outputs_path <span class="op">/</span> <span class="st">"force_race_composition_overall.png"</span>,</span>
+<span id="cb74-18"><a href="#cb74-18" aria-hidden="true" tabindex="-1"></a>    dpi<span class="op">=</span><span class="dv">300</span>,</span>
+<span id="cb74-19"><a href="#cb74-19" aria-hidden="true" tabindex="-1"></a>    bbox_inches<span class="op">=</span><span class="st">"tight"</span></span>
+<span id="cb74-20"><a href="#cb74-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb74-21"><a href="#cb74-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-22"><a href="#cb74-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03_use_of_force_files/figure-html/cell-48-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Among all of the racial groups, Level 1 was the highest recorded force level, taking into account of appoximately 60-70% across all racial groups. Asian and White racial groups have the leading amount of records for Level 1, while Indian and Hispanics have the highest amount for Level 2. Among all racial groups, level 4 was a very rare occurence, with only three racial groups having recorded Level 4 instances.</p>
+<p>Overall, this analysis looked into the trends of the Use of Force in Berkeley between 2021-2026. Black subjects were accounted for the largest proportion within the reported records (~45%), followed by White subjects (~28%). Although the overall number of reports decreased from 2021-2025, the subgroups within the racial composition was slowly increasing. The proportion of records that involved Black subjects increased by 7%, starting at 40.77% in 2021.</p>
+<p>Level 1 force level was the highest among all racial groups, typically taking into account for 60-70% of all levels of force. Overall, these findings showcase the importance of observing the distributions across time, while breaking down the data even further to understand racial patterns that may arrise when analyzing the police use of force.</p>
+<p>During this analysis, there were some notable limitations that arose during the different steps, such as how the dataset does not provide all information about police encounters by race, which prohibited us from learning about the entire picture of the methods of forces used across different racial groups. Another caveat that was brought up was that this dataset is not complete, as 2026 has not been completed, prohibiting us from conducting full year comparisons.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>UC Berkeley STAT 159 - Team 26</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

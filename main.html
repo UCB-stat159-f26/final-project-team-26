@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Berkeley Police Data: Main Report – Patterns in Berkeley Policing</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-57c427be20fad7b851b767b23a147c4a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="website/styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Patterns in Berkeley Policing</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./main.html"> 
+<span class="menu-text">Main Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="./notebooks/01_traffic_safety_cleaning.html">
+ <span class="dropdown-text">Traffic Safety Cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/01_traffic_safety_analysis.html">
+ <span class="dropdown-text">Traffic Safety Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/02_crime_trend_analysis.html">
+ <span class="dropdown-text">Crime Trends</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/03_use_of_force.html">
+ <span class="dropdown-text">Use of Force</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/04_calls_for_service.html">
+ <span class="dropdown-text">Calls for Service</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./contributions.html"> 
+<span class="menu-text">Contributions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UCB-stat159-f26/final-project-team-26"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD"> 
+<span class="menu-text">Binder</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./main.html">Main Report</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./main.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Main Report</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Research Analyses</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/01_traffic_safety_cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traffic Safety Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/01_traffic_safety_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Traffic Safety Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/02_crime_trend_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Crime Trends</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/03_use_of_force.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Use of Force</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notebooks/04_calls_for_service.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calls for Service</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">About the Project</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributions and Reflections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#traffic-stops-and-collisions" id="toc-traffic-stops-and-collisions" class="nav-link" data-scroll-target="#traffic-stops-and-collisions">Traffic stops and collisions</a>
+  <ul class="collapse">
+  <li><a href="#question" id="toc-question" class="nav-link" data-scroll-target="#question">Question</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#methods-and-assumptions" id="toc-methods-and-assumptions" class="nav-link" data-scroll-target="#methods-and-assumptions">Methods and assumptions</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul></li>
+  <li><a href="#violent-and-nonviolent-crime-trends" id="toc-violent-and-nonviolent-crime-trends" class="nav-link" data-scroll-target="#violent-and-nonviolent-crime-trends">Violent and Nonviolent Crime Trends</a>
+  <ul class="collapse">
+  <li><a href="#question-1" id="toc-question-1" class="nav-link" data-scroll-target="#question-1">Question</a></li>
+  <li><a href="#data-1" id="toc-data-1" class="nav-link" data-scroll-target="#data-1">Data</a></li>
+  <li><a href="#methods-and-assumptions-1" id="toc-methods-and-assumptions-1" class="nav-link" data-scroll-target="#methods-and-assumptions-1">Methods and assumptions</a></li>
+  <li><a href="#results-1" id="toc-results-1" class="nav-link" data-scroll-target="#results-1">Results</a></li>
+  <li><a href="#limitations-1" id="toc-limitations-1" class="nav-link" data-scroll-target="#limitations-1">Limitations</a></li>
+  </ul></li>
+  <li><a href="#use-of-force" id="toc-use-of-force" class="nav-link" data-scroll-target="#use-of-force">Use of force</a>
+  <ul class="collapse">
+  <li><a href="#question-2" id="toc-question-2" class="nav-link" data-scroll-target="#question-2">Question</a></li>
+  <li><a href="#data-2" id="toc-data-2" class="nav-link" data-scroll-target="#data-2">Data</a></li>
+  <li><a href="#methods-and-assumptions-2" id="toc-methods-and-assumptions-2" class="nav-link" data-scroll-target="#methods-and-assumptions-2">Methods and assumptions</a></li>
+  <li><a href="#results-2" id="toc-results-2" class="nav-link" data-scroll-target="#results-2">Results</a></li>
+  <li><a href="#limitations-2" id="toc-limitations-2" class="nav-link" data-scroll-target="#limitations-2">Limitations</a></li>
+  </ul></li>
+  <li><a href="#calls-for-service" id="toc-calls-for-service" class="nav-link" data-scroll-target="#calls-for-service">Calls for service</a>
+  <ul class="collapse">
+  <li><a href="#question-3" id="toc-question-3" class="nav-link" data-scroll-target="#question-3">Question</a></li>
+  <li><a href="#data-3" id="toc-data-3" class="nav-link" data-scroll-target="#data-3">Data</a></li>
+  <li><a href="#methods-and-assumptions-3" id="toc-methods-and-assumptions-3" class="nav-link" data-scroll-target="#methods-and-assumptions-3">Methods and assumptions</a></li>
+  <li><a href="#results-3" id="toc-results-3" class="nav-link" data-scroll-target="#results-3">Results</a></li>
+  <li><a href="#limitations-3" id="toc-limitations-3" class="nav-link" data-scroll-target="#limitations-3">Limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Berkeley Police Data: Main Report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Team 26:</strong> Zacharia Makari, Mireya Abeywardane, Kandra Chau, Lily Ridley</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD"><img src="https://mybinder.org/badge_logo.svg" class="img-fluid figure-img"></a></p>
+<figcaption>Binder</figcaption>
+</figure>
+</div>
+<p>This is the main narrative for our project. Read this for a summary of the results from each analysis notebook, that also shows our figures saved to disk. All of the computation happens in the notebooks in <code>notebooks/</code>; this notebook serves to read saved results.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>The datasets come from the Berkeley Police Transparency Hub, a public website in which the Berkeley Police Department, BPD for short, shares data about its work. This includes but is not limited to: stop data, arrests, calls for service, use of force, and collision data. For our project, each team member chose their own dataset to build off of with one or more of the previously mentioned datasets, including a perspective combining BPD’s stop data with its collision data.</p>
+<p>Each of the following sections covers one of our questions, with a short summary on data, methods and results. Links to the full notebooks are supplied. All figures plus tables in the report are also loaded from files saved in the analysis notebooks.</p>
+<div id="14764c1f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-08T06:42:15.722420Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-08T06:42:15.722420Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-08T06:42:16.036885Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-08T06:42:16.036885Z&quot;}}" data-execution_count="3">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image, display</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="traffic-stops-and-collisions" class="level2">
+<h2 class="anchored" data-anchor-id="traffic-stops-and-collisions">Traffic stops and collisions</h2>
+<p><em>Owner: Zacharia Makari. Full analysis: <code>notebooks/01_traffic_safety_analysis.ipynb</code></em></p>
+<section id="question" class="level3">
+<h3 class="anchored" data-anchor-id="question">Question</h3>
+<p>This question seeks to find if there is a relationship between the number of police stops and the number of traffic collisions in an area of Berkeley. Naturally, if stops and collisions happen in the same places, that might mean the BPD tends to focus its enforcement where crashes happen normally, or that both policing and crashes are common on busier streets.</p>
+</section>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">Data</h3>
+<p>We used BPD’s stop data (from two files containing the years 2020-2023 and 2024-present), alongside BPD’s collision data from the Traffic Safety section of the Transparency Hub. The stop data started October 2020, which means we only used collisions from October 1st 2020 to May 26th 2026. We combined the data from the two different stop data files, keeping it at one row per stop. Some stops were dropped with missing or out-of-city coordinates, and also we converted the collision locations from Web Mercator coordinates to latitude and longitude, so it may be compared with the stops. Post cleaning, 27,936 stops remained, with 4,667 collisions.</p>
+</section>
+<section id="methods-and-assumptions" class="level3">
+<h3 class="anchored" data-anchor-id="methods-and-assumptions">Methods and assumptions</h3>
+<p>Berkeley was divided into squares of nearly 500 m on each side, counting the stops and collisions in each one, providing 169 squares. As a few squares could host up to thousands of stops, while most have far less, Spearman correlation was used to compare the ranks of the squares, in place of their raw counts. We used a bootstrap of 1,000 resamples and a fixed random seed to get the confidence interval for the correlation. We modelled how collisions changed with stops with a negative binomial regression of collisions on log(stops + 1). As collisions are counts, a count model fits better than linear regression, and a Poisson model was overdispersed (the variance was about 9.5 times what Poisson allows), so we used negative binomial instead.</p>
+<p>This analysis of course depends on a few assumptions about the data: - That stop locations are entered by officers and rounded to about 100 m. Some stops may be recorded at a default location, such as BPD headquarters downtown, instead of where they happened, or rounding may place them in a neighboring square. - The collision data only includes collisions that were reported, so minor unreported crashes may be undercounted. - We treat each square as independent, even though neighboring squares are probably similar. - We do not have traffic volume data, so we cannot separate the effect of busy streets from the relationship between stops and collisions.</p>
+<div id="3420fbc0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-08T06:42:16.036885Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-08T06:42:16.036885Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-08T06:42:16.062454Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-08T06:42:16.062454Z&quot;}}" data-execution_count="4">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/traffic_safety/map_stops_collisions.png"</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/traffic_safety/scatter_stops_collisions.png"</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pd.read_csv(<span class="st">"outputs/traffic_safety/robustness_checks.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-3-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">comparison</th>
+<th data-quarto-table-cell-role="th">stops</th>
+<th data-quarto-table-cell-role="th">collisions</th>
+<th data-quarto-table-cell-role="th">spearman</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>All stops vs all collisions</td>
+<td>27936</td>
+<td>4667</td>
+<td>0.84</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Vehicle stops only</td>
+<td>18112</td>
+<td>4667</td>
+<td>0.80</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Pedestrian stops only</td>
+<td>9355</td>
+<td>4667</td>
+<td>0.85</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Bicycle stops only</td>
+<td>469</td>
+<td>4667</td>
+<td>0.65</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Injury collisions only</td>
+<td>27936</td>
+<td>1814</td>
+<td>0.84</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="results" class="level3">
+<h3 class="anchored" data-anchor-id="results">Results</h3>
+<p>We find the areas with a higher number of stops had more collisions. Through 169 squares, the Spearman correlation between stops and collisions was 0.84, with a bootstrap 95% confidence interval of 0.78 to 0.88. Negative binomial gave a slope of 0.74, with a 95% CI of 0.65 to 0.83, meaning when a square has twice as many stops, it had about 1.67 times as many collisions on average.</p>
+<p>This relationship held up when we split the data in different ways. The correlation was 0.80 for vehicle stops, 0.85 with pedestrian stops, then 0.65 for bicycle stops. Bicycle stops are noticeably the weakest, though there’s also only 469 of them, meaning its estimate is less reliable than the larger vehicle and pedestrian groups. Using only collisions where someone was injured gave a correlation of 0.84, and in each full year from 2021-2025, correlation was between 0.70 and 0.80.</p>
+</section>
+<section id="limitations" class="level3">
+<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
+<p>Our analysis denotes that stops and collisions happen in the same places, but not why. It does not show that stops cause collisions or that collisions cause stops. A likely interpretation is how busy streets have more of both, though without traffic volume data this remains untested. It could also be that BPD deliberately focuses traffic enforcement on streets with historical crashes, creating a similar pattern. Finally, our results depend also on the choice of 500 m squares, as a different square size or using neighborhoods instead could realistically change the numbers a bit.</p>
+</section>
+</section>
+<section id="violent-and-nonviolent-crime-trends" class="level2">
+<h2 class="anchored" data-anchor-id="violent-and-nonviolent-crime-trends">Violent and Nonviolent Crime Trends</h2>
+<p><em>Owner: Mireya Abeywardane. Full analysis: <code>notebooks/02_crime_trend_analysis.ipynb</code></em></p>
+<section id="question-1" class="level3">
+<h3 class="anchored" data-anchor-id="question-1">Question</h3>
+<p>How have violent and nonviolent crime trends in Berkeley changed between 2016 and 2025, and do their rates of change differ significantly?</p>
+</section>
+<section id="data-1" class="level3">
+<h3 class="anchored" data-anchor-id="data-1">Data</h3>
+<p>This analysis utilizes the Berkeley Police Department’s crime cases dataset obtained from the Berkeley Police Transparency Hub. The dataset is comprised of information regarding reported crime cases (including incident types), case numbers, dates, and locations.</p>
+<p>The data was restricted to crime cases recorded in Berkeley between 2016 and 2025. During the data cleaning process, incidents were classified as violent, nonviolent, or unclassified based on their recorded incident types. Missing or invalid records, duplicate records within each crime classification, and unclassified incidents were excluded from the final analysis.</p>
+</section>
+<section id="methods-and-assumptions-1" class="level3">
+<h3 class="anchored" data-anchor-id="methods-and-assumptions-1">Methods and assumptions</h3>
+<p>The processed dataset was used to determine the distribution, frequency, and variability of recorded crimes through exploratory analysis on the cleaned dataframe. Crime cases were aggregated annually by crime classification and normalized relative to their respective 2016 counts to account for differences in the magnitude of violent and nonviolent crimes.</p>
+<p>Growth rates were calculated from a year-over-year and annualized perspective to examine short-term and long-term changes. The log-linear regression model served as a key component used to estimate the annual growth trends of the two categories by incorporating an interaction term between time and crime classification.</p>
+<p>To determine if the estimated growth trends between the categories differed significantly, ahypothesis test was conducted on the interaction coefficient at the 5% significance level. The statistical inference relies on conventional OLS assumptions, including independence and constant error variance.</p>
+<section id="normalized-crime-trends" class="level4">
+<h4 class="anchored" data-anchor-id="normalized-crime-trends">Normalized Crime Trends</h4>
+<div id="ac56dacf-7ad2-4835-b134-8a3ef8c8e02c" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image, display</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="st">"outputs/crime_cases/crime_normalized_trends.png"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="regression-analysis-and-hypothesis-testing" class="level4">
+<h4 class="anchored" data-anchor-id="regression-analysis-and-hypothesis-testing">Regression Analysis and Hypothesis Testing</h4>
+<div id="ce73774e-c71c-4f71-888b-2f8dd00f3c00" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="st">"outputs/crime_cases/crime_regression_trends.png"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="results-1" class="level3">
+<h3 class="anchored" data-anchor-id="results-1">Results</h3>
+<p>Violent and nonviolent crimes followed relatively similar trends throughout much of the study period. Both crime classifications experienced a decline between 2019 and 2020, followed by a sizeable increase between 2021 and 2023.</p>
+<p>Both categories reached their highest recorded annual counts in 2023. However, their trends began to diverge after 2023, with nonviolent crime experiencing a sharp decline while violent crime remained at or above its 2016 baseline.</p>
+<p>Between 2016 and 2025, recorded nonviolent crime decreased by approximately 17.66%, while violent crime increased by approximately 0.15%.</p>
+<p>The regression model estimated an annual increase of 0.64% for violent crime and an annual decline of 0.86% for nonviolent crime. However, the hypothesis test produced a p-value of 0.3564, indicating that the difference in estimated growth trends was not statistically significant at the 5% significance level under conventional OLS assumptions.</p>
+<p>Therefore, although the visualization and regression estimates suggest differences in the direction and magnitude of crime growth, there is insufficient statistical evidence to conclude that violent and nonviolent crimes experienced significantly different underlying growth trends throughout the study period.</p>
+</section>
+<section id="limitations-1" class="level3">
+<h3 class="anchored" data-anchor-id="limitations-1">Limitations</h3>
+<p>The dataset only accounts for crimes reported to and recorded by the Berkeley Police Department and therefore may not accurately represent all crimes committed in Berkeley. Changes in reporting practices and incident classifications may also influence the observed trends.</p>
+<p>Additionally, excluding unclassified incidents may introduce selection bias, and cases involving both violent and nonviolent offenses may contribute to both categories.</p>
+<p>The regression analysis is limited to ten annual observations per crime classification, potentially reducing the statistical power of the hypothesis test. Temporal dependence may also affect the validity of conventional OLS inference. Furthermore, the analysis examines recorded crime counts rather than population-adjusted crime rates and does not establish causal relationships between external factors and changes in crime trends.</p>
+</section>
+</section>
+<section id="use-of-force" class="level2">
+<h2 class="anchored" data-anchor-id="use-of-force">Use of force</h2>
+<p><em>Owner: Kandra Chau. Full analysis: <code>notebooks/03_use_of_force.ipynb</code></em></p>
+<section id="question-2" class="level3">
+<h3 class="anchored" data-anchor-id="question-2">Question</h3>
+<p>This question focuses on how the frequency and distribution of reported police use of force differs across racial groups within Berkeley, and how these patterns have changed over time (2021-2026). Additionally, we also looked into how the distribution of reported use of force levels differ per racial group.</p>
+<p>This question was motivated by Berkeley PD’s decision to transition toward a revised use of force policy in 2021, which placed a higher emphasis on de-escalation. We were curious to examine whether consistent patterns emerged following the implementation of the policy 5 years ago.</p>
+</section>
+<section id="data-2" class="level3">
+<h3 class="anchored" data-anchor-id="data-2">Data</h3>
+<p>We used the Berkeley Police Department’s Use of Force dataset from the Berkeley Police Transparency Hub, which included records from January 2021 through December 5, 2026. Originally, the dataset contained 9,959 records, which included features of accidents, racial classifications, level of force, officer, etc. An important distinction is that each row does not represent a unique incident, as an incident can involve multiple officers and reported uses of force, which results in multiple records associated with the same event.</p>
+<p>During the pre-processing stage, we were able to remove exact duplicate records, filter to have the dataset only cover Berkeley, standardized racial and force level labels, and converted the timeframe into a format that simplified the process of calculating the year and months. After this stage, we were able to tune it down to 8,880 records. After cleaning, we want to analyze the racial groups, which we were able to do after excluding records with missing or unknown racial classifications. At the end, we resulted in 8,774 records, which represented 2,199 unique reported incidents.</p>
+</section>
+<section id="methods-and-assumptions-2" class="level3">
+<h3 class="anchored" data-anchor-id="methods-and-assumptions-2">Methods and assumptions</h3>
+<p>As previously mentioned, as the dataset can contain multiple records associated with the same subject and incident, we had to look into unique subject incidents, in order to avoid double counting during the analysis portion. We had calculated counts and proportions across the different racial groups and examined the annual and monthly trends in order to observe and analyze how the trends have adjusted over time. For the analysis, we heavily relied on the unique subject force ID’s to retain information of the reported uses of force involving the same event/subject. The primary objective for this analysis was to describe the patterns given the reported data from Berkeley Transparency Hub.</p>
+<p>We depended on several key assumptions about the data, which includes: - Incident and subject identification were accurately distinct from the subject incident combinations - Reported racial classifications were consistent with the subject incident combinations - The reported force level is recorded consistently across racial groups and throughout the years - Annual comparisons were restricted to 2021-2025, as 2026 contains incomplete data</p>
+<div id="8f24d03d" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/use_of_force/force_race_frequency.png"</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/use_of_force/force_race_annual_frequency.png"</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/use_of_force/force_race_composition.png"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="results-2" class="level3">
+<h3 class="anchored" data-anchor-id="results-2">Results</h3>
+<p>Our result across the 2,199 unique subject incident records showed that Black subjects represented 45.57% (1,002 records) of reported use of force, which accounted for the highest proportion within our dataset. This result was followed by White subjects at 28.51% (657), and Hispanic subjects at 15.46% (340 records). From 2021 to 2025, Black subjects were the consistent group leading for the highest number of recorded reports, reaching its highest in 2023 with a count of 192 before decreasing in 2024 to 145. Within a similar period, the records for White and Hispanic subjects decreased by ~32%. On the same timeline, Black subjects had the highest proportion out of all racial groups in terms of annual incident records.</p>
+<p>When examining the use of force levels, Level 1 was the highest recorded classification among all racial groups. Level 2 was commonly shared with Black and Hispanic subjects, compared to the other groups. Level 4 records were extremely rare to come by in the dataset across all racial groups.</p>
+</section>
+<section id="limitations-2" class="level3">
+<h3 class="anchored" data-anchor-id="limitations-2">Limitations</h3>
+<p>The analysis describes the racial distributions of reported police use of force but a limitation contains the inability to determine whether individuals were more/less likely to experience police use of force. This analysis also is unable to determine whether or not the 2021 transition of use of force was effective, as reports before 2021 were not provided. Additionally, this analysis relies on the records by Berkeley Police Department and can be impacted by different inconsistencies or missing information. Within this analysis, we did not account for different contributing factors surrounding certain incidents. This analysis serves as a way to only interpret the data as findings, rather than direct evidence of certain relationships.</p>
+</section>
+</section>
+<section id="calls-for-service" class="level2">
+<h2 class="anchored" data-anchor-id="calls-for-service">Calls for service</h2>
+<p><em>Owner: Lily Ridley. Full analysis: <code>notebooks/04_calls_for_service.ipynb</code></em></p>
+<section id="question-3" class="level3">
+<h3 class="anchored" data-anchor-id="question-3">Question</h3>
+<p>This question asks which characteristics of a police call are associated with a police report being written, and how well those characteristics can predict the outcome. The main interest is how much information each group of characteristics (how the call was received, whether it was in progress, its priority, when it happened, and where it happened) adds beyond call type alone, since call type is expected to explain much of the outcome. A theft call, for example, is far more likely to produce a report than a noise complaint.</p>
+</section>
+<section id="data-3" class="level3">
+<h3 class="anchored" data-anchor-id="data-3">Data</h3>
+<p>We used the Berkeley Police Department’s Calls for Service dataset from the Berkeley Police Transparency Hub, which has one row per call and includes 362,868 calls from January 2021 to December 5, 2026. The dataset has no column that says whether a report was written, so we built the outcome from the <code>Dispositions</code> column, which holds comma-separated tags describing how each call ended. A call counted as having a report if its tags include <code>Primary Case</code>, <code>Incident Report</code>, or <code>Arrest only</code>.</p>
+<p>During cleaning, we converted timestamps from UTC to Berkeley time and removed 9,598 online reports, since the caller files these and they always have a report by definition. We also removed 266 calls with no disposition and 79 calls with no usable timestamp. Priority labels such as <code>Level 2</code> were shortened to <code>P2</code>, and the 4 calls with no priority were labeled <code>Unknown</code>. The 137 call types were reduced to the 30 most common, with the rest grouped as <code>Other</code> (14.2% of calls). After cleaning, 352,925 calls remained, and 18.9% of them had a report.</p>
+</section>
+<section id="methods-and-assumptions-3" class="level3">
+<h3 class="anchored" data-anchor-id="methods-and-assumptions-3">Methods and assumptions</h3>
+<p>We used logistic regression because the outcome is binary (a report was written or not), and it gives a predicted probability for each call. All predictors were treated as categories, including hour and weekday, since the report rate does not change in a straight line across them. We trained the models on calls from 2021 through 2024 (240,980 calls, 19.3% with a report) and tested them on calls from 2025 through 2026 (111,945 calls, 18.0% with a report), so the test shows how well the model predicts later calls it has not seen. For this reason, year was not used as a predictor. Performance was measured with AUC, where 0.5 is no better than guessing and 1.0 is a perfect ranking. We started with call type alone, then added groups of variables one at a time: source, progress, and priority; then time (hour, weekday, season); then location (ZIP code). We also checked how much the AUC dropped when each group was removed from the final model.</p>
+<p>This analysis depends on a few assumptions about the data: - The <code>Dispositions</code> tags correctly show whether a report was written, and they are recorded consistently across the years - Priority levels are not documented, so we treated them as unordered labels instead of assuming a higher level is more urgent - Grouping call types into the top 30 loses detail within the <code>Other</code> group - Calls with a missing disposition or timestamp are not systematically different from the rest of the calls</p>
+<div id="dd7b2a38" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/calls_for_service/report_rate_by_call_type.png"</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/calls_for_service/report_rate_by_call_features.png"</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>display(Image(<span class="st">"outputs/calls_for_service/model_auc_comparison.png"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="results-3" class="level3">
+<h3 class="anchored" data-anchor-id="results-3">Results</h3>
+<p>Overall, 18.9% of the 352,925 calls resulted in a report, and the rate varied widely by call type. Burglary, stolen vehicle, and grand theft calls had report rates of about 84%, while parking violation, wireless 911, abandoned vehicle, and noise disturbance calls were under 1%. Progress also mattered: about 12% of in-progress calls had a report, compared with about 46% of cold reports and 47% of just-prior calls. Officer-initiated calls had a report rate of about 11%, compared with about 20% for 911 calls and 23% for telephone calls. Priority did not follow a clear order, with P1, P3, and P6 (about 28%, 26%, and 60%, respectively) higher than P2 and P4 (about 18% and 15%). Time of day, weekday, and season changed the rate by only a few points, with the highest rate at about 11 AM (22%) and the lowest around 11 PM (12%).</p>
+<p>Call type alone reached a test AUC of 0.859. Adding source, progress, and priority raised it to 0.869, while adding time and then location only changed it by about 0.0001 each. For this reason, the final model uses call type, source, progress, and priority. Removing call type lowered the AUC from 0.869 to 0.752, far more than removing progress (0.008), priority (0.004), or source (0.001). Most of the predictive power comes from what kind of call it is, with a small additional contribution from how the call was received and whether it was in progress.</p>
+</section>
+<section id="limitations-3" class="level3">
+<h3 class="anchored" data-anchor-id="limitations-3">Limitations</h3>
+<p>This analysis shows which call characteristics are associated with a report and how well they predict one, but it does not show why a report was or was not written. A report depends on what officers find at the scene, which this dataset does not record, so the model can only describe patterns in the recorded call information. The results also depend on our definition of a report, which is based on the disposition tags and the way officers and dispatchers record them. We excluded online reports, which means the findings only apply to calls handled through other channels. The dataset has no information about the people involved, so this analysis cannot say whether reports are written equally across groups. Finally, the model assumes that how calls turn into reports stayed similar over time, although the report rate was slightly lower in the test years (18.0%) than in the training years (19.3%).</p>
+</section>
+<section id="conclusion" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion">Conclusion</h3>
+<p>Through our analyses of the Berkeley Police Transparency Hub datasets, we examined different patterns in traffic safety, crime, use of force, and calls for service. Our findings demonstrated a strong association between the frequency of traffic stops and collisions, while the comparison of violent and nonviolent crime trends revealed differences in estimated growth rates that were not statistically significant. The use of force analysis identified disparities in the frequency of recorded incidents across racial groups, although lower levels of force remained the most common. Furthermore, our analysis of calls for service demonstrated that call type was the strongest predictor of whether a police report was written, with other characteristics contributing relatively little to the model’s predictive performance. Together, these findings illustrate how different statistical methods can be utilized to examine both the relationships and underlying patterns within police activity.</p>
+<p>Across all four analyses, the reliability of our findings is dependent on the quality and availability of the recorded data. Unreported incidents, inconsistencies in reporting practices, and the absence of relevant explanatory variables may influence our results. Additionally, the relationships observed throughout our analyses do not necessarily imply causation. These limitations emphasize the importance of considering the context in which the data was collected when interpreting statistical findings.</p>
+<p>Overall, this project provided a broader understanding of policing in Berkeley while demonstrating the importance of data preprocessing, statistical modeling, and reproducible research practices. Future analyses could incorporate additional demographic, environmental, and socioeconomic variables to further examine the patterns identified throughout this project.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>UC Berkeley STAT 159 - Team 26</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
