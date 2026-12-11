@@ -1,0 +1,141 @@
+/* ---------- colors ---------- */
+:root {
+  --navy: #003262;
+  --blue: #3B7EA1;
+  --blue-soft: #E8F1F8;
+  --gray-line: #E3E8EE;
+  --text: #1F2A44;
+}
+
+/* ---------- base ---------- */
+body {
+  background-color: #ffffff;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  border-bottom: 2px solid var(--blue-soft);
+  padding-bottom: 0.3rem;
+  margin-top: 2.2rem;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+/* ---------- navigation bar ---------- */
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid var(--gray-line);
+  box-shadow: 0 1px 6px rgba(0, 50, 98, 0.06);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .navbar-title,
+.navbar .bi {
+  color: var(--navy) !important;
+  font-weight: 600;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--blue) !important;
+}
+
+.dropdown-menu {
+  background-color: #ffffff;
+  border: 1px solid var(--gray-line);
+  box-shadow: 0 4px 12px rgba(0, 50, 98, 0.08);
+}
+
+.dropdown-item {
+  color: var(--navy);
+}
+
+.dropdown-item:hover {
+  background-color: var(--blue-soft);
+  color: var(--navy);
+}
+
+/* ---------- homepage cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.card-item {
+  background-color: #ffffff;
+  border: 1px solid var(--gray-line);
+  border-top: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  box-shadow: 0 2px 8px rgba(0, 50, 98, 0.06);
+}
+
+.card-item h3 {
+  margin-top: 0;
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+/* ---------- tables ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+thead th {
+  background-color: var(--blue-soft);
+  color: var(--navy);
+  border-bottom: 2px solid var(--blue);
+}
+
+td, th {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--gray-line);
+}
+
+/* ---------- figures and code ---------- */
+img {
+  border-radius: 6px;
+}
+
+figcaption, .figure-caption {
+  color: #5B6B82;
+  font-size: 0.9rem;
+}
+
+pre, code {
+  font-family: Menlo, Consolas, monospace;
+}
+
+div.sourceCode {
+  background-color: #F7F9FB;
+  border: 1px solid var(--gray-line);
+  border-radius: 6px;
+}
+
+/* ---------- footer ---------- */
+.nav-footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--gray-line);
+  color: var(--navy);
+  font-size: 0.9rem;
+}

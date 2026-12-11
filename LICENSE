@@ -1,0 +1,57 @@
+﻿Copyright (c) 2026 Kandra, Lily, Mireya, and Zacharia (STAT 159 Team 26)
+
+We license this project using the Reproducible Research Standard (Stodden, 2009),
+as recommended in class. This means each part of the project is covered by the
+license that best fits it, so others can freely reuse our work as long as they
+credit us.
+
+-------------------------------------------------------------------------------
+1. CODE
+Covers all .py files, the Makefile, and the code cells in our notebooks.
+Licensed under the BSD 3-Clause License, copied in full below.
+-------------------------------------------------------------------------------
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this
+   list of conditions and the following disclaimer in the documentation and/or
+   other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may
+   be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+-------------------------------------------------------------------------------
+2. TEXT AND FIGURES
+Covers the written parts of our notebooks, the README, the website, and the
+figures saved in outputs/.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+3. DATA WE CREATED
+Covers the cleaned data in data/processed/ and the tables saved in outputs/.
+Dedicated to the public domain under Creative Commons Zero 1.0 Universal (CC0 1.0):
+https://creativecommons.org/publicdomain/zero/1.0/
+-------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+4. RAW DATA (NOT COVERED)
+The files in data/raw/ were downloaded from the Berkeley Police Department
+Transparency Hub. We did not create this data, so it is not covered by this
+license and remains under the original publisher's terms.
+-------------------------------------------------------------------------------
