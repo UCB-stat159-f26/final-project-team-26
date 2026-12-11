@@ -1,5 +1,11 @@
 ---
-title: Patterns in Berkeley Policing - Traffic Stops, Crime, Use of Force, and Calls for Service
+title: Patterns in Berkeley Policing
+subtitle: Traffic Safety, Crime, Use of Force, and Calls for Service
+author:
+  - Zacharia Makari
+  - Mireya Abeywardane
+  - Kandra Chau
+  - Lily Ridley
 jupyter:
   jupytext:
     text_representation:
@@ -12,6 +18,16 @@ jupyter:
     language: python
     name: python3
 ---
+
+**UC Berkeley | STAT 159 | Fall 2026 | Team 26**
+
+::: {.binder-section}
+**Reproduce Our Analysis**
+
+Launch an interactive Jupyter environment to explore our data, execute notebooks, and reproduce our results.
+
+[![](https://mybinder.org/badge_logo.svg){fig-alt="Launch Binder"}](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD)
+:::
 
 ## Project Overview
 
@@ -27,28 +43,28 @@ The hub includes stop data, arrests, calls for service, use of force, and collis
 ### Traffic Stops and Collisions
 Is there a relationship between having a high number of traffic stops and high collision rates in an area?
 
-[View Analysis](../notebooks/01_traffic_safety_analysis.ipynb)
+[View Analysis](./notebooks/01_traffic_safety_analysis.html)
 :::
 
 ::: {.card-item}
 ### Crime
 How have violent and nonviolent crime trends in Berkeley changed between 2016 and 2025, and do their rates of growth differ significantly?
 
-[View Analysis](../notebooks/02_crime_trend_analysis.ipynb)
+[View Analysis](./notebooks/02_crime_trend_analysis.html)
 :::
 
 ::: {.card-item}
 ### Use of Force
 How do the frequency and severity of reported police use of force differ across racial groups in Berkeley, and how have these patterns changed over time?
 
-[View Analysis](../notebooks/03_use_of_force.ipynb)
+[View Analysis](./notebooks/03_use_of_force.html)
 :::
 
 ::: {.card-item}
 ### Calls for Service
 Which call characteristics are associated with a police report being written, and how well can they predict it?
 
-[View Analysis](../notebooks/04_calls_for_service.ipynb)
+[View Analysis](./notebooks/04_calls_for_service.html)
 :::
 
 ::::
@@ -65,6 +81,7 @@ The source code, datasets, and instructions for reproducing our analysis are ava
 
 ## Explore The Project
 
-- [Main Report](../main.ipynb)
-- [Team Contributions and Reflections](../contributions.ipynb)
+- [Main Report](./main.html)
+- [Team Contributions and Reflections](./contributions.html)
 - [README and Reproduction Instructions](https://github.com/UCB-stat159-f26/final-project-team-26/blob/main/README.md)
+

@@ -41,6 +41,42 @@ AI was also used to assist with the structure of the Makefile, troubleshooting G
 
 AI-assisted code was reviewed and evaluated through notebook execution, unit testing, and examination of the generated outputs.
 
+### 4. Website Development and Troubleshooting
+
+AI was used to assist with troubleshooting errors encountered while developing our Quarto website. AI also provided styling recommendations, including color options, spacing, and formatting, to improve the overall presentation of our project.
+
+**Input (paraphrased):** How can I resolve website navigation and rendering errors, and what styling options can I use to make the website more organized and visually appealing?
+
+**Output (summarized):**
+
+AI recommended the following:
+
+- Correcting file paths to resolve broken navigation links.
+- Adjusting the Quarto configuration to properly render and display the project notebooks.
+- Providing CSS styling options, including hexadecimal color codes consistent with UC Berkeley's color scheme.
+- Improving the presentation and labeling of the Binder badge.
+- Adjusting spacing, typography, and navigation to improve website readability.
+
+These recommendations were implemented and evaluated through the local Quarto website preview.
+
+### 5. Binder Integration and Troubleshooting
+
+AI was used to help identify and troubleshoot errors encountered when launching our project through Binder.
+
+**Input (paraphrased):** Why is Binder failing to launch our project, and how can I determine whether the issue is related to our repository or Binder's hosting servers?
+
+**Output (summarized):**
+
+AI recommended the following troubleshooting steps:
+
+- Reviewing the `environment.yml` and `pyproject.toml` configuration files.
+- Checking Binder hosting providers for server errors.
+- Evaluating repository size and potential dependency issues.
+- Testing alternative Binder hosting providers.
+- Verifying reproducibility by executing unit tests and notebooks directly within Binder.
+
+Following these recommendations, I successfully launched the project through Binder, verified that all 20 unit tests passed, and executed all seven project notebooks. I also tested the Binder link on our website to ensure that visitors could access the interactive computational environment.
+
 ---
 
 ## AI Documentation for Traffic Safety Analysis
