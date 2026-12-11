@@ -41,6 +41,10 @@ final-project-team-26/
 ├── index.qmd                      # Website homepage
 ├── styles.css                     # Website styling (colors, cards, navigation)
 ├── _freeze/                       # Saved Quarto outputs so the website rebuilds consistently
+│   ├── index/
+│   │   └── execute-results/       # Saved results from rendering the homepage
+│   └── site_libs/
+│       └── clipboard/             # Quarto's copy-to-clipboard code for the code blocks
 │
 ├── notebooks/                     # Analysis notebooks, one section per research question
 │   ├── 01_traffic_safety_cleaning.ipynb   # Cleans stop and collision data
