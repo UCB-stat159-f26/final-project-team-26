@@ -77,6 +77,23 @@ AI recommended the following troubleshooting steps:
 
 Following these recommendations, I successfully launched the project through Binder, verified that all 20 unit tests passed, and executed all seven project notebooks. I also tested the Binder link on our website to ensure that visitors could access the interactive computational environment.
 
+### 6. Function Documentation and Code Readability
+
+AI was used to help improve the existing docstrings in my `src/crime_trend_analysis.py` file to ensure that my functions were properly documented and met the project requirements.
+
+**Input (paraphrased):** How can I improve my existing docstrings to properly document the purpose, parameters, input types, and return values of my functions?
+
+**Output (summarized):**
+
+AI recommended expanding the existing docstrings to include:
+
+- Clear descriptions of each function's purpose.
+- Parameter descriptions and expected input types.
+- Return values and their corresponding data types.
+- Potential exceptions where applicable.
+
+These recommendations were incorporated into my existing docstrings to improve code readability and documentation. No changes were made to the functionality of the original code.
+
 ---
 
 ## AI Documentation for Traffic Safety Analysis
