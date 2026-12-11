@@ -41,7 +41,7 @@ final-project-team-26/
 ├── notebooks/                     # Analysis notebooks, one section per research question
 │   ├── 01_traffic_safety_cleaning.ipynb   # Cleans stop and collision data
 │   ├── 01_traffic_safety_analysis.ipynb   # Stops vs. collisions analysis
-│   ├── 02_crime.ipynb                     # Crime trends analysis
+│   ├── 02_crime_analysis.ipynb            # Crime trends analysis
 │   ├── 03_use_of_force.ipynb              # Use of force by race analysis
 │   └── 04_calls_for_service.ipynb         # Call outcomes analysis 
 │
