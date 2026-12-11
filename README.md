@@ -118,8 +118,7 @@ Then, run the [`main.ipynb`](main.ipynb) report, which reads the figures and dat
 
 ## Makefile Instructions
 
-The Makefile automates the execution of the analysis notebooks,
-installation of project modules, and unit testing.
+The Makefile automates the execution of the analysis notebooks, installation of project modules, and unit testing.
 
 To create or update the Conda environment on Berkeley DataHub, run:
 
@@ -128,8 +127,7 @@ make env
 conda activate bpd-analysis
 ```
 
-Once the environment is active, the following commands can be
-executed from the repository root:
+Once the environment is active, the following commands can be executed from the repository root:
 
 | Command | Description |
 |---|---|
@@ -138,11 +136,16 @@ executed from the repository root:
 | `make test`  | Runs all project unit tests |
 | `make help`  | Displays available Makefile commands |
 
-Both `make all` and `make test` automatically install the project
-modules before execution.
+Both `make all` and `make test` automatically install the project modules before execution.
 
 ## Testing
-Run the tests from the repository root with the `bpd-analysis` environment active, using the command `pytest`.
+To run all project unit tests, execute the following command from the repository root with the `bpd-analysis` environment active:
+
+```bash
+make test
+```
+
+Alternatively, tests can be run directly using `pytest`.
 
 ## Results
 - **Traffic safety analysis:** Areas with more police stops also had more traffic collisions (Spearman correlation of 0.84, with a 95% confidence interval of 0.78 to 0.88). The relationship held for vehicle (0.80), pedestrian (0.85), and bicycle stops (0.65, though there were only 469 bicycle stops), for injury collisions only (0.84), and in each full year from 2021 to 2025 (0.70 to 0.80).
@@ -170,5 +173,6 @@ The website is published using GitHub Pages.
 This project follows the Reproducible Research Standard: code is under the BSD 3-Clause License, text and figures are under CC BY 4.0, and our processed data is under CC0. The raw BPD data is not covered. See [LICENSE](LICENSE) for details.
 
 ## Team
-**Authors:** Zacharia Makari, Mireya Abeywardane, Kandra Chau, and Lily Ridley\
-See [`contributions.ipynb`](contributions.ipynb) for who did what.
+**Authors:** Zacharia Makari, Mireya Abeywardane, Kandra Chau, and Lily Ridley
+
+Individual team member contributions, challenges, lessons learned, and reflections are documented in our [Contributions and Reflections Notebook](contributions.ipynb).
