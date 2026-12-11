@@ -1,20 +1,13 @@
-__pycache__/
-*.egg-info/
-.ipynb_checkpoints/
-
-# Python cache files
+# Python
 __pycache__/
 *.pyc
-
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
+*.egg-info/
 .pytest_cache/
 
-/.quarto/
-**/*.quarto_ipynb
+# Jupyter
+.ipynb_checkpoints/
 
-# Quarto generated files
-_site/
-.quarto/
+# Quarto
 /.quarto/
 /_site/
+**/*.quarto_ipynb
