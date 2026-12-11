@@ -68,5 +68,3 @@ The source code, datasets, and instructions for reproducing our analysis are ava
 - [Main Report](../main.ipynb)
 - [Team Contributions and Reflections](../contributions.ipynb)
 - [README and Reproduction Instructions](https://github.com/UCB-stat159-f26/final-project-team-26/blob/main/README.md)
-
-

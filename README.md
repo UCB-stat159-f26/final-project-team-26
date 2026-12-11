@@ -25,14 +25,17 @@ final-project-team-26/
 ├── instructions.md                # The course's final project instructions
 ├── environment.yml                # Conda environment with all dependencies
 ├── pyproject.toml                 # Installs the modules in src/ so notebooks can import them
+├── Makefile                       # Automated environment setup, analysis, and testing
+├── LICENSE                        # Project licensing conditions
+├── ai-documentation.txt           # Documentation of AI usage
 ├── .gitignore                     # Files git should not track (caches, generated website files)
 │
 ├── main.ipynb                     # Main report: summarizes and discusses all four analyses
 ├── contributions.ipynb            # Author contributions and personal reflections
+├── _quarto.yml                    # Website configuration
+├── index.qmd                      # Website homepage
 │
 ├── website/                       # Everything used to build the Quarto website
-│   ├── _quarto.yml                # Website settings (navigation, theme)
-│   ├── index.qmd                  # Website homepage
 │   ├── styles.css                 # Custom website styling (navigation and heading colors)
 │   └── _freeze/                   # Saved notebook results so the website builds without re-running code
 │       ├── index/execute-results/
@@ -126,7 +129,23 @@ Run the tests from the repository root with the `bpd-analysis` environment activ
 - **Traffic safety analysis:** Areas with more police stops also had more traffic collisions (Spearman correlation of 0.84, with a 95% confidence interval of 0.78 to 0.88). The relationship held for vehicle (0.80), pedestrian (0.85), and bicycle stops (0.65, though there were only 469 bicycle stops), for injury collisions only (0.84), and in each full year from 2021 to 2025 (0.70 to 0.80).
 - **Crime trend analysis:** Between 2016 and 2025, recorded nonviolent crime decreased by approximately 17.66%, while violent crime increased by 0.15%. Both crime classifications reached their highest annual counts in 2023 before their trends began to diverge. The log-linear regression model estimated an annual increase of 0.64% for violent crime and an annual decline of 0.86% for nonviolent crime. However, the difference in estimated growth trends was not statistically significant at the 5% significance level (p-value = 0.3564).
 - **Force race analysis:** Black subjects made up the largest share of reported use of force (45.57% of 2,199 unique subject-incident records), followed by White (28.51%) and Hispanic (15.46%) subjects, and they had the most records in every year from 2021 to 2025. Level 1 was the most common force level across groups, and Level 4 was extremely rare.
-- **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Burglary, stolen vehicle, and grand theft calls had report rates of 80-84%, while parking violation and wireless 911 calls were under 1%. Adding source, progress, and priority as predictors raises the AUC only slightly (0.869), while time and location add almost nothing. 
+- **Calls outcome analysis:** Call type is by far the strongest predictor of whether a police report is written (test AUC is 0.859 alone). Burglary, stolen vehicle, and grand theft calls had report rates of 80-84%, while parking violation and wireless 911 calls were under 1%. Adding source, progress, and priority as predictors raises the AUC only slightly (0.869), while time and location add almost nothing.
+
+## Website
+
+The project website was developed using Quarto and includes
+the main report, individual analysis notebooks, and author
+contributions and reflections.
+
+With Quarto installed, the website can be rendered locally
+by running the following command from the repository root:
+
+```bash
+quarto render
+```
+
+The rendered website is generated in the `_site/` directory.
+The website is published using GitHub Pages.
   
 ## License
 This project follows the Reproducible Research Standard: code is under the BSD 3-Clause License, text and figures are under CC BY 4.0, and our processed data is under CC0. The raw BPD data is not covered. See [LICENSE](LICENSE) for details.

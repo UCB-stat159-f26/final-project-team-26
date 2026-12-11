@@ -6,8 +6,13 @@ SHELL = /bin/bash
 
 .PHONY: env
 env:
+	set -e
 	source /srv/conda/etc/profile.d/conda.sh
-	conda env create -f environment.yml
+	if conda env list | grep -q '^bpd-analysis[[:space:]]'; then
+		conda env update -f environment.yml
+	else
+		conda env create -f environment.yml
+	fi
 
 ## setup : Installs the project Python modules
 
@@ -23,11 +28,12 @@ all: setup
 	cd notebooks
 	jupyter execute 01_traffic_safety_cleaning.ipynb
 	jupyter execute 01_traffic_safety_analysis.ipynb
-	jupyter execute 02_crime_analysis.ipynb
+	jupyter execute 02_crime_trend_analysis.ipynb
 	jupyter execute 03_use_of_force.ipynb
 	jupyter execute 04_calls_for_service.ipynb
 	cd ..
 	jupyter execute main.ipynb
+	jupyter execute contributions.ipynb
 
 ## test : Runs all project unit tests
 
