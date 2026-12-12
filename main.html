@@ -114,7 +114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
-<link rel="stylesheet" href="website/styles.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light">
@@ -355,16 +355,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Team 26:</strong> Zacharia Makari, Mireya Abeywardane, Kandra Chau, Lily Ridley</p>
-<div class="binder-section">
 <p><strong>Reproduce Our Analysis</strong></p>
 <p>Launch Binder to explore our data and reproduce our results.</p>
-<p><a href="https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD"><img src="https://mybinder.org/badge_logo.svg" class="img-fluid" alt="Launch Binder"></a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-26/HEAD"><img src="https://mybinder.org/badge_logo.svg" class="img-fluid figure-img"></a></p>
+<figcaption>Launch Binder</figcaption>
+</figure>
 </div>
 <p>This is the main narrative for our project. Read this for a summary of the results from each analysis notebook, that also shows our figures saved to disk. All of the computation happens in the notebooks in <code>notebooks/</code>; this notebook serves to read saved results.</p>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>The datasets come from the Berkeley Police Transparency Hub, a public website in which the Berkeley Police Department, BPD for short, shares data about its work. This includes but is not limited to: stop data, arrests, calls for service, use of force, and collision data. For our project, each team member chose their own dataset to build off of with one or more of the previously mentioned datasets, including a perspective combining BPD’s stop data with its collision data.</p>
 <p>Each of the following sections covers one of our questions, with a short summary on data, methods and results. Links to the full notebooks are supplied. All figures plus tables in the report are also loaded from files saved in the analysis notebooks.</p>
+<p>Each of the following sections covers one of our research questions, with a summary of the data, methods, assumptions, and results. The full analyses are available in the following notebooks:</p>
+<ul>
+<li><a href="./notebooks/01_traffic_safety_analysis.html">Traffic Safety Analysis</a></li>
+<li><a href="./notebooks/02_crime_trend_analysis.html">Crime Trend Analysis</a></li>
+<li><a href="./notebooks/03_use_of_force.html">Use of Force Analysis</a></li>
+<li><a href="./notebooks/04_calls_for_service.html">Calls for Service Analysis</a></li>
+</ul>
+<p>All figures and tables in this report are loaded from files saved by the individual analysis notebooks.</p>
 <div id="14764c1f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-08T06:42:15.722420Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-08T06:42:15.722420Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-08T06:42:16.036885Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-08T06:42:16.036885Z&quot;}}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -554,11 +565,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-2" class="level3">
 <h3 class="anchored" data-anchor-id="data-2">Data</h3>
 <p>We used the Berkeley Police Department’s Use of Force dataset from the Berkeley Police Transparency Hub, which included records from January 2021 through December 5, 2026. Originally, the dataset contained 9,959 records, which included features of accidents, racial classifications, level of force, officer, etc. An important distinction is that each row does not represent a unique incident, as an incident can involve multiple officers and reported uses of force, which results in multiple records associated with the same event.</p>
-<p>During the pre-processing stage, we were able to remove exact duplicate records, filter to have the dataset only cover Berkeley, standardized racial and force level labels, and converted the timeframe into a format that simplified the process of calculating the year and months. After this stage, we were able to tune it down to 8,880 records. After cleaning, we want to analyze the racial groups, which we were able to do after excluding records with missing or unknown racial classifications. At the end, we resulted in 8,774 records, which represented 2,199 unique reported incidents.</p>
+<p>During the pre-processing stage, we were able to remove exact duplicate records, filter to have the dataset only cover Berkeley, standardized racial and force level labels, and converted the timeframe into a format that simplified the process of calculating the year and months. After this stage, we were able to tune it down to 8,880 records. After cleaning, we want to analyze the racial groups, which we were able to do after excluding records with missing or unknown racial classifications. After preprocessing and excluding records with missing racial classifications, we obtained 8,774 subject force records, which represents 2,199 unique subject incident records across the 1,773 unique incidents.</p>
 </section>
 <section id="methods-and-assumptions-2" class="level3">
 <h3 class="anchored" data-anchor-id="methods-and-assumptions-2">Methods and assumptions</h3>
-<p>As previously mentioned, as the dataset can contain multiple records associated with the same subject and incident, we had to look into unique subject incidents, in order to avoid double counting during the analysis portion. We had calculated counts and proportions across the different racial groups and examined the annual and monthly trends in order to observe and analyze how the trends have adjusted over time. For the analysis, we heavily relied on the unique subject force ID’s to retain information of the reported uses of force involving the same event/subject. The primary objective for this analysis was to describe the patterns given the reported data from Berkeley Transparency Hub.</p>
+<p>As previously mentioned, as the dataset can contain multiple records associated with the same subject and incident, we had to look into unique subject incidents, in order to avoid double counting during the analysis portion. We had calculated counts and proportions across the different racial groups and examined the annual and monthly trends in order to observe and analyze how the trends have adjusted over time. We used unique subject-incident records in order to analyze racial distributions and temporal trends, while also using unique subject force records to understand the distribution of the reported force levels across racial groups. The primary objective for this analysis was to describe the patterns given the reported data from Berkeley Transparency Hub.</p>
 <p>We depended on several key assumptions about the data, which includes: - Incident and subject identification were accurately distinct from the subject incident combinations - Reported racial classifications were consistent with the subject incident combinations - The reported force level is recorded consistently across racial groups and throughout the years - Annual comparisons were restricted to 2021-2025, as 2026 contains incomplete data</p>
 <div id="8f24d03d" class="cell" data-execution_count="7">
 <details class="code-fold">
@@ -592,8 +603,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="results-2" class="level3">
 <h3 class="anchored" data-anchor-id="results-2">Results</h3>
-<p>Our result across the 2,199 unique subject incident records showed that Black subjects represented 45.57% (1,002 records) of reported use of force, which accounted for the highest proportion within our dataset. This result was followed by White subjects at 28.51% (657), and Hispanic subjects at 15.46% (340 records). From 2021 to 2025, Black subjects were the consistent group leading for the highest number of recorded reports, reaching its highest in 2023 with a count of 192 before decreasing in 2024 to 145. Within a similar period, the records for White and Hispanic subjects decreased by ~32%. On the same timeline, Black subjects had the highest proportion out of all racial groups in terms of annual incident records.</p>
-<p>When examining the use of force levels, Level 1 was the highest recorded classification among all racial groups. Level 2 was commonly shared with Black and Hispanic subjects, compared to the other groups. Level 4 records were extremely rare to come by in the dataset across all racial groups.</p>
+<p>Our result across the 2,199 unique subject incident records showed that Black subjects represented 45.57% (1,002 records) of reported use of force, which accounted for the highest proportion within our dataset. This result was followed by White subjects at 28.51% (627), and Hispanic subjects at 15.46% (340 records). From 2021 to 2025, Black subjects were the consistent group leading for the highest number of recorded reports, reaching its highest in 2023 with a count of 192 before decreasing in 2024 to 145. Within a similar period, the records for White and Hispanic subjects decreased by ~32%. From 2021-2025, Black subjects consistently were accounted for the highest proportion within the annual subject-incident records.</p>
+<p>When examining the use of force levels, Level 1 was the highest recorded classification among all racial groups. Indian subjects had the highest proportion of Level 2 force records, although their relatively small sample size should be considered when interpreting this result. Level 4 records were extremely rare to come by in the dataset across all racial groups.</p>
 </section>
 <section id="limitations-2" class="level3">
 <h3 class="anchored" data-anchor-id="limitations-2">Limitations</h3>

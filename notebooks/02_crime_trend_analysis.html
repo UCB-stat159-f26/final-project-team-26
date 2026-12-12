@@ -143,7 +143,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light">
@@ -383,7 +383,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>This analysis examines reported crime using the Berkeley PD Cases 2016 to Current dataset provided by the Berkeley Police Transparency Hub. We plan to investigate how violent and nonviolent crime trends have changed over time in Berkeley, California. Specifically, this analysis aims to examine the frequency and distribution of reported crimes, compares their proportional changes over time, and investigates whether violent and nonviolent crimes have experienced statistically different rates of change between 2016 and 2025.</p>
+<p>This analysis examines reported crime using the Berkeley PD Cases 2016 to Current dataset provided by the Berkeley Police Transparency Hub. We investigate how violent and nonviolent crime trends have changed over time in Berkeley, California. Specifically, this analysis aims to examine the frequency and distribution of reported crimes, compare their proportional changes over time, and investigates whether violent and nonviolent crimes have experienced statistically different rates of change between 2016 and 2025.</p>
 <p>For the work of this analysis, we plan to use Pandas, NumPy, Matplotlib, Seaborn, and Statsmodels via Jupyter Notebook, as well as a Python 3 kernel. The cleaning and outcome-building steps can be found in <code>src/crime_trend_analysis.py</code> and are tested in <code>tests/test_crime_trend_analysis.py</code>.</p>
 </section>
 <section id="data-loading-and-exploration" class="level2">
@@ -409,7 +409,7 @@ window.Quarto = {
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># File paths for raw data, processed data, and outputs</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>raw_path <span class="op">=</span> Path(<span class="st">"../data/raw/crime_data/crime_cases.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>raw_path <span class="op">=</span> Path(<span class="st">"../data/raw/crime_cases/crime_cases.csv"</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>processed_path <span class="op">=</span> Path(<span class="st">"../data/processed/crime_cases/cleaned_crime.csv"</span>)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>outputs_path <span class="op">=</span> Path(<span class="st">"../outputs/crime_cases"</span>)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
@@ -1879,7 +1879,7 @@ dtype: float64</code></pre>
 </section>
 <section id="annual-growth-rates" class="level3">
 <h3 class="anchored" data-anchor-id="annual-growth-rates">Annual Growth Rates</h3>
-<p>Despite the normalization permitting us to examine long term changes in crime rates relative to the starting year (2016), it is also valuable to understand how the two crime categories change from one year to the next.</p>
+<p>Despite the normalization permitting us to examine long term changes in crime counts relative to the starting year (2016), it is also valuable to understand how the two crime categories change from one year to the next.</p>
 <p>In order to understand if violent and nonviolent crimes exhibit similar short term growth patterns, we will calculate annual percentage changes.</p>
 <p>The annual percentage change is calculated using:</p>
 <p><span class="math display">\[
@@ -2117,7 +2117,7 @@ dtype: float64</code></pre>
 <section id="regression-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="regression-analysis">Regression Analysis</h2>
 <p>The descriptive statistics we have gathered offer insight on the observed changes in crime counts, but in order to examine the underlying growth trends of violent and nonviolent crimes, we must conduct a regression analysis.</p>
-<p>We will conduct a log-linear regression model that compares the crime classifications against time. By using a logarithmic transformation, we can extend our analysis beyond absolute changes in crime counts to proportional comparisons.</p>
+<p>We fit a log-linear regression model that compares the crime classifications against time. By using a logarithmic transformation, we can extend our analysis beyond absolute changes in crime counts to proportional comparisons.</p>
 <p>The regression model is given by:</p>
 <p><span class="math display">\[
 \log(C_{it}) =
@@ -2488,14 +2488,14 @@ Fail to reject the null hypothesis.</code></pre>
 <h3 class="anchored" data-anchor-id="results-and-discussion">Results and Discussion</h3>
 <p>This analysis employed exploratory data analysis, normalization, and regression modeling in order to examine the temporal trends of violent and nonviolent crimes in Berkeley between 2016 and 2025.</p>
 <p>The visualization of normalized crime counts demonstrates that violent and nonviolent crimes followed relatively similar long-term patterns throughout much of the study period. Both crime categories experienced a decline between 2019 and 2020, coinciding with the beginning of the COVID-19 pandemic, which was followed by a sizable increase between 2021 and 2023. Relative to the 2016 baseline, both categories reached their highest recorded annual counts in 2023. After 2023, the trends begin to diverge, with nonviolent crime experiencing a sharp decline in recorded cases, while violent crime remains at or above its 2016 baseline. Finally, in 2025, violent crime returned to approximately its 2016 level, while nonviolent crime decreased by approximately 18% relative to its baseline.</p>
-<p>According to the regression model, the two crime classifications exhibited different estimated annual growth trends. Violent crime crime exhibited an estimated annual increase of 0.64%, while nonviolent crime experienced an estimated annual decline of approximately 0.86%.</p>
+<p>According to the regression model, the two crime classifications exhibited different estimated annual growth trends. Violent crime exhibited an estimated annual increase of 0.64%, while nonviolent crime experienced an estimated annual decline of approximately 0.86%.</p>
 <p>According to our hypothesis test, the p-value of 0.3564 indicates that the difference in the estimated annual growth trends is not statistically significant under the conventional OLS assumptions at the 5% significance level since 0.3564 &gt; 0.05.</p>
 <p>Ultimately, although the visualization and regression estimates suggest differences in the direction and magnitude of crime growth, there is insufficient statistical evidence to conclude that violent and nonviolent crimes experienced significantly different underlying growth trends throughout the study period.</p>
 </section>
 <section id="limitations" class="level3">
 <h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
 <p>Since this analysis is based on reported crime data, we are unable to accurately depict all crimes in Berkeley with the provided data because some incidents may have not been reported. More notably, the incident types that could not be classified under our proposed definition were excluded as well which may impact the trends we have observed in our analysis.</p>
-<p>Furthermore, our sample size being limited to ten years may limit the potential accuracy of the hypothesis test regression analysis. The model also assumes independent errors, although crime counts across consecutive years may be correlated. Finally, this analysis examines proportional changes in recorded crime counts rather than population-adjusted crime rates. These limitations should be considered when interpreting the statistical findings.</p>
+<p>Furthermore, our sample size being limited to ten years may limit the potential accuracy of the hypothesis test regression analysis. The model also assumes independent errors, although crime counts across consecutive years may be correlated. Finally, this analysis examines proportional changes in recorded crime counts rather than population-adjusted crime counts. These limitations should be considered when interpreting the statistical findings.</p>
 
 
 </section>
