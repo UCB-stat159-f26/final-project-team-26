@@ -100,13 +100,40 @@ These recommendations were incorporated into my existing docstrings to improve c
 
 **Author:** Zacharia Makari
 
-**Model:** [Fill in AI tool and model used]
+**Model:** Claude by Anthropic
 
-**Description of AI Usage:** [Fill in]
+I used AI throughout my traffic safety analysis to help with statistical planning, code organization, readability, and reproducibility.
 
-**Input:** [Fill in]
+### 1. Analysis Planning and Statistical Methods
 
-**Output:** [Fill in]
+**Input (paraphrased):** How can I structure my analysis to examine the relationship between traffic stops and collisions?
+
+**Output (summarized):**
+
+AI helped me organize my analysis around the following methods:
+
+- Aggregating traffic stops and collisions into geographic grid squares.
+- Using Spearman correlation and bootstrapping to evaluate associations.
+- Applying negative binomial regression to model collision counts.
+- Visualizing relationships between traffic stops and collisions.
+
+### 2. Code Organization and Reproducibility
+
+**Input (paraphrased):** How can I simplify my code and improve readability without changing the statistical results?
+
+**Output (summarized):**
+
+AI helped me organize reusable functions in `src/stops_collisions_analysis.py`, simplify the structure of my notebooks, and evaluate whether changes affected the original results.
+
+### 3. Documentation and Repository Management
+
+AI helped me organize the structure of `main.ipynb` and `contributions.ipynb`, check my explanations for statistical accuracy and grammatical errors, and address `LICENSE` requirements under the Reproducible Research Standard.
+
+AI also provided guidance on Git and PowerShell commands for committing changes, pushing updates, and opening pull requests on Windows.
+
+### Verification
+
+I independently ran the unit tests and both notebooks to confirm that the results remained consistent.
 
 ---
 
