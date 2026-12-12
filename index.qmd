@@ -41,6 +41,7 @@ The hub includes stop data, arrests, calls for service, use of force, and collis
 
 ::: {.card-item}
 ### Traffic Stops and Collisions
+
 Is there a relationship between having a high number of traffic stops and high collision rates in an area?
 
 [View Analysis](./notebooks/01_traffic_safety_analysis.html)
@@ -48,6 +49,7 @@ Is there a relationship between having a high number of traffic stops and high c
 
 ::: {.card-item}
 ### Crime
+
 How have violent and nonviolent crime trends in Berkeley changed between 2016 and 2025, and do their rates of growth differ significantly?
 
 [View Analysis](./notebooks/02_crime_trend_analysis.html)
@@ -55,6 +57,7 @@ How have violent and nonviolent crime trends in Berkeley changed between 2016 an
 
 ::: {.card-item}
 ### Use of Force
+
 How do the frequency and severity of reported police use of force differ across racial groups in Berkeley, and how have these patterns changed over time?
 
 [View Analysis](./notebooks/03_use_of_force.html)
@@ -62,6 +65,7 @@ How do the frequency and severity of reported police use of force differ across 
 
 ::: {.card-item}
 ### Calls for Service
+
 Which call characteristics are associated with a police report being written, and how well can they predict it?
 
 [View Analysis](./notebooks/04_calls_for_service.html)
@@ -84,4 +88,3 @@ The source code, datasets, and instructions for reproducing our analysis are ava
 - [Main Report](./main.html)
 - [Team Contributions and Reflections](./contributions.html)
 - [README and Reproduction Instructions](https://github.com/UCB-stat159-f26/final-project-team-26/blob/main/README.md)
-
