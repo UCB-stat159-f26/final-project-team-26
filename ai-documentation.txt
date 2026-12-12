@@ -114,14 +114,47 @@ These recommendations were incorporated into my existing docstrings to improve c
 
 **Author:** Kandra Chau
 
-**Model:** [Fill in AI tool and model used]
+**Model:** ChatGPT by OpenAI
 
-**Description of AI Usage:** [Fill in]
+AI was used to help me structure my code, brainstorm, debug certain errors, and improve the reproducibility of my work. I used ChatGPT to help me assist with trouble shooting certain errors, as well as refining my structure of analysis, in order to ensure my findings were organized, as well as reproducible. 
 
-**Input:** [Fill in]
+### 1. Function Development and Code Organization
+I used AI to help turn my code into reusable functions, while determining which parts of the analysis would be most useful to turn into a resuable function.
 
-**Output:** [Fill in]
+**Input:** Which area during the data preprocessing stage would be helpful to turn into a reusable function?
 
+**Output:** 
+AI recommended that I turned the cleaning data and add date components into an individual function.
+- `clean_data()` - helped remove duplicate observations, filter the dataset to Berkeley specific records, and standardize the categorical variables 
+- `add_date()` - Convert dates into datetime format and extract year and month variables 
+
+Using AI helped me organize the functions into an organized structure, which was later incorporated into `src/force_race_analysis.py`
+
+### 2. Website Development and Repository Structure
+AI was helped to assist with the development and debugging of the initial Quarto Website, while integrating it into the existing project repository.
+
+**Input (paraphrased):** How can I organize my current Quarto structure to avoid rendering errors and conflicts with the repository structure?
+
+**Output (summarized):**
+AI recommended the following:
+
+- Configuring navigation links in order to ensure each analysis could be accessed through the website
+- Reviewing file paths to prevent rendering errors
+- Using `quarto render` and `quarto preview` to evaluate website locally 
+
+AI also assisted me with troubleshooting Git commands and integrating the initial website structure into the shared repository.
+
+### 3. Unit Testing and Environment Troubleshooting
+AI was used to help identify and troubleshoot import errors encountered when running the unit tests for my use-of-force analysis.
+
+**Input (paraphrased):** Why am I receiving a `ModuleNotFoundError` when running my unit tests, even after correcting the import statement?
+
+**Output (summarized):**
+
+AI recommended the following troubleshooting steps:
+
+- Checking which Python environment was being used to execute the tests.
+- Reviewing the existing `environment.yml` and `Makefile`.
 ---
 
 ## AI Documentation for Calls for Service Analysis
